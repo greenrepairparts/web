@@ -103,6 +103,8 @@
     var radio = form.querySelector('input[name="typ"][value="' + type + '"]');
     if (radio) radio.checked = true;
     msgLabel.textContent = form.dataset['msg' + type.charAt(0).toUpperCase() + type.slice(1)];
+    var vin = document.getElementById('vin-field');
+    if (vin) { vin.hidden = type === 'partner'; if (vin.hidden) vin.querySelector('input').value = ''; }
   }
 
   function openDrawer(type) {
