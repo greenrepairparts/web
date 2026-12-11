@@ -546,7 +546,7 @@ CS.update({
             ("Delší život vozu", "Ekonomicky dostupná a bezpečná oprava může omezit případy, kdy se oprava auta přestane vyplácet."),
             ("Doložitelná historie", "Fotografie a dokumentace dílu pomáhají při prodeji vozu doložit skutečný rozsah opravy. Vyšší prodejní cenu ale nelze zaručit.")],
     "base": [("Lidé a know-how", "Zkušení technici a zavedené procesy kontroly kvality."),
-             ("Renovace dílu", "Odstranění původní barvy, oprava poškození, jemný tmel a plnič, díl do základu. Hotový díl balíme do krabice s označením."),
+             ("Renovace dílu", "Původní lak přebrousíme, poškozená místa opravíme a vyrovnáme jemným tmelem. Díl pak nastříkáme plničem a dodáme ho v základu, připravený k lakování. Hotový díl balíme do krabice s označením."),
              ("Sklady a logistika", "Skladové prostory a vlastní logistika pro svoz, evidenci a expedici.")],
     "f_vin": "VIN vozu nebo OE číslo dílu",
 })
@@ -586,7 +586,7 @@ DE.update({
             ("Längeres Fahrzeugleben", "Eine bezahlbare und sichere Reparatur kann Fälle reduzieren, in denen sich eine Reparatur nicht mehr lohnt."),
             ("Nachweisbare Historie", "Fotos und Teiledokumentation helfen beim Verkauf, den tatsächlichen Reparaturumfang zu belegen. Einen höheren Verkaufspreis können wir nicht garantieren.")],
     "base": [("Menschen und Know-how", "Erfahrene Techniker und etablierte Qualitätskontrollen."),
-             ("Aufbereitung", "Entfernen des alten Lacks, Reparatur der Schäden, Feinspachtel und Füller, Teil grundiert. Fertige Teile verpacken wir im gekennzeichneten Karton."),
+             ("Aufbereitung", "Wir schleifen den Originallack an, reparieren Schadstellen und gleichen sie mit Feinspachtel aus. Danach wird das Teil gefüllert und grundiert, lackierbereit geliefert. Fertige Teile verpacken wir im gekennzeichneten Karton."),
              ("Lager und Logistik", "Lagerflächen und eigene Logistik für Abholung, Erfassung und Versand.")],
     "f_vin": "FIN des Fahrzeugs oder OE-Teilenummer",
 })
@@ -626,7 +626,7 @@ EN.update({
             ("Longer vehicle life", "An affordable and safe repair can reduce cases where repairing the car no longer makes sense."),
             ("Documented history", "Photos and part records help show the real extent of a repair when the car is sold. A higher resale price can’t be guaranteed.")],
     "base": [("People and know-how", "Experienced technicians and established quality control."),
-             ("Refurbishment", "Removing the old paint, repairing damage, fine filler and primer, part in primer. Finished parts are packed in a labelled box."),
+             ("Refurbishment", "We key the original paint, repair damaged areas and level them with fine filler. The part is then sprayed with primer surfacer and delivered in primer, ready for painting. Finished parts are packed in a labelled box."),
              ("Storage and logistics", "Warehouse space and our own logistics for collection, logging and dispatch.")],
     "f_vin": "Vehicle VIN or OE part number",
 })
