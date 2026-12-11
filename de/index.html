@@ -21,6 +21,7 @@
 
     <nav class="nav" id="nav" aria-label="Menü">
       <a href="#jak">So funktioniert’s</a>
+      <a href="#pas">Digitaler Pass</a>
       <a href="#servisy">Für Werkstätten</a>
       <a href="#vykup">Teileankauf</a>
       <a href="#pojistovny">Für Versicherungen</a>
@@ -40,45 +41,80 @@
       <figure class="hero__art">
         <img src="/naraznik.svg" alt="Stoßfänger aus Punkten: links abgenutzt, rechts aufbereitet" width="640" height="230">
       </figure>
-      <p class="hero__lead">Wir kaufen reparierbare Originalteile an, bereiten sie fachgerecht auf und liefern sie an Werkstätten, Karosseriebetriebe und für Versicherungsreparaturen. Mit nachgewiesener Herkunft und dokumentiertem Zustand.</p>
+      <p class="hero__lead">Wir kaufen reparierbare Originalteile an, bereiten sie fachgerecht auf und liefern sie an Werkstätten, Karosseriebetriebe und für Versicherungsreparaturen. Jedes Teil hat einen eigenen digitalen Pass.</p>
       <p class="hero__meta">Ankauf, Aufbereitung<br>und Vertrieb von Autoteilen</p>
       <a class="hero__more" href="#jak">So funktioniert’s <span class="arrow" aria-hidden="true">↓</span></a>
     </section>
 
     <section class="steps" id="jak" aria-labelledby="jak-title">
       <h2 class="label" id="jak-title">So funktioniert’s</h2>
-      <details class="step">
+      <div class="steps__ring">
+        <svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><path class="ring__seg" data-seg="0" d="M106.80 22.30A78 78 0 0 1 177.70 93.20" fill="none" stroke-width="16"/><path class="ring__seg" data-seg="1" d="M177.70 106.80A78 78 0 0 1 106.80 177.70" fill="none" stroke-width="16"/><path class="ring__seg" data-seg="2" d="M93.20 177.70A78 78 0 0 1 22.30 106.80" fill="none" stroke-width="16"/><path class="ring__seg" data-seg="3" d="M22.30 93.20A78 78 0 0 1 79.05 24.87" fill="none" stroke-width="16"/><path class="ring__seg ring__head" data-seg="3" d="M74.54 8.68L102.79 22.05L83.57 41.05Z"/></svg>
+        <div class="steps__center"><span class="steps__no" id="ring-no">01–04</span><span class="steps__name" id="ring-name">Vom Ankauf bis zur Lieferung</span></div>
+      </div>
+      <div class="steps__list">
+      <details class="step" data-step="0" data-name="Ankauf">
         <summary>
-          <span class="step__no">(01)</span>
+          <span class="step__no"><svg class="step__mini" viewBox="0 0 40 40" aria-hidden="true"><path d="M21.95 6.14A14 14 0 0 1 33.86 18.05" fill="none" stroke="#167C59" stroke-width="4.2" stroke-linecap="butt"/><path d="M33.86 21.95A14 14 0 0 1 21.95 33.86" fill="none" stroke="#C9DDD2" stroke-width="4.2" stroke-linecap="butt"/><path d="M18.05 33.86A14 14 0 0 1 6.14 21.95" fill="none" stroke="#C9DDD2" stroke-width="4.2" stroke-linecap="butt"/><path d="M6.14 18.05A14 14 0 0 1 14.42 7.16" fill="none" stroke="#C9DDD2" stroke-width="4.2" stroke-linecap="butt"/><path d="M12.67 3.11L20.57 6.01L16.18 11.20Z" fill="#C9DDD2"/></svg>(01)</span>
           <span class="step__title">Ankauf</span>
           <span class="step__icon" aria-hidden="true">↓</span>
         </summary>
         <div class="step__body"><p>Wir übernehmen Teile von Partnerwerkstätten, Karosseriebetrieben und Demontagebetrieben. Vor der Übernahme prüfen wir Herkunft, Eigentum und rechtlichen Status.</p></div>
       </details>
-      <details class="step">
+      <details class="step" data-step="1" data-name="Prüfung">
         <summary>
-          <span class="step__no">(02)</span>
+          <span class="step__no"><svg class="step__mini" viewBox="0 0 40 40" aria-hidden="true"><path d="M21.95 6.14A14 14 0 0 1 33.86 18.05" fill="none" stroke="#C9DDD2" stroke-width="4.2" stroke-linecap="butt"/><path d="M33.86 21.95A14 14 0 0 1 21.95 33.86" fill="none" stroke="#167C59" stroke-width="4.2" stroke-linecap="butt"/><path d="M18.05 33.86A14 14 0 0 1 6.14 21.95" fill="none" stroke="#C9DDD2" stroke-width="4.2" stroke-linecap="butt"/><path d="M6.14 18.05A14 14 0 0 1 14.42 7.16" fill="none" stroke="#C9DDD2" stroke-width="4.2" stroke-linecap="butt"/><path d="M12.67 3.11L20.57 6.01L16.18 11.20Z" fill="#C9DDD2"/></svg>(02)</span>
           <span class="step__title">Prüfung</span>
           <span class="step__icon" aria-hidden="true">↓</span>
         </summary>
         <div class="step__body"><p>Wir bewerten technischen Zustand, Kompatibilität und ob eine Aufbereitung nach Herstellervorgaben überhaupt möglich ist. Was nicht passt, nehmen wir nicht an.</p></div>
       </details>
-      <details class="step">
+      <details class="step" data-step="2" data-name="Aufbereitung">
         <summary>
-          <span class="step__no">(03)</span>
+          <span class="step__no"><svg class="step__mini" viewBox="0 0 40 40" aria-hidden="true"><path d="M21.95 6.14A14 14 0 0 1 33.86 18.05" fill="none" stroke="#C9DDD2" stroke-width="4.2" stroke-linecap="butt"/><path d="M33.86 21.95A14 14 0 0 1 21.95 33.86" fill="none" stroke="#C9DDD2" stroke-width="4.2" stroke-linecap="butt"/><path d="M18.05 33.86A14 14 0 0 1 6.14 21.95" fill="none" stroke="#167C59" stroke-width="4.2" stroke-linecap="butt"/><path d="M6.14 18.05A14 14 0 0 1 14.42 7.16" fill="none" stroke="#C9DDD2" stroke-width="4.2" stroke-linecap="butt"/><path d="M12.67 3.11L20.57 6.01L16.18 11.20Z" fill="#C9DDD2"/></svg>(03)</span>
           <span class="step__title">Aufbereitung</span>
           <span class="step__icon" aria-hidden="true">↓</span>
         </summary>
         <div class="step__body"><p>Die Reparatur erfolgt an einem zentralen Arbeitsplatz nach freigegebenen Verfahren und nur in dem Umfang, den der Hersteller zulässt. Jedes Teil durchläuft eine Ausgangskontrolle.</p></div>
       </details>
-      <details class="step">
+      <details class="step" data-step="3" data-name="Lieferung">
         <summary>
-          <span class="step__no">(04)</span>
+          <span class="step__no"><svg class="step__mini" viewBox="0 0 40 40" aria-hidden="true"><path d="M21.95 6.14A14 14 0 0 1 33.86 18.05" fill="none" stroke="#C9DDD2" stroke-width="4.2" stroke-linecap="butt"/><path d="M33.86 21.95A14 14 0 0 1 21.95 33.86" fill="none" stroke="#C9DDD2" stroke-width="4.2" stroke-linecap="butt"/><path d="M18.05 33.86A14 14 0 0 1 6.14 21.95" fill="none" stroke="#C9DDD2" stroke-width="4.2" stroke-linecap="butt"/><path d="M6.14 18.05A14 14 0 0 1 14.42 7.16" fill="none" stroke="#167C59" stroke-width="4.2" stroke-linecap="butt"/><path d="M12.67 3.11L20.57 6.01L16.18 11.20Z" fill="#167C59"/></svg>(04)</span>
           <span class="step__title">Lieferung</span>
           <span class="step__icon" aria-hidden="true">↓</span>
         </summary>
-        <div class="step__body"><p>Wir erfassen Teile nach OEM-Nummer. Zu jedem Teil liefern wir Zustandsbeschreibung, Fotos und Reklamationsbedingungen.</p></div>
+        <div class="step__body"><p>Wir erfassen Teile nach OEM-Nummer. Jedes Teil erhält einen digitalen Pass mit QR-Code, Fotos und Reklamationsbedingungen.</p></div>
       </details>
+      </div>
+    </section>
+
+    <section class="pass" id="pas" aria-labelledby="pass-title">
+      <div class="pass__text">
+        <h2 class="label" id="pass-title">Digitaler Teilepass</h2>
+        <p class="pass__title">Jedes Teil hat seine Geschichte. QR-Code scannen genügt.</p>
+        <p class="pass__lead">Auf jedem aufbereiteten Teil sitzt ein QR-Code. Mit dem Smartphone gescannt, zeigt er den digitalen Pass: woher das Teil stammt, was damit geschah und wer es geprüft hat.</p>
+        <ul class="list"><li>Unsere Teilenummer</li><li>OE-Teilenummer</li><li>Fotos vor und nach der Aufbereitung</li><li>Datum der Aufbereitung</li><li>Ausgangskontrolle mit Name des Technikers</li></ul>
+        <p class="pass__note">Die Verordnung (EU) 2026/1738 führt einen digitalen Pass für Fahrzeuge ein. Unser Teilepass knüpft an dieses Prinzip an und geht einen Schritt weiter: bis zum einzelnen Teil.</p>
+      </div>
+      <div class="pass__card" aria-label="Digitaler Teilepass – Beispiel">
+        <div class="card">
+          <div class="card__top"><span class="card__badge">Beispiel</span><span>Digitaler Teilepass</span></div>
+          <div class="card__id">
+            <div><span class="card__k">Teilenummer</span><span class="card__no">GRP-0012</span></div>
+            <div class="card__qr"><svg viewBox="0 0 15 15" class="segno"><path class="qrline" stroke="#12352e" d="M0 0.5h7m1 0h1m1 0h1m1 0h1m1 0h1m-15 1h1m5 0h1m1 0h2m1 0h1m2 0h1m-15 1h1m1 0h3m1 0h1m1 0h7m-15 1h1m1 0h3m1 0h1m1 0h4m1 0h1m-14 1h1m1 0h3m1 0h1m2 0h1m2 0h2m-14 1h1m5 0h1m2 0h1m3 0h2m-15 1h7m3 0h1m1 0h2m-5 1h3m1 0h1m-14 1h1m3 0h1m2 0h7m-13 1h2m2 0h1m1 0h1m1 0h1m1 0h2m1 0h1m-15 1h1m1 0h4m1 0h2m2 0h1m2 0h1m-14 1h2m2 0h5m1 0h2m1 0h1m-15 1h3m1 0h1m5 0h1m1 0h1m1 0h1m-14 1h1m1 0h1m1 0h1m1 0h5m2 0h1m-15 1h1m1 0h3m1 0h1m3 0h4"/></svg></div>
+          </div>
+          <div class="card__photos">
+            <figure><div class="card__ph card__ph--before"></div><figcaption>Vorher</figcaption></figure>
+            <figure><div class="card__ph card__ph--after"></div><figcaption>Nachher</figcaption></figure>
+          </div>
+          <dl class="card__rows">
+            <div><dt>OE-Nummer</dt><dd>5E0 807 221</dd></div>
+            <div><dt>Teil</dt><dd>Stoßfängerverkleidung vorn</dd></div>
+            <div><dt>Aufbereitung</dt><dd>11.12.2026</dd></div>
+            <div><dt>Ausgangskontrolle</dt><dd><span class="card__ok" aria-hidden="true"></span>Freigegeben · Name des Technikers</dd></div>
+          </dl>
+        </div>
+      </div>
     </section>
 
     <section class="split">
@@ -106,10 +142,23 @@
         <div><h3>Zustimmung des Kunden</h3><p>Aufbereitete Teile verwenden wir nur mit informierter Zustimmung des Kunden. Ohne automatische Kostenzusage.</p></div>
         <div><h3>Pilotprojekt</h3><p>Sechs Monate: Vereinbarung der Regeln, Reparaturen mit Erfassung von Kosten und Qualität, gemeinsame Auswertung.</p></div>
       </div>
+      <div class="pilot">
+        <h3 class="pilot__label">Sechsmonatiges Pilotprojekt</h3>
+        <ol class="pilot__steps"><li><span class="pilot__when">Monat 1</span><p>Vereinbarung zu Preisen, Teileauswahl, Verantwortung und Freigabe.</p></li><li><span class="pilot__when">Monate 2–5</span><p>Reparaturen mit Erfassung von Kosten, Qualität und Teileverfügbarkeit.</p></li><li><span class="pilot__when">Monat 6</span><p>Auswertung der Gesamteinsparungen und Entscheidung über die Ausweitung.</p></li></ol>
+      </div>
+      <div class="measure">
+        <h3 class="pilot__label">Was wir gemeinsam messen</h3>
+        <div class="measure__cols"><div class="col"><h3>Wirtschaftlichkeit</h3><p>Gesamtkosten der Reparatur, Einsparung bei Teilen, Reparaturdauer.</p></div><div class="col"><h3>Qualität</h3><p>Reklamationen, Verfügbarkeit, freigegebene und abgelehnte Teile.</p></div><div class="col"><h3>Nachhaltigkeit</h3><p>Anzahl und Gewicht wiederverwendeter Teile.</p></div></div>
+      </div>
       <div class="insurers__foot">
         <p class="insurers__law">Die Verordnung (EU) 2026/1738 zur Kreislauffähigkeit von Fahrzeugen bewegt die Automobilbranche hin zur Wiederverwendung und Aufbereitung von Teilen. <a href="https://eur-lex.europa.eu/eli/reg/2026/1738/oj" target="_blank" rel="noopener">EUR-Lex</a></p>
         <button class="button button--light" type="button" data-open-form="partner">Pilot vereinbaren</button>
       </div>
+    </section>
+
+    <section class="cols" aria-labelledby="ben-title">
+      <h2 class="label" id="ben-title">Vorteile für Fahrzeughalter</h2>
+      <div class="cols__grid"><div class="col"><h3>Günstigere Reparatur</h3><p>Eine transparente Alternative zum Neuteil. Eine mögliche Ersparnis bei der Selbstbeteiligung lässt sich mit der Versicherung vereinbaren.</p></div><div class="col"><h3>Längeres Fahrzeugleben</h3><p>Eine bezahlbare und sichere Reparatur kann Fälle reduzieren, in denen sich eine Reparatur nicht mehr lohnt.</p></div><div class="col"><h3>Informierte Zustimmung</h3><p>Vor der Reparatur erklären wir Herkunft, Zustand, Garantie und Preis des Teils. Die Zustimmung des Halters wird dokumentiert.</p></div></div>
     </section>
 
     <section class="quality" aria-labelledby="q-title">
@@ -125,6 +174,12 @@
           <ul class="list list--no"><li>Airbags und Sicherheitsgurte</li><li>Bremsen und Lenkung</li><li>Tragende Teile</li><li>Weitere sicherheitskritische Bauteile</li></ul>
         </div>
       </div>
+    </section>
+
+    <section class="cols cols--base" aria-labelledby="base-title">
+      <h2 class="label" id="base-title">Hintergrund</h2>
+      <p class="cols__title">Ein eigenständiges Unternehmen mit eingespielter Infrastruktur.</p>
+      <div class="cols__grid"><div class="col"><h3>Menschen und Know-how</h3><p>Erfahrene Techniker und etablierte Qualitätskontrollen.</p></div><div class="col"><h3>Lackiererei und Technik</h3><p>Eigene Arbeitsplätze für Aufbereitung und Vorbereitung der Teile.</p></div><div class="col"><h3>Lager und Logistik</h3><p>Lagerflächen und eigene Transporter für Abholung, Erfassung und Versand.</p></div></div>
     </section>
 
   </main>

@@ -21,6 +21,7 @@
 
     <nav class="nav" id="nav" aria-label="Menu">
       <a href="#jak">Jak to funguje</a>
+      <a href="#pas">Digitální pas</a>
       <a href="#servisy">Pro servisy</a>
       <a href="#vykup">Výkup dílů</a>
       <a href="#pojistovny">Pro pojišťovny</a>
@@ -40,45 +41,80 @@
       <figure class="hero__art">
         <img src="/naraznik.svg" alt="Nárazník složený z&nbsp;bodů: vlevo opotřebovaný, vpravo renovovaný" width="640" height="230">
       </figure>
-      <p class="hero__lead">Vykupujeme opravitelné originální díly, odborně je renovujeme a&nbsp;dodáváme servisům, karosárnám i&nbsp;pro pojistné opravy. S&nbsp;doloženým původem a&nbsp;stavem.</p>
+      <p class="hero__lead">Vykupujeme opravitelné originální díly, odborně je renovujeme a&nbsp;dodáváme servisům, karosárnám i&nbsp;pro pojistné opravy. Každý díl má vlastní digitální pas.</p>
       <p class="hero__meta">Výkup, renovace<br>a&nbsp;distribuce autodílů</p>
       <a class="hero__more" href="#jak">Jak to funguje <span class="arrow" aria-hidden="true">↓</span></a>
     </section>
 
     <section class="steps" id="jak" aria-labelledby="jak-title">
       <h2 class="label" id="jak-title">Jak to funguje</h2>
-      <details class="step">
+      <div class="steps__ring">
+        <svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><path class="ring__seg" data-seg="0" d="M106.80 22.30A78 78 0 0 1 177.70 93.20" fill="none" stroke-width="16"/><path class="ring__seg" data-seg="1" d="M177.70 106.80A78 78 0 0 1 106.80 177.70" fill="none" stroke-width="16"/><path class="ring__seg" data-seg="2" d="M93.20 177.70A78 78 0 0 1 22.30 106.80" fill="none" stroke-width="16"/><path class="ring__seg" data-seg="3" d="M22.30 93.20A78 78 0 0 1 79.05 24.87" fill="none" stroke-width="16"/><path class="ring__seg ring__head" data-seg="3" d="M74.54 8.68L102.79 22.05L83.57 41.05Z"/></svg>
+        <div class="steps__center"><span class="steps__no" id="ring-no">01–04</span><span class="steps__name" id="ring-name">Od výkupu po dodání</span></div>
+      </div>
+      <div class="steps__list">
+      <details class="step" data-step="0" data-name="Výkup">
         <summary>
-          <span class="step__no">(01)</span>
+          <span class="step__no"><svg class="step__mini" viewBox="0 0 40 40" aria-hidden="true"><path d="M21.95 6.14A14 14 0 0 1 33.86 18.05" fill="none" stroke="#167C59" stroke-width="4.2" stroke-linecap="butt"/><path d="M33.86 21.95A14 14 0 0 1 21.95 33.86" fill="none" stroke="#C9DDD2" stroke-width="4.2" stroke-linecap="butt"/><path d="M18.05 33.86A14 14 0 0 1 6.14 21.95" fill="none" stroke="#C9DDD2" stroke-width="4.2" stroke-linecap="butt"/><path d="M6.14 18.05A14 14 0 0 1 14.42 7.16" fill="none" stroke="#C9DDD2" stroke-width="4.2" stroke-linecap="butt"/><path d="M12.67 3.11L20.57 6.01L16.18 11.20Z" fill="#C9DDD2"/></svg>(01)</span>
           <span class="step__title">Výkup</span>
           <span class="step__icon" aria-hidden="true">↓</span>
         </summary>
         <div class="step__body"><p>Díly přebíráme od partnerských autoservisů, karosáren a&nbsp;demontážních center. Před převzetím ověřujeme původ, vlastnictví a&nbsp;právní status dílu.</p></div>
       </details>
-      <details class="step">
+      <details class="step" data-step="1" data-name="Kontrola">
         <summary>
-          <span class="step__no">(02)</span>
+          <span class="step__no"><svg class="step__mini" viewBox="0 0 40 40" aria-hidden="true"><path d="M21.95 6.14A14 14 0 0 1 33.86 18.05" fill="none" stroke="#C9DDD2" stroke-width="4.2" stroke-linecap="butt"/><path d="M33.86 21.95A14 14 0 0 1 21.95 33.86" fill="none" stroke="#167C59" stroke-width="4.2" stroke-linecap="butt"/><path d="M18.05 33.86A14 14 0 0 1 6.14 21.95" fill="none" stroke="#C9DDD2" stroke-width="4.2" stroke-linecap="butt"/><path d="M6.14 18.05A14 14 0 0 1 14.42 7.16" fill="none" stroke="#C9DDD2" stroke-width="4.2" stroke-linecap="butt"/><path d="M12.67 3.11L20.57 6.01L16.18 11.20Z" fill="#C9DDD2"/></svg>(02)</span>
           <span class="step__title">Kontrola</span>
           <span class="step__icon" aria-hidden="true">↓</span>
         </summary>
         <div class="step__body"><p>Posuzujeme technický stav, kompatibilitu a&nbsp;to, zda je renovace podle postupů výrobce vůbec možná. Co nevyhoví, nevezmeme.</p></div>
       </details>
-      <details class="step">
+      <details class="step" data-step="2" data-name="Renovace">
         <summary>
-          <span class="step__no">(03)</span>
+          <span class="step__no"><svg class="step__mini" viewBox="0 0 40 40" aria-hidden="true"><path d="M21.95 6.14A14 14 0 0 1 33.86 18.05" fill="none" stroke="#C9DDD2" stroke-width="4.2" stroke-linecap="butt"/><path d="M33.86 21.95A14 14 0 0 1 21.95 33.86" fill="none" stroke="#C9DDD2" stroke-width="4.2" stroke-linecap="butt"/><path d="M18.05 33.86A14 14 0 0 1 6.14 21.95" fill="none" stroke="#167C59" stroke-width="4.2" stroke-linecap="butt"/><path d="M6.14 18.05A14 14 0 0 1 14.42 7.16" fill="none" stroke="#C9DDD2" stroke-width="4.2" stroke-linecap="butt"/><path d="M12.67 3.11L20.57 6.01L16.18 11.20Z" fill="#C9DDD2"/></svg>(03)</span>
           <span class="step__title">Renovace</span>
           <span class="step__icon" aria-hidden="true">↓</span>
         </summary>
         <div class="step__body"><p>Opravy probíhají na jednom pracovišti podle schválených postupů a&nbsp;jen v&nbsp;rozsahu, který připouští výrobce. Každý díl prochází výstupní kontrolou.</p></div>
       </details>
-      <details class="step">
+      <details class="step" data-step="3" data-name="Dodání">
         <summary>
-          <span class="step__no">(04)</span>
+          <span class="step__no"><svg class="step__mini" viewBox="0 0 40 40" aria-hidden="true"><path d="M21.95 6.14A14 14 0 0 1 33.86 18.05" fill="none" stroke="#C9DDD2" stroke-width="4.2" stroke-linecap="butt"/><path d="M33.86 21.95A14 14 0 0 1 21.95 33.86" fill="none" stroke="#C9DDD2" stroke-width="4.2" stroke-linecap="butt"/><path d="M18.05 33.86A14 14 0 0 1 6.14 21.95" fill="none" stroke="#C9DDD2" stroke-width="4.2" stroke-linecap="butt"/><path d="M6.14 18.05A14 14 0 0 1 14.42 7.16" fill="none" stroke="#167C59" stroke-width="4.2" stroke-linecap="butt"/><path d="M12.67 3.11L20.57 6.01L16.18 11.20Z" fill="#167C59"/></svg>(04)</span>
           <span class="step__title">Dodání</span>
           <span class="step__icon" aria-hidden="true">↓</span>
         </summary>
-        <div class="step__body"><p>Díly evidujeme podle OEM čísla. Ke každému dodáváme popis stavu, fotografie a&nbsp;podmínky reklamace.</p></div>
+        <div class="step__body"><p>Díly evidujeme podle OEM čísla. Každý dostane digitální pas s&nbsp;QR kódem, fotografiemi a&nbsp;podmínkami reklamace.</p></div>
       </details>
+      </div>
+    </section>
+
+    <section class="pass" id="pas" aria-labelledby="pass-title">
+      <div class="pass__text">
+        <h2 class="label" id="pass-title">Digitální pas dílu</h2>
+        <p class="pass__title">Každý díl má svou historii. Stačí načíst QR kód.</p>
+        <p class="pass__lead">Na každém renovovaném dílu je QR kód. Po načtení telefonem uvidíte jeho digitální pas: odkud díl pochází, co se s&nbsp;ním dělo a&nbsp;kdo ho zkontroloval.</p>
+        <ul class="list"><li>Naše číslo dílu</li><li>OE číslo dílu</li><li>Fotografie před renovací a&nbsp;po ní</li><li>Datum renovace</li><li>Výstupní kontrola se jménem technika</li></ul>
+        <p class="pass__note">Nařízení (EU) 2026/1738 zavádí digitální pas pro vozidla. Náš pas dílu na tento princip navazuje a&nbsp;jde o&nbsp;krok dál: k&nbsp;jednotlivému dílu.</p>
+      </div>
+      <div class="pass__card" aria-label="Digitální pas dílu – Ukázka">
+        <div class="card">
+          <div class="card__top"><span class="card__badge">Ukázka</span><span>Digitální pas dílu</span></div>
+          <div class="card__id">
+            <div><span class="card__k">Číslo dílu</span><span class="card__no">GRP-0012</span></div>
+            <div class="card__qr"><svg viewBox="0 0 15 15" class="segno"><path class="qrline" stroke="#12352e" d="M0 0.5h7m1 0h1m1 0h1m1 0h1m1 0h1m-15 1h1m5 0h1m1 0h2m1 0h1m2 0h1m-15 1h1m1 0h3m1 0h1m1 0h7m-15 1h1m1 0h3m1 0h1m1 0h4m1 0h1m-14 1h1m1 0h3m1 0h1m2 0h1m2 0h2m-14 1h1m5 0h1m2 0h1m3 0h2m-15 1h7m3 0h1m1 0h2m-5 1h3m1 0h1m-14 1h1m3 0h1m2 0h7m-13 1h2m2 0h1m1 0h1m1 0h1m1 0h2m1 0h1m-15 1h1m1 0h4m1 0h2m2 0h1m2 0h1m-14 1h2m2 0h5m1 0h2m1 0h1m-15 1h3m1 0h1m5 0h1m1 0h1m1 0h1m-14 1h1m1 0h1m1 0h1m1 0h5m2 0h1m-15 1h1m1 0h3m1 0h1m3 0h4"/></svg></div>
+          </div>
+          <div class="card__photos">
+            <figure><div class="card__ph card__ph--before"></div><figcaption>Před</figcaption></figure>
+            <figure><div class="card__ph card__ph--after"></div><figcaption>Po</figcaption></figure>
+          </div>
+          <dl class="card__rows">
+            <div><dt>OE číslo</dt><dd>5E0 807 221</dd></div>
+            <div><dt>Díl</dt><dd>Kryt předního nárazníku</dd></div>
+            <div><dt>Renovace</dt><dd>11. 12. 2026</dd></div>
+            <div><dt>Výstupní kontrola</dt><dd><span class="card__ok" aria-hidden="true"></span>Schváleno · jméno technika</dd></div>
+          </dl>
+        </div>
+      </div>
     </section>
 
     <section class="split">
@@ -106,10 +142,23 @@
         <div><h3>Souhlas klienta</h3><p>Renovovaný díl použijeme jen s&nbsp;informovaným souhlasem klienta. Bez automatického příslibu úhrady.</p></div>
         <div><h3>Pilotní projekt</h3><p>Šest měsíců: dohoda o&nbsp;pravidlech, opravy s&nbsp;evidencí nákladů a&nbsp;kvality, společné vyhodnocení.</p></div>
       </div>
+      <div class="pilot">
+        <h3 class="pilot__label">Pilotní projekt na šest měsíců</h3>
+        <ol class="pilot__steps"><li><span class="pilot__when">Měsíc 1</span><p>Dohoda o&nbsp;cenách, výběru dílů, odpovědnosti a&nbsp;schvalování.</p></li><li><span class="pilot__when">Měsíce 2–5</span><p>Opravy s&nbsp;evidencí nákladů, kvality a&nbsp;dostupnosti dílů.</p></li><li><span class="pilot__when">Měsíc 6</span><p>Vyhodnocení celkových úspor a&nbsp;rozhodnutí o&nbsp;rozšíření.</p></li></ol>
+      </div>
+      <div class="measure">
+        <h3 class="pilot__label">Co budeme společně měřit</h3>
+        <div class="measure__cols"><div class="col"><h3>Ekonomika</h3><p>Celková cena opravy, úspora na dílech, délka opravy.</p></div><div class="col"><h3>Kvalita</h3><p>Reklamace, dostupnost, schválené a&nbsp;odmítnuté díly.</p></div><div class="col"><h3>Udržitelnost</h3><p>Počet a&nbsp;hmotnost znovu použitých dílů.</p></div></div>
+      </div>
       <div class="insurers__foot">
         <p class="insurers__law">Nařízení (EU) 2026/1738 o&nbsp;oběhovosti vozidel posouvá automobilový průmysl k&nbsp;opětovnému použití a&nbsp;renovaci dílů. <a href="https://eur-lex.europa.eu/eli/reg/2026/1738/oj" target="_blank" rel="noopener">EUR-Lex</a></p>
         <button class="button button--light" type="button" data-open-form="partner">Domluvit pilot</button>
       </div>
+    </section>
+
+    <section class="cols" aria-labelledby="ben-title">
+      <h2 class="label" id="ben-title">Přínos pro majitele vozů</h2>
+      <div class="cols__grid"><div class="col"><h3>Dostupnější oprava</h3><p>Transparentní alternativa k&nbsp;novému dílu. Případnou úsporu na spoluúčasti lze sjednat s&nbsp;pojišťovnou.</p></div><div class="col"><h3>Delší život vozu</h3><p>Ekonomicky dostupná a&nbsp;bezpečná oprava může omezit případy, kdy se oprava auta přestane vyplácet.</p></div><div class="col"><h3>Informovaný souhlas</h3><p>Před opravou vysvětlíme původ, stav, záruku a&nbsp;cenu dílu. Souhlas majitele zaznamenáme.</p></div></div>
     </section>
 
     <section class="quality" aria-labelledby="q-title">
@@ -125,6 +174,12 @@
           <ul class="list list--no"><li>Airbagy a&nbsp;bezpečnostní pásy</li><li>Brzdy a&nbsp;řízení</li><li>Nosné díly</li><li>Další bezpečnostně kritické součásti</li></ul>
         </div>
       </div>
+    </section>
+
+    <section class="cols cols--base" aria-labelledby="base-title">
+      <h2 class="label" id="base-title">Zázemí</h2>
+      <p class="cols__title">Samostatná firma s&nbsp;fungujícím zázemím.</p>
+      <div class="cols__grid"><div class="col"><h3>Lidé a&nbsp;know-how</h3><p>Zkušení technici a&nbsp;zavedené procesy kontroly kvality.</p></div><div class="col"><h3>Lakovna a&nbsp;technologie</h3><p>Vlastní pracoviště pro renovaci a&nbsp;přípravu dílů.</p></div><div class="col"><h3>Sklady a&nbsp;logistika</h3><p>Skladové prostory a&nbsp;vlastní dodávky pro svoz, evidenci a&nbsp;expedici.</p></div></div>
     </section>
 
   </main>

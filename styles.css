@@ -146,9 +146,39 @@ a { color: inherit; text-decoration: none; }
 }
 .hero__more:hover .arrow { background: var(--mint-bright); }
 
-/* ---------- Steps ---------- */
-.steps { padding: clamp(64px, 9vw, 140px) var(--pad); border-top: 1px solid var(--line); }
-.steps > .label { margin-bottom: 32px; }
+/* ---------- Steps + procesní kruh ---------- */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--pad);
+  padding: clamp(64px, 9vw, 140px) var(--pad);
+  border-top: 1px solid var(--line);
+}
+.steps > .label { grid-column: 1 / -1; margin-bottom: 32px; }
+.steps__ring {
+  grid-column: 1 / span 4;
+  position: sticky; top: 110px; align-self: start;
+  max-width: 340px;
+}
+.ring { display: block; width: 100%; height: auto; transform: rotate(0deg); }
+.ring__seg { stroke: var(--green); fill: none; transition: stroke .3s ease, fill .3s ease; }
+.ring__head { stroke: none; fill: var(--green); }
+.steps[data-active] .ring__seg { stroke: #C9DDD2; }
+.steps[data-active] .ring__head { fill: #C9DDD2; }
+.steps[data-active="0"] .ring__seg[data-seg="0"],
+.steps[data-active="1"] .ring__seg[data-seg="1"],
+.steps[data-active="2"] .ring__seg[data-seg="2"],
+.steps[data-active="3"] .ring__seg[data-seg="3"] { stroke: var(--green); }
+.steps[data-active="3"] .ring__head { fill: var(--green); }
+.steps__center {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 0 22%;
+}
+.steps__no { font-size: 14px; color: var(--green); }
+.steps__name { margin-top: 6px; font-size: clamp(18px, 1.7vw, 24px); line-height: 1.15; letter-spacing: -0.01em; }
+.steps__list { grid-column: 6 / -1; }
+
 .step { border-bottom: 1px solid var(--line); }
 .step:first-of-type { border-top: 1px solid var(--line); }
 .step summary {
@@ -161,13 +191,98 @@ a { color: inherit; text-decoration: none; }
   list-style: none;
 }
 .step summary::-webkit-details-marker { display: none; }
-.step__no { font-size: 14px; color: var(--green); }
+.step__no { font-size: 14px; color: var(--green); display: inline-flex; align-items: center; gap: 8px; }
+.step__mini { width: 26px; height: 26px; display: none; }
 .step__title { font-size: clamp(32px, 4vw, 56px); line-height: 1; letter-spacing: -0.025em; }
 .step__icon { font-size: 26px; line-height: 1; transition: transform .25s ease; color: var(--green); }
 .step[open] .step__icon { transform: rotate(180deg); }
 .step summary:hover .step__title { color: var(--green); }
-.step__body { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--pad); padding: 0 0 32px; }
-.step__body p { grid-column: 7 / span 5; font-size: 19px; line-height: 1.4; }
+.step__body { padding: 0 0 32px calc(64px + var(--pad)); }
+.step__body p { font-size: 19px; line-height: 1.4; max-width: 30em; }
+
+/* ---------- Digitální pas dílu ---------- */
+.pass {
+  display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--pad); row-gap: 56px;
+  padding: clamp(64px, 9vw, 140px) var(--pad);
+  border-top: 1px solid var(--line);
+}
+.pass__text { grid-column: 1 / span 6; }
+.pass__title {
+  margin-top: 24px;
+  font-size: clamp(34px, 4.2vw, 64px); line-height: 1.02; letter-spacing: -0.03em;
+  max-width: 12em;
+}
+.pass__lead { margin-top: 24px; font-size: 19px; line-height: 1.4; max-width: 30em; }
+.pass .list { margin-top: 32px; max-width: 30em; }
+.pass__note { margin-top: 28px; font-size: 14px; color: var(--muted); max-width: 36em; }
+.pass__card { grid-column: 8 / -1; align-self: center; }
+
+.card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 22px;
+  box-shadow: 0 24px 60px -30px rgba(18, 53, 46, 0.35);
+  max-width: 460px;
+}
+.card__top { display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: var(--muted); }
+.card__badge { background: var(--mint); color: var(--forest); border-radius: 3px; padding: 3px 8px; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+.card__id {
+  display: flex; justify-content: space-between; align-items: flex-end; gap: 16px;
+  margin-top: 22px; padding-bottom: 20px; border-bottom: 1px solid var(--line);
+}
+.card__k { display: block; font-size: 13px; color: var(--muted); }
+.card__no { display: block; margin-top: 4px; font-size: clamp(30px, 3vw, 42px); letter-spacing: -0.02em; line-height: 1; }
+.card__qr { width: 86px; flex: none; }
+.card__qr svg { display: block; width: 100%; height: auto; }
+.card__photos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+.card__photos figure { margin: 0; }
+.card__ph {
+  aspect-ratio: 4 / 3; border-radius: 6px;
+  background: var(--mint-soft) url("/naraznik.svg") no-repeat;
+  background-size: 230% auto;
+}
+.card__ph--before { background-position: 8% 55%; }
+.card__ph--after { background-position: 92% 55%; }
+.card__photos figcaption { margin-top: 6px; font-size: 13px; color: var(--muted); }
+.card__rows { margin: 16px 0 0; }
+.card__rows > div { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.card__rows > div:last-child { border-bottom: 0; }
+.card__rows dt { color: var(--muted); white-space: nowrap; }
+.card__rows dd { margin: 0; text-align: right; display: inline-flex; align-items: center; gap: 8px; }
+.card__ok { width: 9px; height: 9px; border-radius: 50%; background: var(--green); }
+
+/* ---------- Pilot a měření (v sekci pojišťovny) ---------- */
+.pilot, .measure { margin-top: clamp(56px, 7vw, 96px); }
+.pilot__label { font-size: 15px; color: var(--mint-bright); margin-bottom: 20px; }
+.pilot__steps {
+  list-style: none; padding: 0; margin: 0;
+  display: grid; grid-template-columns: 1fr 1.6fr 1fr;
+}
+.pilot__steps li { position: relative; padding: 26px 24px 0 0; border-top: 2px solid rgba(232, 242, 236, 0.25); }
+.pilot__steps li::before {
+  content: ""; position: absolute; top: -7px; left: 0;
+  width: 12px; height: 12px; border-radius: 50%; background: var(--mint-bright);
+}
+.pilot__steps li:nth-child(2) { border-top-color: var(--mint-bright); }
+.pilot__when { font-size: 22px; color: #fff; letter-spacing: -0.01em; }
+.pilot__steps p { margin-top: 10px; font-size: 16px; line-height: 1.45; max-width: 22em; }
+.measure__cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--pad); }
+.measure__cols .col { border-top: 1px solid rgba(232, 242, 236, 0.25); padding-top: 16px; }
+.measure__cols h3 { font-size: 18px; color: #fff; }
+.measure__cols p { margin-top: 8px; font-size: 15px; line-height: 1.45; }
+
+/* ---------- Sloupce: přínos, zázemí ---------- */
+.cols { padding: clamp(64px, 9vw, 140px) var(--pad); }
+.cols__title {
+  margin-top: 24px;
+  font-size: clamp(32px, 4vw, 60px); line-height: 1.04; letter-spacing: -0.03em; max-width: 14em;
+}
+.cols__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--pad); margin-top: 40px; }
+.cols .col { border-top: 1px solid var(--line); padding-top: 20px; }
+.cols .col h3 { font-size: clamp(22px, 2vw, 28px); letter-spacing: -0.015em; }
+.cols .col p { margin-top: 12px; font-size: 17px; line-height: 1.45; max-width: 24em; }
+.cols--base { border-top: 1px solid var(--line); }
 
 /* ---------- Split: servisy / výkup ---------- */
 .split {
@@ -338,17 +453,22 @@ a { color: inherit; text-decoration: none; }
   .hero { grid-template-rows: auto; row-gap: 32px; min-height: 0; }
   .hero__title, .hero__art, .hero__lead, .hero__meta, .hero__more { grid-column: 1 / -1; grid-row: auto; }
   .hero__art { padding-top: 0; }
-  .step summary { grid-template-columns: 44px 1fr auto; }
-  .step__body p { grid-column: 1 / -1; padding-left: calc(44px + var(--pad)); }
+  .steps__ring { display: none; }
+  .steps__list { grid-column: 1 / -1; }
+  .step summary { grid-template-columns: 76px 1fr auto; }
+  .step__mini { display: block; }
+  .step__body { padding-left: calc(76px + var(--pad)); }
   .split { grid-template-columns: 1fr; }
   .split__col + .split__col { border-left: 0; border-top: 1px solid var(--line); }
-  .insurers__cols { grid-template-columns: 1fr; }
+  .insurers__cols, .measure__cols, .cols__grid { grid-template-columns: 1fr; }
+  .pilot__steps { grid-template-columns: 1fr; gap: 28px; }
+  .pass__text, .pass__card { grid-column: 1 / -1; }
   .quality__title, .quality__lists { grid-column: 1 / -1; }
 }
 @media (max-width: 520px) {
   .logo img { height: 38px; }
   .form__grid, .quality__lists { grid-template-columns: 1fr; }
-  .step__body p { padding-left: 0; }
+  .step__body { padding-left: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {

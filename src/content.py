@@ -12,6 +12,7 @@ CS = {
     "hero_more": "Jak to funguje",
     "art_alt": "Nárazník složený z bodů: vlevo opotřebovaný, vpravo renovovaný",
     "how_label": "Jak to funguje",
+    "ring_default": "Od výkupu po dodání",
     "steps": [
         ("Výkup", "Díly přebíráme od partnerských autoservisů, karosáren a demontážních center. Před převzetím ověřujeme původ, vlastnictví a právní status dílu."),
         ("Kontrola", "Posuzujeme technický stav, kompatibilitu a to, zda je renovace podle postupů výrobce vůbec možná. Co nevyhoví, nevezmeme."),
@@ -62,6 +63,7 @@ DE = {
     "hero_more": "So funktioniert’s",
     "art_alt": "Stoßfänger aus Punkten: links abgenutzt, rechts aufbereitet",
     "how_label": "So funktioniert’s",
+    "ring_default": "Vom Ankauf bis zur Lieferung",
     "steps": [
         ("Ankauf", "Wir übernehmen Teile von Partnerwerkstätten, Karosseriebetrieben und Demontagebetrieben. Vor der Übernahme prüfen wir Herkunft, Eigentum und rechtlichen Status."),
         ("Prüfung", "Wir bewerten technischen Zustand, Kompatibilität und ob eine Aufbereitung nach Herstellervorgaben überhaupt möglich ist. Was nicht passt, nehmen wir nicht an."),
@@ -112,6 +114,7 @@ EN = {
     "hero_more": "How it works",
     "art_alt": "Bumper made of dots: worn on the left, refurbished on the right",
     "how_label": "How it works",
+    "ring_default": "From buy-back to delivery",
     "steps": [
         ("Buy-back", "We take parts from partner garages, body shops and dismantlers. Before acceptance we verify origin, ownership and legal status."),
         ("Inspection", "We assess technical condition, compatibility and whether refurbishment within the manufacturer’s guidelines is possible at all. If it doesn’t pass, we don’t take it."),
@@ -151,3 +154,98 @@ EN = {
 }
 
 LANGS = [("cs", "CZ", "/", CS), ("de", "DE", "/de/", DE), ("en", "EN", "/en/", EN)]
+
+
+# ---------- Rozšíření z prezentací: digitální pas, pilot, přínos, zázemí ----------
+CS.update({
+    "nav_pass": "Digitální pas",
+    "hero_lead": "Vykupujeme opravitelné originální díly, odborně je renovujeme a dodáváme servisům, karosárnám i pro pojistné opravy. Každý díl má vlastní digitální pas.",
+    "pass_label": "Digitální pas dílu",
+    "pass_title": "Každý díl má svou historii. Stačí načíst QR kód.",
+    "pass_text": "Na každém renovovaném dílu je QR kód. Po načtení telefonem uvidíte jeho digitální pas: odkud díl pochází, co se s ním dělo a kdo ho zkontroloval.",
+    "pass_items": ["Naše číslo dílu", "OE číslo dílu", "Fotografie před renovací a po ní", "Datum renovace", "Výstupní kontrola se jménem technika"],
+    "pass_note": "Nařízení (EU) 2026/1738 zavádí digitální pas pro vozidla. Náš pas dílu na tento princip navazuje a jde o krok dál: k jednotlivému dílu.",
+    "card_sample": "Ukázka", "card_title": "Digitální pas dílu",
+    "card_no": "Číslo dílu", "card_oe": "OE číslo", "card_part": "Díl", "card_part_v": "Kryt předního nárazníku",
+    "card_before": "Před", "card_after": "Po", "card_date": "Renovace", "card_check": "Výstupní kontrola", "card_check_v": "Schváleno · jméno technika", "card_date_v": "11. 12. 2026",
+    "pilot_label": "Pilotní projekt na šest měsíců",
+    "pilot": [("Měsíc 1", "Dohoda o cenách, výběru dílů, odpovědnosti a schvalování."),
+              ("Měsíce 2–5", "Opravy s evidencí nákladů, kvality a dostupnosti dílů."),
+              ("Měsíc 6", "Vyhodnocení celkových úspor a rozhodnutí o rozšíření.")],
+    "measure_label": "Co budeme společně měřit",
+    "measure": [("Ekonomika", "Celková cena opravy, úspora na dílech, délka opravy."),
+                ("Kvalita", "Reklamace, dostupnost, schválené a odmítnuté díly."),
+                ("Udržitelnost", "Počet a hmotnost znovu použitých dílů.")],
+    "ben_label": "Přínos pro majitele vozů",
+    "ben": [("Dostupnější oprava", "Transparentní alternativa k novému dílu. Případnou úsporu na spoluúčasti lze sjednat s pojišťovnou."),
+            ("Delší život vozu", "Ekonomicky dostupná a bezpečná oprava může omezit případy, kdy se oprava auta přestane vyplácet."),
+            ("Informovaný souhlas", "Před opravou vysvětlíme původ, stav, záruku a cenu dílu. Souhlas majitele zaznamenáme.")],
+    "base_label": "Zázemí",
+    "base_title": "Samostatná firma s fungujícím zázemím.",
+    "base": [("Lidé a know-how", "Zkušení technici a zavedené procesy kontroly kvality."),
+             ("Lakovna a technologie", "Vlastní pracoviště pro renovaci a přípravu dílů."),
+             ("Sklady a logistika", "Skladové prostory a vlastní dodávky pro svoz, evidenci a expedici.")],
+})
+CS["steps"][3] = ("Dodání", "Díly evidujeme podle OEM čísla. Každý dostane digitální pas s QR kódem, fotografiemi a podmínkami reklamace.")
+
+DE.update({
+    "nav_pass": "Digitaler Pass",
+    "hero_lead": "Wir kaufen reparierbare Originalteile an, bereiten sie fachgerecht auf und liefern sie an Werkstätten, Karosseriebetriebe und für Versicherungsreparaturen. Jedes Teil hat einen eigenen digitalen Pass.",
+    "pass_label": "Digitaler Teilepass",
+    "pass_title": "Jedes Teil hat seine Geschichte. QR-Code scannen genügt.",
+    "pass_text": "Auf jedem aufbereiteten Teil sitzt ein QR-Code. Mit dem Smartphone gescannt, zeigt er den digitalen Pass: woher das Teil stammt, was damit geschah und wer es geprüft hat.",
+    "pass_items": ["Unsere Teilenummer", "OE-Teilenummer", "Fotos vor und nach der Aufbereitung", "Datum der Aufbereitung", "Ausgangskontrolle mit Name des Technikers"],
+    "pass_note": "Die Verordnung (EU) 2026/1738 führt einen digitalen Pass für Fahrzeuge ein. Unser Teilepass knüpft an dieses Prinzip an und geht einen Schritt weiter: bis zum einzelnen Teil.",
+    "card_sample": "Beispiel", "card_title": "Digitaler Teilepass",
+    "card_no": "Teilenummer", "card_oe": "OE-Nummer", "card_part": "Teil", "card_part_v": "Stoßfängerverkleidung vorn",
+    "card_before": "Vorher", "card_after": "Nachher", "card_date": "Aufbereitung", "card_check": "Ausgangskontrolle", "card_check_v": "Freigegeben · Name des Technikers", "card_date_v": "11.12.2026",
+    "pilot_label": "Sechsmonatiges Pilotprojekt",
+    "pilot": [("Monat 1", "Vereinbarung zu Preisen, Teileauswahl, Verantwortung und Freigabe."),
+              ("Monate 2–5", "Reparaturen mit Erfassung von Kosten, Qualität und Teileverfügbarkeit."),
+              ("Monat 6", "Auswertung der Gesamteinsparungen und Entscheidung über die Ausweitung.")],
+    "measure_label": "Was wir gemeinsam messen",
+    "measure": [("Wirtschaftlichkeit", "Gesamtkosten der Reparatur, Einsparung bei Teilen, Reparaturdauer."),
+                ("Qualität", "Reklamationen, Verfügbarkeit, freigegebene und abgelehnte Teile."),
+                ("Nachhaltigkeit", "Anzahl und Gewicht wiederverwendeter Teile.")],
+    "ben_label": "Vorteile für Fahrzeughalter",
+    "ben": [("Günstigere Reparatur", "Eine transparente Alternative zum Neuteil. Eine mögliche Ersparnis bei der Selbstbeteiligung lässt sich mit der Versicherung vereinbaren."),
+            ("Längeres Fahrzeugleben", "Eine bezahlbare und sichere Reparatur kann Fälle reduzieren, in denen sich eine Reparatur nicht mehr lohnt."),
+            ("Informierte Zustimmung", "Vor der Reparatur erklären wir Herkunft, Zustand, Garantie und Preis des Teils. Die Zustimmung des Halters wird dokumentiert.")],
+    "base_label": "Hintergrund",
+    "base_title": "Ein eigenständiges Unternehmen mit eingespielter Infrastruktur.",
+    "base": [("Menschen und Know-how", "Erfahrene Techniker und etablierte Qualitätskontrollen."),
+             ("Lackiererei und Technik", "Eigene Arbeitsplätze für Aufbereitung und Vorbereitung der Teile."),
+             ("Lager und Logistik", "Lagerflächen und eigene Transporter für Abholung, Erfassung und Versand.")],
+})
+DE["steps"][3] = ("Lieferung", "Wir erfassen Teile nach OEM-Nummer. Jedes Teil erhält einen digitalen Pass mit QR-Code, Fotos und Reklamationsbedingungen.")
+
+EN.update({
+    "nav_pass": "Digital passport",
+    "hero_lead": "We buy repairable original parts, refurbish them professionally and supply them to garages, body shops and insurance repairs. Every part has its own digital passport.",
+    "pass_label": "Digital part passport",
+    "pass_title": "Every part has a history. Just scan the QR code.",
+    "pass_text": "Each refurbished part carries a QR code. Scan it with a phone to open its digital passport: where the part came from, what was done to it and who checked it.",
+    "pass_items": ["Our part number", "OE part number", "Photos before and after refurbishment", "Refurbishment date", "Final inspection with the technician’s name"],
+    "pass_note": "Regulation (EU) 2026/1738 introduces a digital passport for vehicles. Our part passport builds on that principle and takes it one step further: down to the individual part.",
+    "card_sample": "Sample", "card_title": "Digital part passport",
+    "card_no": "Part number", "card_oe": "OE number", "card_part": "Part", "card_part_v": "Front bumper cover",
+    "card_before": "Before", "card_after": "After", "card_date": "Refurbished", "card_check": "Final inspection", "card_check_v": "Approved · technician’s name", "card_date_v": "11 Dec 2026",
+    "pilot_label": "Six-month pilot project",
+    "pilot": [("Month 1", "Agreement on prices, part selection, responsibilities and approvals."),
+              ("Months 2–5", "Repairs with tracking of costs, quality and part availability."),
+              ("Month 6", "Evaluation of total savings and a decision on scaling up.")],
+    "measure_label": "What we’ll measure together",
+    "measure": [("Economics", "Total repair cost, savings on parts, repair time."),
+                ("Quality", "Claims, availability, approved and rejected parts."),
+                ("Sustainability", "Number and weight of reused parts.")],
+    "ben_label": "Benefits for vehicle owners",
+    "ben": [("More affordable repair", "A transparent alternative to a new part. Any saving on the excess can be agreed with the insurer."),
+            ("Longer vehicle life", "An affordable and safe repair can reduce cases where repairing the car no longer makes sense."),
+            ("Informed consent", "Before the repair we explain the part’s origin, condition, warranty and price. The owner’s consent is recorded.")],
+    "base_label": "Background",
+    "base_title": "An independent company with established facilities.",
+    "base": [("People and know-how", "Experienced technicians and established quality control."),
+             ("Paint shop and technology", "Dedicated workstations for refurbishing and preparing parts."),
+             ("Storage and logistics", "Warehouse space and our own vans for collection, logging and dispatch.")],
+})
+EN["steps"][3] = ("Delivery", "Parts are catalogued by OEM number. Each one gets a digital passport with a QR code, photos and claims terms.")

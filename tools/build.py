@@ -10,6 +10,8 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "src"))
 from content import LANGS  # noqa: E402
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+from marks import ring_svg, four_steps  # noqa: E402
 
 # Czech: keep one-letter prepositions/conjunctions with the next word
 CZ_NBSP = re.compile(r"(?<![\w&])([kKsSvVzZoOuUaAiI]) ")
@@ -30,19 +32,26 @@ def render(lang, home, data):
 
     values = {}
     for key, val in data.items():
+        if key == "steps":
+            continue
         if isinstance(val, list) and val and isinstance(val[0], tuple):
+            if key == "pilot":
+                values[key] = "".join(f'<li><span class="pilot__when">{fix(a)}</span><p>{fix(b)}</p></li>' for a, b in val)
+            else:
+                values[key] = "".join(f'<div class="col"><h3>{fix(a)}</h3><p>{fix(b)}</p></div>' for a, b in val)
             continue
         if isinstance(val, list):
             values[key] = "".join(f"<li>{fix(v)}</li>" for v in val)
         else:
             values[key] = esc(fix(val))
 
+    mini = [four_steps(20, 20, 14, 4.2, "#167C59", active=k, dim="#C9DDD2") for k in range(4)]
     steps = []
     for i, (title, body) in enumerate(data["steps"], 1):
         steps.append(
-            f'''      <details class="step">
+            f'''      <details class="step" data-step="{i - 1}" data-name="{fix(title)}">
         <summary>
-          <span class="step__no">({i:02d})</span>
+          <span class="step__no"><svg class="step__mini" viewBox="0 0 40 40" aria-hidden="true">{mini[i - 1]}</svg>({i:02d})</span>
           <span class="step__title">{fix(title)}</span>
           <span class="step__icon" aria-hidden="true">↓</span>
         </summary>
@@ -50,6 +59,10 @@ def render(lang, home, data):
       </details>'''
         )
     values["steps"] = "\n".join(steps)
+    values["ring"] = ring_svg([t for t, _ in data["steps"]])
+    import segno
+    qr = segno.make("GRP-0012", error="m").svg_inline(scale=1, border=0, dark="#12352E", omitsize=True)
+    values["qr"] = qr
     values["lang"] = lang
     values["home"] = home
     values["langs"] = " ".join(

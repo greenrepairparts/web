@@ -21,6 +21,7 @@
 
     <nav class="nav" id="nav" aria-label="Menu">
       <a href="#jak">How it works</a>
+      <a href="#pas">Digital passport</a>
       <a href="#servisy">For garages</a>
       <a href="#vykup">We buy parts</a>
       <a href="#pojistovny">For insurers</a>
@@ -40,45 +41,80 @@
       <figure class="hero__art">
         <img src="/naraznik.svg" alt="Bumper made of dots: worn on the left, refurbished on the right" width="640" height="230">
       </figure>
-      <p class="hero__lead">We buy repairable original parts, refurbish them professionally and supply them to garages, body shops and insurance repairs. With proven origin and documented condition.</p>
+      <p class="hero__lead">We buy repairable original parts, refurbish them professionally and supply them to garages, body shops and insurance repairs. Every part has its own digital passport.</p>
       <p class="hero__meta">Buy-back, refurbishment<br>and distribution of car parts</p>
       <a class="hero__more" href="#jak">How it works <span class="arrow" aria-hidden="true">↓</span></a>
     </section>
 
     <section class="steps" id="jak" aria-labelledby="jak-title">
       <h2 class="label" id="jak-title">How it works</h2>
-      <details class="step">
+      <div class="steps__ring">
+        <svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><path class="ring__seg" data-seg="0" d="M106.80 22.30A78 78 0 0 1 177.70 93.20" fill="none" stroke-width="16"/><path class="ring__seg" data-seg="1" d="M177.70 106.80A78 78 0 0 1 106.80 177.70" fill="none" stroke-width="16"/><path class="ring__seg" data-seg="2" d="M93.20 177.70A78 78 0 0 1 22.30 106.80" fill="none" stroke-width="16"/><path class="ring__seg" data-seg="3" d="M22.30 93.20A78 78 0 0 1 79.05 24.87" fill="none" stroke-width="16"/><path class="ring__seg ring__head" data-seg="3" d="M74.54 8.68L102.79 22.05L83.57 41.05Z"/></svg>
+        <div class="steps__center"><span class="steps__no" id="ring-no">01–04</span><span class="steps__name" id="ring-name">From buy-back to delivery</span></div>
+      </div>
+      <div class="steps__list">
+      <details class="step" data-step="0" data-name="Buy-back">
         <summary>
-          <span class="step__no">(01)</span>
+          <span class="step__no"><svg class="step__mini" viewBox="0 0 40 40" aria-hidden="true"><path d="M21.95 6.14A14 14 0 0 1 33.86 18.05" fill="none" stroke="#167C59" stroke-width="4.2" stroke-linecap="butt"/><path d="M33.86 21.95A14 14 0 0 1 21.95 33.86" fill="none" stroke="#C9DDD2" stroke-width="4.2" stroke-linecap="butt"/><path d="M18.05 33.86A14 14 0 0 1 6.14 21.95" fill="none" stroke="#C9DDD2" stroke-width="4.2" stroke-linecap="butt"/><path d="M6.14 18.05A14 14 0 0 1 14.42 7.16" fill="none" stroke="#C9DDD2" stroke-width="4.2" stroke-linecap="butt"/><path d="M12.67 3.11L20.57 6.01L16.18 11.20Z" fill="#C9DDD2"/></svg>(01)</span>
           <span class="step__title">Buy-back</span>
           <span class="step__icon" aria-hidden="true">↓</span>
         </summary>
         <div class="step__body"><p>We take parts from partner garages, body shops and dismantlers. Before acceptance we verify origin, ownership and legal status.</p></div>
       </details>
-      <details class="step">
+      <details class="step" data-step="1" data-name="Inspection">
         <summary>
-          <span class="step__no">(02)</span>
+          <span class="step__no"><svg class="step__mini" viewBox="0 0 40 40" aria-hidden="true"><path d="M21.95 6.14A14 14 0 0 1 33.86 18.05" fill="none" stroke="#C9DDD2" stroke-width="4.2" stroke-linecap="butt"/><path d="M33.86 21.95A14 14 0 0 1 21.95 33.86" fill="none" stroke="#167C59" stroke-width="4.2" stroke-linecap="butt"/><path d="M18.05 33.86A14 14 0 0 1 6.14 21.95" fill="none" stroke="#C9DDD2" stroke-width="4.2" stroke-linecap="butt"/><path d="M6.14 18.05A14 14 0 0 1 14.42 7.16" fill="none" stroke="#C9DDD2" stroke-width="4.2" stroke-linecap="butt"/><path d="M12.67 3.11L20.57 6.01L16.18 11.20Z" fill="#C9DDD2"/></svg>(02)</span>
           <span class="step__title">Inspection</span>
           <span class="step__icon" aria-hidden="true">↓</span>
         </summary>
         <div class="step__body"><p>We assess technical condition, compatibility and whether refurbishment within the manufacturer’s guidelines is possible at all. If it doesn’t pass, we don’t take it.</p></div>
       </details>
-      <details class="step">
+      <details class="step" data-step="2" data-name="Refurbishment">
         <summary>
-          <span class="step__no">(03)</span>
+          <span class="step__no"><svg class="step__mini" viewBox="0 0 40 40" aria-hidden="true"><path d="M21.95 6.14A14 14 0 0 1 33.86 18.05" fill="none" stroke="#C9DDD2" stroke-width="4.2" stroke-linecap="butt"/><path d="M33.86 21.95A14 14 0 0 1 21.95 33.86" fill="none" stroke="#C9DDD2" stroke-width="4.2" stroke-linecap="butt"/><path d="M18.05 33.86A14 14 0 0 1 6.14 21.95" fill="none" stroke="#167C59" stroke-width="4.2" stroke-linecap="butt"/><path d="M6.14 18.05A14 14 0 0 1 14.42 7.16" fill="none" stroke="#C9DDD2" stroke-width="4.2" stroke-linecap="butt"/><path d="M12.67 3.11L20.57 6.01L16.18 11.20Z" fill="#C9DDD2"/></svg>(03)</span>
           <span class="step__title">Refurbishment</span>
           <span class="step__icon" aria-hidden="true">↓</span>
         </summary>
         <div class="step__body"><p>Repairs are carried out at one central workshop following approved procedures, and only to the extent the manufacturer allows. Every part goes through a final inspection.</p></div>
       </details>
-      <details class="step">
+      <details class="step" data-step="3" data-name="Delivery">
         <summary>
-          <span class="step__no">(04)</span>
+          <span class="step__no"><svg class="step__mini" viewBox="0 0 40 40" aria-hidden="true"><path d="M21.95 6.14A14 14 0 0 1 33.86 18.05" fill="none" stroke="#C9DDD2" stroke-width="4.2" stroke-linecap="butt"/><path d="M33.86 21.95A14 14 0 0 1 21.95 33.86" fill="none" stroke="#C9DDD2" stroke-width="4.2" stroke-linecap="butt"/><path d="M18.05 33.86A14 14 0 0 1 6.14 21.95" fill="none" stroke="#C9DDD2" stroke-width="4.2" stroke-linecap="butt"/><path d="M6.14 18.05A14 14 0 0 1 14.42 7.16" fill="none" stroke="#167C59" stroke-width="4.2" stroke-linecap="butt"/><path d="M12.67 3.11L20.57 6.01L16.18 11.20Z" fill="#167C59"/></svg>(04)</span>
           <span class="step__title">Delivery</span>
           <span class="step__icon" aria-hidden="true">↓</span>
         </summary>
-        <div class="step__body"><p>Parts are catalogued by OEM number. Each comes with a condition report, photos and claims terms.</p></div>
+        <div class="step__body"><p>Parts are catalogued by OEM number. Each one gets a digital passport with a QR code, photos and claims terms.</p></div>
       </details>
+      </div>
+    </section>
+
+    <section class="pass" id="pas" aria-labelledby="pass-title">
+      <div class="pass__text">
+        <h2 class="label" id="pass-title">Digital part passport</h2>
+        <p class="pass__title">Every part has a history. Just scan the QR code.</p>
+        <p class="pass__lead">Each refurbished part carries a QR code. Scan it with a phone to open its digital passport: where the part came from, what was done to it and who checked it.</p>
+        <ul class="list"><li>Our part number</li><li>OE part number</li><li>Photos before and after refurbishment</li><li>Refurbishment date</li><li>Final inspection with the technician’s name</li></ul>
+        <p class="pass__note">Regulation (EU) 2026/1738 introduces a digital passport for vehicles. Our part passport builds on that principle and takes it one step further: down to the individual part.</p>
+      </div>
+      <div class="pass__card" aria-label="Digital part passport – Sample">
+        <div class="card">
+          <div class="card__top"><span class="card__badge">Sample</span><span>Digital part passport</span></div>
+          <div class="card__id">
+            <div><span class="card__k">Part number</span><span class="card__no">GRP-0012</span></div>
+            <div class="card__qr"><svg viewBox="0 0 15 15" class="segno"><path class="qrline" stroke="#12352e" d="M0 0.5h7m1 0h1m1 0h1m1 0h1m1 0h1m-15 1h1m5 0h1m1 0h2m1 0h1m2 0h1m-15 1h1m1 0h3m1 0h1m1 0h7m-15 1h1m1 0h3m1 0h1m1 0h4m1 0h1m-14 1h1m1 0h3m1 0h1m2 0h1m2 0h2m-14 1h1m5 0h1m2 0h1m3 0h2m-15 1h7m3 0h1m1 0h2m-5 1h3m1 0h1m-14 1h1m3 0h1m2 0h7m-13 1h2m2 0h1m1 0h1m1 0h1m1 0h2m1 0h1m-15 1h1m1 0h4m1 0h2m2 0h1m2 0h1m-14 1h2m2 0h5m1 0h2m1 0h1m-15 1h3m1 0h1m5 0h1m1 0h1m1 0h1m-14 1h1m1 0h1m1 0h1m1 0h5m2 0h1m-15 1h1m1 0h3m1 0h1m3 0h4"/></svg></div>
+          </div>
+          <div class="card__photos">
+            <figure><div class="card__ph card__ph--before"></div><figcaption>Before</figcaption></figure>
+            <figure><div class="card__ph card__ph--after"></div><figcaption>After</figcaption></figure>
+          </div>
+          <dl class="card__rows">
+            <div><dt>OE number</dt><dd>5E0 807 221</dd></div>
+            <div><dt>Part</dt><dd>Front bumper cover</dd></div>
+            <div><dt>Refurbished</dt><dd>11 Dec 2026</dd></div>
+            <div><dt>Final inspection</dt><dd><span class="card__ok" aria-hidden="true"></span>Approved · technician’s name</dd></div>
+          </dl>
+        </div>
+      </div>
     </section>
 
     <section class="split">
@@ -106,10 +142,23 @@
         <div><h3>Customer consent</h3><p>We only fit refurbished parts with the customer’s informed consent. No automatic promise of cover.</p></div>
         <div><h3>Pilot project</h3><p>Six months: agreeing the rules, repairs with cost and quality tracking, joint evaluation.</p></div>
       </div>
+      <div class="pilot">
+        <h3 class="pilot__label">Six-month pilot project</h3>
+        <ol class="pilot__steps"><li><span class="pilot__when">Month 1</span><p>Agreement on prices, part selection, responsibilities and approvals.</p></li><li><span class="pilot__when">Months 2–5</span><p>Repairs with tracking of costs, quality and part availability.</p></li><li><span class="pilot__when">Month 6</span><p>Evaluation of total savings and a decision on scaling up.</p></li></ol>
+      </div>
+      <div class="measure">
+        <h3 class="pilot__label">What we’ll measure together</h3>
+        <div class="measure__cols"><div class="col"><h3>Economics</h3><p>Total repair cost, savings on parts, repair time.</p></div><div class="col"><h3>Quality</h3><p>Claims, availability, approved and rejected parts.</p></div><div class="col"><h3>Sustainability</h3><p>Number and weight of reused parts.</p></div></div>
+      </div>
       <div class="insurers__foot">
         <p class="insurers__law">Regulation (EU) 2026/1738 on vehicle circularity moves the automotive industry towards the reuse and refurbishment of parts. <a href="https://eur-lex.europa.eu/eli/reg/2026/1738/oj" target="_blank" rel="noopener">EUR-Lex</a></p>
         <button class="button button--light" type="button" data-open-form="partner">Arrange a pilot</button>
       </div>
+    </section>
+
+    <section class="cols" aria-labelledby="ben-title">
+      <h2 class="label" id="ben-title">Benefits for vehicle owners</h2>
+      <div class="cols__grid"><div class="col"><h3>More affordable repair</h3><p>A transparent alternative to a new part. Any saving on the excess can be agreed with the insurer.</p></div><div class="col"><h3>Longer vehicle life</h3><p>An affordable and safe repair can reduce cases where repairing the car no longer makes sense.</p></div><div class="col"><h3>Informed consent</h3><p>Before the repair we explain the part’s origin, condition, warranty and price. The owner’s consent is recorded.</p></div></div>
     </section>
 
     <section class="quality" aria-labelledby="q-title">
@@ -125,6 +174,12 @@
           <ul class="list list--no"><li>Airbags and seat belts</li><li>Brakes and steering</li><li>Structural parts</li><li>Other safety-critical components</li></ul>
         </div>
       </div>
+    </section>
+
+    <section class="cols cols--base" aria-labelledby="base-title">
+      <h2 class="label" id="base-title">Background</h2>
+      <p class="cols__title">An independent company with established facilities.</p>
+      <div class="cols__grid"><div class="col"><h3>People and know-how</h3><p>Experienced technicians and established quality control.</p></div><div class="col"><h3>Paint shop and technology</h3><p>Dedicated workstations for refurbishing and preparing parts.</p></div><div class="col"><h3>Storage and logistics</h3><p>Warehouse space and our own vans for collection, logging and dispatch.</p></div></div>
     </section>
 
   </main>
