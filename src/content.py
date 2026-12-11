@@ -323,7 +323,7 @@ CS.update({
     "hero_lead": "Oficiální cesta k použitým originálním dílům. Vykupujeme, renovujeme a prodáváme díly s fakturou, certifikátem a dohledatelným původem.",
     "search_label": "Hledat díl", "search_ph": "OE číslo, značka, model nebo díl", "search_btn": "Vyhledat",
     "search_hint": "Např. 5E0 807 221, Octavia, nárazník",
-    "usp": [("Faktura s DPH", "Řádný daňový doklad"),
+    "usp": [("Řádná faktura", "Díl uplatníte v nákladech"),
             ("Certifikát dílu", "Digitální pas s QR kódem"),
             ("Originální díly", "OE díly s ověřeným původem"),
             ("Výstupní kontrola", "Potvrzená technikem"),
@@ -347,7 +347,7 @@ CS.update({
     "off_today": "Díl z inzerátu",
     "off_today_items": ["Bez dokladu, nejde uplatnit v nákladech", "Neznámý původ a právní status", "Stav jen podle fotky", "Bez záruky a reklamace", "Vlastní dovoz a riziko"],
     "off_us": "Díl od Green Parts",
-    "off_us_items": ["Faktura s DPH: díl uplatníte v nákladech i při odpočtu daně", "Ověřený původ, vlastnictví a právní status", "Digitální pas: fotky před a po, výstupní kontrola", "Záruka a podmínky reklamace", "Doručení nebo pravidelný svoz"],
+    "off_us_items": ["Faktura: díl uplatníte v nákladech", "Ověřený původ, vlastnictví a právní status", "Digitální pas: fotky před a po, výstupní kontrola", "Záruka a podmínky reklamace", "Doručení nebo pravidelný svoz"],
     "gar_text": "Použité a renovované originální díly s fakturou, certifikátem a jasným popisem stavu. Pro jednotlivé opravy i pravidelné odběry.",
 })
 DE.update({
@@ -355,7 +355,7 @@ DE.update({
     "hero_lead": "Der offizielle Weg zu gebrauchten Originalteilen. Wir kaufen an, bereiten auf und verkaufen Teile mit Rechnung, Zertifikat und nachvollziehbarer Herkunft.",
     "search_label": "Teil suchen", "search_ph": "OE-Nummer, Marke, Modell oder Teil", "search_btn": "Suchen",
     "search_hint": "z. B. 5E0 807 221, Octavia, Stoßfänger",
-    "usp": [("Rechnung mit MwSt.", "Ordnungsgemäßer Steuerbeleg"),
+    "usp": [("Ordentliche Rechnung", "Als Betriebsausgabe absetzbar"),
             ("Teilezertifikat", "Digitaler Pass mit QR-Code"),
             ("Originalteile", "OE-Teile mit geprüfter Herkunft"),
             ("Ausgangskontrolle", "Vom Techniker bestätigt"),
@@ -379,7 +379,7 @@ DE.update({
     "off_today": "Teil aus der Kleinanzeige",
     "off_today_items": ["Kein Beleg, nicht als Betriebsausgabe absetzbar", "Unbekannte Herkunft und Rechtsstatus", "Zustand nur nach Foto", "Keine Garantie, keine Reklamation", "Eigener Transport und eigenes Risiko"],
     "off_us": "Teil von Green Parts",
-    "off_us_items": ["Rechnung mit MwSt.: als Betriebsausgabe und mit Vorsteuerabzug", "Geprüfte Herkunft, Eigentum und Rechtsstatus", "Digitaler Pass: Fotos vorher und nachher, Ausgangskontrolle", "Garantie und Reklamationsbedingungen", "Lieferung oder regelmäßige Abholung"],
+    "off_us_items": ["Rechnung: als Betriebsausgabe absetzbar", "Geprüfte Herkunft, Eigentum und Rechtsstatus", "Digitaler Pass: Fotos vorher und nachher, Ausgangskontrolle", "Garantie und Reklamationsbedingungen", "Lieferung oder regelmäßige Abholung"],
     "gar_text": "Gebrauchte und aufbereitete Originalteile mit Rechnung, Zertifikat und klarer Zustandsbeschreibung. Für einzelne Reparaturen und regelmäßige Abnahme.",
 })
 EN.update({
@@ -387,7 +387,7 @@ EN.update({
     "hero_lead": "The official route to used original parts. We buy, refurbish and sell parts with an invoice, a certificate and traceable origin.",
     "search_label": "Search parts", "search_ph": "OE number, make, model or part", "search_btn": "Search",
     "search_hint": "e.g. 5E0 807 221, Octavia, bumper",
-    "usp": [("VAT invoice", "A proper tax document"),
+    "usp": [("Proper invoice", "Book it as a business cost"),
             ("Part certificate", "Digital passport with QR code"),
             ("Original parts", "OE parts of verified origin"),
             ("Final inspection", "Signed off by a technician"),
@@ -411,7 +411,7 @@ EN.update({
     "off_today": "Part from a classified ad",
     "off_today_items": ["No receipt, can’t be booked as a cost", "Unknown origin and legal status", "Condition judged from a photo", "No warranty, no claims", "Your own transport, your own risk"],
     "off_us": "Part from Green Parts",
-    "off_us_items": ["VAT invoice: book it as a cost and reclaim the VAT", "Verified origin, ownership and legal status", "Digital passport: before/after photos, final inspection", "Warranty and claims terms", "Delivery or regular collection"],
+    "off_us_items": ["Invoice: book it as a business cost", "Verified origin, ownership and legal status", "Digital passport: before/after photos, final inspection", "Warranty and claims terms", "Delivery or regular collection"],
     "gar_text": "Used and refurbished original parts with an invoice, a certificate and a clear condition report. For single repairs and regular orders.",
 })
 
