@@ -36,10 +36,8 @@ STEP_ICONS = [
 
 
 def step_ring(n):
-    arcs = "".join(f'<path d="{d}" fill="{"#42795B" if k < n else "#DBF0E0"}"/>' for k, d in enumerate(RING_ARCS))
-    s = 17 / 24
-    icon = (f'<g transform="translate({27.7 - 12 * s:.2f} {27.7 - 12 * s:.2f}) scale({s:.4f})" fill="none" stroke="#243B33" '
-            f'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{STEP_ICONS[n - 1]}</g>')
+    arcs = "".join(f'<path d="{d}" fill="{"#42795B" if k < n else "#C9DDD2"}"/>' for k, d in enumerate(RING_ARCS))
+    icon = ""
     return f'<svg class="how__ring" viewBox="5.5 5.5 44.4 44.4" aria-hidden="true">{arcs}{icon}</svg>'
 
 
@@ -76,8 +74,7 @@ def render(lang, home, data, page="home"):
         art = step_ring(i)
         steps.append(
             f'''        <li class="how__step">
-          <div class="how__art">{art}</div>
-          <div class="how__no">{i:02d}</div>
+          <div class="how__head">{art}<span class="how__no">{i:02d}</span></div>
           <h3 class="how__name">{fix(title)}</h3>
           <p class="how__text">{fix(body)}</p>
         </li>'''
