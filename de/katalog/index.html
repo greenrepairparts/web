@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Teilekatalog – Green Repair Parts</title>
+  <title>Teilekatalog – Green Parts</title>
   <meta name="description" content="Ankauf, Aufbereitung und Vertrieb von Original-Autoteilen für Werkstätten, Karosseriebetriebe und Versicherungen.">
   <link rel="alternate" hreflang="cs" href="/">
   <link rel="alternate" hreflang="de" href="/de/">
@@ -17,7 +17,7 @@
 <body>
 
   <header class="header">
-    <a class="logo" href="/de/"><img src="/logo.svg" alt="Green Repair Parts" width="129" height="55"></a>
+    <a class="logo" href="/de/"><img src="/logo-radek.svg" alt="Green Parts" width="275" height="55"></a>
 
     <nav class="nav" id="nav" aria-label="Menü">
       <a href="/de/katalog/">Teilekatalog</a>
@@ -39,7 +39,7 @@
     <section class="catalog" id="katalog" aria-labelledby="cat-title">
       <div class="catalog__head">
         <h2 class="label" id="cat-title">Teilekatalog</h2>
-        <h1 class="catalog__title">Finden Sie Teile nach Fahrzeug oder Nummer.</h1>
+        <h1 class="catalog__title">Finden Sie Teile nach Fahrzeug oder Nummer<span class="tri-dot" aria-hidden="true"></span></h1>
         <p class="catalog__lead">Gebrauchte und aufbereitete Originalteile mit Rechnung, Zertifikat und nachvollziehbarer Herkunft.</p>
         <p class="catalog__sample" id="cat-sample" hidden>Beispieldaten. Der Katalog wird gerade befüllt.</p>
       </div>
@@ -66,7 +66,7 @@
   <div class="tri-band tri-band--foot" data-theme="light" aria-hidden="true"><canvas></canvas></div>
 
   <footer class="footer">
-    <span>Green Repair Parts</span>
+    <img class="footer__logo" src="/logo.svg" alt="Green Parts" width="158" height="55">
     <span>Ein zweites Leben für Originalteile.</span>
     <span class="langs"><a href="/katalog/" hreflang="cs">CZ</a> <a href="/de/katalog/" hreflang="de" aria-current="page">DE</a> <a href="/en/katalog/" hreflang="en">EN</a></span>
   </footer>
@@ -106,6 +106,10 @@
           <label class="field">
             <span class="field__label">Telefon</span>
             <input type="tel" name="telefon" autocomplete="tel">
+          </label>
+          <label class="field field--wide">
+            <span class="field__label">FIN des Fahrzeugs oder OE-Teilenummer</span>
+            <input type="text" name="vin_oe" autocomplete="off">
           </label>
           <label class="field field--wide">
             <span class="field__label" id="msg-label">Welche Teile bieten Sie an?*</span>

@@ -1,4 +1,4 @@
-# Green Repair Parts – web
+# Green Parts – web
 
 Jednostránkový statický web ve třech jazycích (CZ `/`, DE `/de/`, EN `/en/`). Bez frameworku.
 

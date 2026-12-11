@@ -60,6 +60,15 @@ def render(lang, home, data, page="home"):
         </li>'''
         )
     values["steps"] = "\n".join(steps)
+    # trojúhelníček místo tečky na konci velkých nadpisů (jako v logu)
+    dot = '<span class="tri-dot" aria-hidden="true"></span>'
+    for k in ("hero_title", "how_title", "off_title", "cat_title", "pass_title", "gar_title",
+              "ins_title", "law_title", "q_title", "base_title"):
+        v = values.get(k, "")
+        if v.endswith(".</em>"):
+            values[k] = v[:-6] + "</em>" + dot
+        elif v.endswith("."):
+            values[k] = v[:-1] + dot
     values["ring"] = ring_svg([t for t, _ in data["steps"]])
     import segno
     qr = segno.make("GRP-0012", error="m").svg_inline(scale=1, border=0, dark="#243B33", omitsize=True)

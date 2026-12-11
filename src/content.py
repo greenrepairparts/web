@@ -1,7 +1,7 @@
 """Texty webu ve třech jazycích. Po úpravě spusť: python3 tools/build.py"""
 
 CS = {
-    "meta_title": "Green Repair Parts – Druhý život originálních dílů",
+    "meta_title": "Green Parts – Druhý život originálních dílů",
     "meta_desc": "Výkup, renovace a distribuce originálních automobilových dílů pro servisy, karosárny a pojišťovny.",
     "menu": "Menu", "close": "Zavřít",
     "nav_how": "Jak to funguje", "nav_garages": "Pro servisy", "nav_buy": "Výkup dílů",
@@ -52,7 +52,7 @@ CS = {
 }
 
 DE = {
-    "meta_title": "Green Repair Parts – Ein zweites Leben für Originalteile",
+    "meta_title": "Green Parts – Ein zweites Leben für Originalteile",
     "meta_desc": "Ankauf, Aufbereitung und Vertrieb von Original-Autoteilen für Werkstätten, Karosseriebetriebe und Versicherungen.",
     "menu": "Menü", "close": "Schließen",
     "nav_how": "So funktioniert’s", "nav_garages": "Für Werkstätten", "nav_buy": "Teileankauf",
@@ -103,7 +103,7 @@ DE = {
 }
 
 EN = {
-    "meta_title": "Green Repair Parts – A second life for original parts",
+    "meta_title": "Green Parts – A second life for original parts",
     "meta_desc": "Buy-back, refurbishment and distribution of original car parts for garages, body shops and insurers.",
     "menu": "Menu", "close": "Close",
     "nav_how": "How it works", "nav_garages": "For garages", "nav_buy": "We buy parts",
@@ -346,7 +346,7 @@ CS.update({
     "off_text": "Nařízení EU otevírá cestu k opětovnému použití dílů. Oficiální kanál, kde servis koupí použitý díl legálně a s doklady, ale zatím chybí. Díly se shánějí po inzerátech v zahraničí, často bez účtenky. My chceme být ta oficiální cesta.",
     "off_today": "Díl z inzerátu",
     "off_today_items": ["Bez dokladu, nejde uplatnit v nákladech", "Neznámý původ a právní status", "Stav jen podle fotky", "Bez záruky a reklamace", "Vlastní dovoz a riziko"],
-    "off_us": "Díl od Green Repair Parts",
+    "off_us": "Díl od Green Parts",
     "off_us_items": ["Faktura s DPH: díl uplatníte v nákladech i při odpočtu daně", "Ověřený původ, vlastnictví a právní status", "Digitální pas: fotky před a po, výstupní kontrola", "Záruka a podmínky reklamace", "Doručení nebo pravidelný svoz"],
     "gar_text": "Použité a renovované originální díly s fakturou, certifikátem a jasným popisem stavu. Pro jednotlivé opravy i pravidelné odběry.",
 })
@@ -378,7 +378,7 @@ DE.update({
     "off_text": "Die EU-Verordnung öffnet den Weg zur Wiederverwendung von Teilen. Ein offizieller Kanal, über den Werkstätten gebrauchte Teile legal und mit Belegen kaufen, fehlt aber noch. Teile werden über Kleinanzeigen beschafft, oft ohne Quittung. Wir wollen dieser offizielle Weg sein.",
     "off_today": "Teil aus der Kleinanzeige",
     "off_today_items": ["Kein Beleg, nicht als Betriebsausgabe absetzbar", "Unbekannte Herkunft und Rechtsstatus", "Zustand nur nach Foto", "Keine Garantie, keine Reklamation", "Eigener Transport und eigenes Risiko"],
-    "off_us": "Teil von Green Repair Parts",
+    "off_us": "Teil von Green Parts",
     "off_us_items": ["Rechnung mit MwSt.: als Betriebsausgabe und mit Vorsteuerabzug", "Geprüfte Herkunft, Eigentum und Rechtsstatus", "Digitaler Pass: Fotos vorher und nachher, Ausgangskontrolle", "Garantie und Reklamationsbedingungen", "Lieferung oder regelmäßige Abholung"],
     "gar_text": "Gebrauchte und aufbereitete Originalteile mit Rechnung, Zertifikat und klarer Zustandsbeschreibung. Für einzelne Reparaturen und regelmäßige Abnahme.",
 })
@@ -410,7 +410,7 @@ EN.update({
     "off_text": "The EU regulation opens the way to reusing parts. But there is still no official channel where a garage can buy a used part legally and with paperwork. Parts are sourced from classified ads abroad, often without a receipt. We want to be that official route.",
     "off_today": "Part from a classified ad",
     "off_today_items": ["No receipt, can’t be booked as a cost", "Unknown origin and legal status", "Condition judged from a photo", "No warranty, no claims", "Your own transport, your own risk"],
-    "off_us": "Part from Green Repair Parts",
+    "off_us": "Part from Green Parts",
     "off_us_items": ["VAT invoice: book it as a cost and reclaim the VAT", "Verified origin, ownership and legal status", "Digital passport: before/after photos, final inspection", "Warranty and claims terms", "Delivery or regular collection"],
     "gar_text": "Used and refurbished original parts with an invoice, a certificate and a clear condition report. For single repairs and regular orders.",
 })
@@ -422,7 +422,7 @@ CS.update({
     "sav_big": "15–20 %",
     "sav_text": "Navrhované zvýhodnění renovovaného originálního dílu oproti ceníku nového. Se souhlasem klienta tak pojišťovna ušetří na materiálu, ne na práci.",
     "sav_ex_t": "Příklad: Škoda Octavia, kryt nárazníku",
-    "sav_rows": [("Nový originál, ceník", "12 000 Kč"), ("Nový díl po slevě 5 %", "11 400 Kč"), ("Green Repair Parts po slevě 20 %", "9 600 Kč")],
+    "sav_rows": [("Nový originál, ceník", "12 000 Kč"), ("Nový díl po slevě 5 %", "11 400 Kč"), ("Green Parts po slevě 20 %", "9 600 Kč")],
     "sav_total": ("Úspora navíc na dílu", "1 800 Kč"),
     "sav_note": "Ilustrační kalkulace. Nezahrnuje rozdíly v dalších nákladech opravy; skutečné výsledky ukáže pilot.",
 })
@@ -431,7 +431,7 @@ DE.update({
     "sav_big": "15–20 %",
     "sav_text": "Vorgeschlagener Preisvorteil eines aufbereiteten Originalteils gegenüber dem Neuteil-Listenpreis. Mit Zustimmung des Kunden spart die Versicherung beim Material, nicht bei der Arbeit.",
     "sav_ex_t": "Beispiel: Škoda Octavia, Stoßfängerverkleidung",
-    "sav_rows": [("Neues Originalteil, Listenpreis", "12 000 CZK"), ("Neuteil mit 5 % Rabatt", "11 400 CZK"), ("Green Repair Parts mit 20 % Rabatt", "9 600 CZK")],
+    "sav_rows": [("Neues Originalteil, Listenpreis", "12 000 CZK"), ("Neuteil mit 5 % Rabatt", "11 400 CZK"), ("Green Parts mit 20 % Rabatt", "9 600 CZK")],
     "sav_total": ("Zusätzliche Ersparnis pro Teil", "1 800 CZK"),
     "sav_note": "Beispielrechnung. Unterschiede bei weiteren Reparaturkosten sind nicht enthalten; echte Ergebnisse zeigt der Pilot.",
 })
@@ -440,7 +440,7 @@ EN.update({
     "sav_big": "15–20 %",
     "sav_text": "Proposed discount on a refurbished original part compared with the new-part list price. With the customer’s consent, the insurer saves on materials, not on labour.",
     "sav_ex_t": "Example: Škoda Octavia, bumper cover",
-    "sav_rows": [("New original, list price", "CZK 12,000"), ("New part with 5 % discount", "CZK 11,400"), ("Green Repair Parts with 20 % discount", "CZK 9,600")],
+    "sav_rows": [("New original, list price", "CZK 12,000"), ("New part with 5 % discount", "CZK 11,400"), ("Green Parts with 20 % discount", "CZK 9,600")],
     "sav_total": ("Extra saving per part", "CZK 1,800"),
     "sav_note": "Illustrative calculation. Excludes differences in other repair costs; the pilot will show real results.",
 })
@@ -456,7 +456,7 @@ CS.update({
     "cats": _cats["cs"],
     "popular_label": "Nejčastěji poptávané díly",
     "popular_all": "Celý katalog",
-    "cat_page_title": "Katalog dílů – Green Repair Parts",
+    "cat_page_title": "Katalog dílů – Green Parts",
     "cat_page_lead": "Použité a renovované originální díly s fakturou, certifikátem a dohledatelným původem.",
     "q_yes_t": "Vykupujeme a renovujeme", "q_yes_s": "Nenosné karosářské díly, u kterých výrobce opravu připouští.",
     "q_no_t": "Nevykupujeme", "q_no_s": "Z bezpečnostních důvodů tyto díly neopravujeme ani neprodáváme.",
@@ -466,7 +466,7 @@ DE.update({
     "cats": _cats["de"],
     "popular_label": "Am häufigsten angefragt",
     "popular_all": "Gesamter Katalog",
-    "cat_page_title": "Teilekatalog – Green Repair Parts",
+    "cat_page_title": "Teilekatalog – Green Parts",
     "cat_page_lead": "Gebrauchte und aufbereitete Originalteile mit Rechnung, Zertifikat und nachvollziehbarer Herkunft.",
     "q_yes_t": "Wir kaufen an und bereiten auf", "q_yes_s": "Nichttragende Karosserieteile, deren Reparatur der Hersteller zulässt.",
     "q_no_t": "Wir kaufen nicht an", "q_no_s": "Aus Sicherheitsgründen reparieren und verkaufen wir diese Teile nicht.",
@@ -476,7 +476,7 @@ EN.update({
     "cats": _cats["en"],
     "popular_label": "Most requested parts",
     "popular_all": "Full catalogue",
-    "cat_page_title": "Parts catalogue – Green Repair Parts",
+    "cat_page_title": "Parts catalogue – Green Parts",
     "cat_page_lead": "Used and refurbished original parts with an invoice, a certificate and traceable origin.",
     "q_yes_t": "We buy and refurbish", "q_yes_s": "Non-structural body parts that the manufacturer allows to be repaired.",
     "q_no_t": "We don’t buy", "q_no_s": "For safety reasons we don’t repair or sell these parts.",
@@ -509,3 +509,129 @@ EN["pass_note"] = ("The digital part passport is our own additional system, not 
 CS["usp"][1] = ("Certifikát dílu", "Vlastní digitální pas s QR kódem")
 DE["usp"][1] = ("Teilezertifikat", "Eigener digitaler Pass mit QR-Code")
 EN["usp"][1] = ("Part certificate", "Our own digital passport with QR code")
+
+
+# ---------- Poznámky od vedení (11. 12.) ----------
+CS.update({
+    "usp": [("Řádná faktura", "Díl uplatníte v nákladech"),
+            ("Certifikát dílu", "Vlastní digitální pas s QR kódem"),
+            ("Originální díly", "OE díly s dohledatelným původem"),
+            ("Výstupní kontrola", "U každého dílu před expedicí"),
+            ("Méně odpadu", "Díl se vrací do oběhu"),
+            ("Nová pravidla EU", "Navazujeme na nařízení 2026/1738")],
+    "off_text": "Kanál, kde servis, koncový zákazník nebo třetí strana koupí originální renovovaný díl za příznivější cenu a sníží tak produkci odpadu. Podporujeme tím cirkulární ekonomiku místo lineární. Díly mají dohledatelný původ a nejde o díly „z vrakoviště“: každý prochází kontrolou a odbornou renovací.",
+    "off_today_items": ["Nejistý původ", "Bez dokladu, nejde uplatnit v nákladech", "Náhodná kvalita"],
+    "off_us_items": ["Faktura: díl uplatníte v nákladech", "Dohledatelný původ a ověřený právní status", "Digitální pas s fotografiemi před renovací a po ní", "Odborná renovace a výstupní kontrola", "Díl skladem dodáme do 2–3 dnů"],
+    "gar_text": "Použité a renovované originální díly s fakturou a certifikátem. Díly dodáváme v základu, připravené k lakování. Pro jednotlivé opravy i pravidelné odběry.",
+    "gar_items": ["Velkoobchodní a pravidelné dodávky", "Katalog podle OE čísla", "Výměnný systém formou zálohy: za starý díl sleva na renovovaný", "Digitální pas s fotografiemi"],
+    "buy_items": ["Rámcové smlouvy a pravidelný svoz", "Nabídka dílů s fotografiemi předem", "Odběr i větších sérií", "Svoz z Německa: připravujeme trasy do Bavorska a Saska"],
+    "pass_items": ["Naše skladové číslo dílu", "OE číslo dílu", "Fotografie před renovací a po ní", "Datum renovace"],
+    "ship_t": "Doručení",
+    "ship_text": "Pokud máme díl skladem, dodáme ho do 2–3 dnů. Dopravce vybíráme my.",
+    "ins_title": "Úspora na materiálu, ne&nbsp;na práci.",
+    "ins_c1_t": "Transparentní cena", "ins_c1_b": "Ke každému dílu doložíme původ, stav, renovaci a způsob ocenění.",
+    "ins_c2_t": "Méně totálních škod", "ins_c2_b": "Dostupnější díl může snížit celkovou výši škodní události a omezit případy ekonomické totální škody.",
+    "ins_c3_t": "Navazuje na nařízení EU", "ins_c3_b": "Náš sortiment navazuje na nařízení (EU) 2026/1738, které podporuje opětovné použití a renovaci dílů.",
+    "ins_cta": "Domluvit spolupráci",
+    "sav_big": "až 20 %",
+    "sav_text": "O tolik je ceníková cena našich renovovaných dílů nižší oproti novým originálním dílům.",
+    "sav_ex_t": "Příklad: Škoda Octavia, kryt nárazníku",
+    "sav_rows": [("Nový originální díl, ceník", "12 000 Kč"), ("Green Parts, renovovaný originál", "9 600 Kč")],
+    "sav_total": ("Úspora na dílu", "2 400 Kč"),
+    "sav_note": "Ilustrační kalkulace. Nezahrnuje další náklady opravy.",
+    "law_points": [("Opravitelný díl není odpad", "Díly vhodné k opětovnému použití nebo k odborné renovaci se podle nařízení nepovažují za odpad."),
+                   ("Servisy mohou nabízet obě varianty", "Členské státy mohou servisům uložit, aby vedle opravy s novými díly nabízely i opravu s použitými nebo renovovanými díly."),
+                   ("Bez povinnosti pro pojišťovny", "Nařízení pojišťovnám neukládá povinnost tyto díly hradit. Spolupráce je dobrovolná.")],
+    "ben": [("Dostupnější oprava", "Transparentní alternativa k novému dílu za příznivější cenu."),
+            ("Delší život vozu", "Ekonomicky dostupná a bezpečná oprava může omezit případy, kdy se oprava auta přestane vyplácet."),
+            ("Doložitelná historie", "Fotografie a dokumentace dílu pomáhají při prodeji vozu doložit skutečný rozsah opravy. Vyšší prodejní cenu ale nelze zaručit.")],
+    "base": [("Lidé a know-how", "Zkušení technici a zavedené procesy kontroly kvality."),
+             ("Renovace dílu", "Odstranění původní barvy, oprava poškození, jemný tmel a plnič, díl do základu. Hotový díl balíme do krabice s označením."),
+             ("Sklady a logistika", "Skladové prostory a vlastní logistika pro svoz, evidenci a expedici.")],
+    "f_vin": "VIN vozu nebo OE číslo dílu",
+})
+CS["steps"] = [CS["steps"][0], CS["steps"][1], CS["steps"][2],
+               ("Dodání", "Díly evidujeme podle OE čísel a našich skladových čísel, s fotografiemi před renovací a po ní. Díl skladem dodáme do 2–3 dnů.")]
+
+DE.update({
+    "usp": [("Ordentliche Rechnung", "Als Betriebsausgabe absetzbar"),
+            ("Teilezertifikat", "Eigener digitaler Pass mit QR-Code"),
+            ("Originalteile", "OE-Teile mit nachvollziehbarer Herkunft"),
+            ("Ausgangskontrolle", "Bei jedem Teil vor dem Versand"),
+            ("Weniger Abfall", "Das Teil kehrt in den Kreislauf zurück"),
+            ("Neue EU-Regeln", "Wir knüpfen an die Verordnung 2026/1738 an")],
+    "off_text": "Ein Kanal, über den Werkstätten, Endkunden oder Dritte ein aufbereitetes Originalteil günstiger kaufen und so weniger Abfall erzeugen. Damit fördern wir die Kreislaufwirtschaft statt der linearen. Die Teile haben eine nachvollziehbare Herkunft und stammen nicht „vom Schrottplatz“: Jedes wird geprüft und fachgerecht aufbereitet.",
+    "off_today_items": ["Unsichere Herkunft", "Kein Beleg, nicht als Betriebsausgabe absetzbar", "Zufällige Qualität"],
+    "off_us_items": ["Rechnung: als Betriebsausgabe absetzbar", "Nachvollziehbare Herkunft und geprüfter Rechtsstatus", "Digitaler Pass mit Fotos vor und nach der Aufbereitung", "Fachgerechte Aufbereitung und Ausgangskontrolle", "Lagerware liefern wir in 2–3 Tagen"],
+    "gar_text": "Gebrauchte und aufbereitete Originalteile mit Rechnung und Zertifikat. Wir liefern die Teile grundiert und lackierbereit. Für einzelne Reparaturen und regelmäßige Abnahme.",
+    "gar_items": ["Großhandel und regelmäßige Lieferungen", "Katalog nach OE-Nummer", "Tauschsystem mit Pfand: Rabatt auf das aufbereitete Teil gegen das Altteil", "Digitaler Pass mit Fotos"],
+    "buy_items": ["Rahmenverträge und regelmäßige Abholung", "Teileangebote vorab mit Fotos", "Abnahme auch größerer Mengen", "Abholung in Deutschland: Touren nach Bayern und Sachsen in Vorbereitung"],
+    "pass_items": ["Unsere Lagernummer", "OE-Teilenummer", "Fotos vor und nach der Aufbereitung", "Datum der Aufbereitung"],
+    "ship_t": "Lieferung",
+    "ship_text": "Ist das Teil auf Lager, liefern wir es in 2–3 Tagen. Den Spediteur wählen wir aus.",
+    "ins_c1_t": "Transparenter Preis", "ins_c1_b": "Für jedes Teil belegen wir Herkunft, Zustand, Aufbereitung und Preisbildung.",
+    "ins_c2_t": "Weniger Totalschäden", "ins_c2_b": "Ein günstigeres Teil kann die Gesamthöhe eines Schadens senken und wirtschaftliche Totalschäden reduzieren.",
+    "ins_c3_t": "Im Sinne der EU-Verordnung", "ins_c3_b": "Unser Sortiment knüpft an die Verordnung (EU) 2026/1738 an, die die Wiederverwendung und Aufbereitung von Teilen fördert.",
+    "ins_cta": "Zusammenarbeit vereinbaren",
+    "sav_big": "bis 20 %",
+    "sav_text": "So viel niedriger ist der Listenpreis unserer aufbereiteten Teile im Vergleich zu neuen Originalteilen.",
+    "sav_ex_t": "Beispiel: Škoda Octavia, Stoßfängerverkleidung",
+    "sav_rows": [("Neues Originalteil, Listenpreis", "12 000 CZK"), ("Green Parts, aufbereitetes Original", "9 600 CZK")],
+    "sav_total": ("Ersparnis pro Teil", "2 400 CZK"),
+    "sav_note": "Beispielrechnung. Weitere Reparaturkosten sind nicht enthalten.",
+    "law_points": [("Reparierbare Teile sind kein Abfall", "Teile, die sich zur Wiederverwendung oder fachgerechten Aufbereitung eignen, gelten nach der Verordnung nicht als Abfall."),
+                   ("Werkstätten können beide Varianten anbieten", "Mitgliedstaaten können Werkstätten verpflichten, neben der Reparatur mit Neuteilen auch eine Reparatur mit gebrauchten oder aufbereiteten Teilen anzubieten."),
+                   ("Keine Pflicht für Versicherungen", "Die Verordnung verpflichtet Versicherungen nicht, solche Teile zu bezahlen. Die Zusammenarbeit ist freiwillig.")],
+    "ben": [("Günstigere Reparatur", "Eine transparente Alternative zum Neuteil zu einem günstigeren Preis."),
+            ("Längeres Fahrzeugleben", "Eine bezahlbare und sichere Reparatur kann Fälle reduzieren, in denen sich eine Reparatur nicht mehr lohnt."),
+            ("Nachweisbare Historie", "Fotos und Teiledokumentation helfen beim Verkauf, den tatsächlichen Reparaturumfang zu belegen. Einen höheren Verkaufspreis können wir nicht garantieren.")],
+    "base": [("Menschen und Know-how", "Erfahrene Techniker und etablierte Qualitätskontrollen."),
+             ("Aufbereitung", "Entfernen des alten Lacks, Reparatur der Schäden, Feinspachtel und Füller, Teil grundiert. Fertige Teile verpacken wir im gekennzeichneten Karton."),
+             ("Lager und Logistik", "Lagerflächen und eigene Logistik für Abholung, Erfassung und Versand.")],
+    "f_vin": "FIN des Fahrzeugs oder OE-Teilenummer",
+})
+DE["steps"] = [DE["steps"][0], DE["steps"][1], DE["steps"][2],
+               ("Lieferung", "Wir erfassen Teile nach OE-Nummer und eigener Lagernummer, mit Fotos vor und nach der Aufbereitung. Lagerware liefern wir in 2–3 Tagen.")]
+
+EN.update({
+    "usp": [("Proper invoice", "Book it as a business cost"),
+            ("Part certificate", "Our own digital passport with QR code"),
+            ("Original parts", "OE parts with traceable origin"),
+            ("Final inspection", "For every part before dispatch"),
+            ("Less waste", "The part goes back into use"),
+            ("New EU rules", "Building on Regulation 2026/1738")],
+    "off_text": "A channel where garages, end customers or third parties buy a refurbished original part at a better price and produce less waste. In doing so we support a circular economy instead of a linear one. The parts have traceable origin and are not “scrapyard” parts: each one is inspected and professionally refurbished.",
+    "off_today_items": ["Uncertain origin", "No receipt, can’t be booked as a cost", "Random quality"],
+    "off_us_items": ["Invoice: book it as a business cost", "Traceable origin and verified legal status", "Digital passport with before/after photos", "Professional refurbishment and final inspection", "Parts in stock delivered in 2–3 days"],
+    "gar_text": "Used and refurbished original parts with an invoice and a certificate. We deliver parts in primer, ready for painting. For single repairs and regular orders.",
+    "gar_items": ["Wholesale and regular deliveries", "Catalogue by OE number", "Exchange scheme with a deposit: a discount on the refurbished part for your old one", "Digital passport with photos"],
+    "buy_items": ["Framework agreements and regular collection", "Parts offered upfront with photos", "Larger batches welcome", "Collection from Germany: routes to Bavaria and Saxony in preparation"],
+    "pass_items": ["Our stock number", "OE part number", "Photos before and after refurbishment", "Refurbishment date"],
+    "ship_t": "Delivery",
+    "ship_text": "If the part is in stock, we deliver it within 2–3 days. We choose the carrier.",
+    "ins_c1_t": "Transparent pricing", "ins_c1_b": "For every part we document origin, condition, refurbishment and how the price was set.",
+    "ins_c2_t": "Fewer total losses", "ins_c2_b": "A more affordable part can lower the overall cost of a claim and reduce economic total losses.",
+    "ins_c3_t": "In line with the EU regulation", "ins_c3_b": "Our range builds on Regulation (EU) 2026/1738, which promotes the reuse and refurbishment of parts.",
+    "ins_cta": "Arrange cooperation",
+    "sav_big": "up to 20 %",
+    "sav_text": "That’s how much lower the list price of our refurbished parts is compared with new original parts.",
+    "sav_ex_t": "Example: Škoda Octavia, bumper cover",
+    "sav_rows": [("New original part, list price", "CZK 12,000"), ("Green Parts, refurbished original", "CZK 9,600")],
+    "sav_total": ("Saving per part", "CZK 2,400"),
+    "sav_note": "Illustrative calculation. Excludes other repair costs.",
+    "law_points": [("A repairable part is not waste", "Parts fit for reuse or professional refurbishment are not considered waste under the regulation."),
+                   ("Garages can offer both options", "Member States may require garages to offer a repair with used or refurbished parts alongside the new-parts option."),
+                   ("No obligation for insurers", "The regulation does not require insurers to pay for such parts. Cooperation is voluntary.")],
+    "ben": [("More affordable repair", "A transparent alternative to a new part at a better price."),
+            ("Longer vehicle life", "An affordable and safe repair can reduce cases where repairing the car no longer makes sense."),
+            ("Documented history", "Photos and part records help show the real extent of a repair when the car is sold. A higher resale price can’t be guaranteed.")],
+    "base": [("People and know-how", "Experienced technicians and established quality control."),
+             ("Refurbishment", "Removing the old paint, repairing damage, fine filler and primer, part in primer. Finished parts are packed in a labelled box."),
+             ("Storage and logistics", "Warehouse space and our own logistics for collection, logging and dispatch.")],
+    "f_vin": "Vehicle VIN or OE part number",
+})
+EN["steps"] = [EN["steps"][0], EN["steps"][1], EN["steps"][2],
+               ("Delivery", "Parts are logged by OE number and our own stock number, with photos before and after refurbishment. Parts in stock are delivered within 2–3 days.")]
+CS["pass_text"] = "Na každém renovovaném dílu je QR kód. Po načtení telefonem uvidíte jeho digitální pas: odkud díl pochází a co se s ním dělo."
+DE["pass_text"] = "Auf jedem aufbereiteten Teil sitzt ein QR-Code. Mit dem Smartphone gescannt, zeigt er den digitalen Pass: woher das Teil stammt und was damit geschah."
+EN["pass_text"] = "Each refurbished part carries a QR code. Scan it with a phone to open its digital passport: where the part came from and what was done to it."

@@ -111,7 +111,7 @@ a { color: inherit; text-decoration: none; }
   border-bottom: 1px solid var(--line);
 }
 .logo { display: block; flex: none; }
-.logo img { display: block; height: 46px; width: auto; }
+.logo img { display: block; height: 34px; width: auto; }
 .nav {
   display: flex; align-items: center; gap: 28px;
   margin-left: auto;
@@ -320,6 +320,10 @@ a { color: inherit; text-decoration: none; }
 }
 .pass__lead { margin-top: 24px; font-size: 19px; line-height: 1.4; max-width: 30em; }
 .pass .list { margin-top: 32px; max-width: 30em; }
+.ship { display: flex; gap: 14px; align-items: flex-start; margin-top: 28px; padding: 18px 20px; background: var(--mint-soft); border-radius: 8px; max-width: 30em; }
+.ship__icon svg { width: 30px; height: 30px; fill: none; stroke: var(--green); stroke-width: 1.6; stroke-linejoin: round; }
+.ship__t { font-size: 17px; }
+.ship__text { margin-top: 3px; font-size: 15px; color: var(--muted); line-height: 1.4; }
 .pass__note { margin-top: 28px; font-size: 14px; color: var(--muted); max-width: 36em; }
 .pass__card { grid-column: 8 / -1; align-self: center; }
 
@@ -510,9 +514,17 @@ a { color: inherit; text-decoration: none; }
 .quality .list, .quality .list li { border-color: rgba(36, 59, 51, 0.2); }
 .list--no li { color: var(--muted); }
 
+/* ---------- Trojúhelníček jako tečka za nadpisem ---------- */
+.tri-dot {
+  display: inline-block; width: .24em; height: .28em; margin-left: .05em;
+  background: var(--green); clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.insurers .tri-dot, .catalog__head .tri-dot { background: var(--mint-bright); }
+
 /* ---------- Footer ---------- */
+.footer__logo { height: 40px; width: auto; display: block; }
 .footer {
-  display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
   padding: 24px var(--pad);
   font-size: 14px;
   color: var(--muted);
@@ -650,7 +662,7 @@ a { color: inherit; text-decoration: none; }
   .usp { grid-template-columns: 1fr; }
   .usp__item { border-left: 0 !important; border-top: 1px solid rgba(237, 248, 240, 0.14) !important; padding: 16px var(--pad); }
   .usp__item:first-child { border-top: 0 !important; }
-  .logo img { height: 38px; }
+  .logo img { height: 26px; }
   .form__grid, .quality__lists { grid-template-columns: 1fr; }
   .how__steps { grid-template-columns: 1fr; }
   .how__step::after { display: none; }

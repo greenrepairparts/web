@@ -17,7 +17,7 @@
 <body>
 
   <header class="header">
-    <a class="logo" href="{{home}}"><img src="/logo.svg" alt="Green Repair Parts" width="129" height="55"></a>
+    <a class="logo" href="{{home}}"><img src="/logo-radek.svg" alt="Green Parts" width="275" height="55"></a>
 
     <nav class="nav" id="nav" aria-label="{{menu}}">
       <a href="{{cat_url}}">{{nav_catalog}}</a>
@@ -80,13 +80,14 @@
         <p class="pass__title">{{pass_title}}</p>
         <p class="pass__lead">{{pass_text}}</p>
         <ul class="list">{{pass_items}}</ul>
+        <div class="ship"><span class="ship__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg></span><div><p class="ship__t">{{ship_t}}</p><p class="ship__text">{{ship_text}}</p></div></div>
         <p class="pass__note">{{pass_note}}</p>
       </div>
       <div class="pass__card" aria-label="{{card_title}} – {{card_sample}}">
         <div class="card">
           <div class="card__top"><span class="card__badge">{{card_sample}}</span><span>{{card_title}}</span></div>
           <div class="card__id">
-            <div><span class="card__k">{{card_no}}</span><span class="card__no">GRP-0012</span></div>
+            <div><span class="card__k">{{card_no}}</span><span class="card__no">GP-0012</span></div>
             <div class="card__qr">{{qr}}</div>
           </div>
           <div class="card__photos">
@@ -97,7 +98,6 @@
             <div><dt>{{card_oe}}</dt><dd>5E0 807 221</dd></div>
             <div><dt>{{card_part}}</dt><dd>{{card_part_v}}</dd></div>
             <div><dt>{{card_date}}</dt><dd>{{card_date_v}}</dd></div>
-            <div><dt>{{card_check}}</dt><dd><span class="card__ok" aria-hidden="true"></span>{{card_check_v}}</dd></div>
           </dl>
         </div>
       </div>
@@ -140,14 +140,6 @@
           <p class="saving__note">{{sav_note}}</p>
         </div>
       </div>
-      <div class="pilot">
-        <h3 class="pilot__label">{{pilot_label}}</h3>
-        <ol class="pilot__steps">{{pilot}}</ol>
-      </div>
-      <div class="measure">
-        <h3 class="pilot__label">{{measure_label}}</h3>
-        <div class="measure__cols">{{measure}}</div>
-      </div>
       <div class="insurers__foot">
         <p class="insurers__law">{{ins_law}}</p>
         <button class="button button--light" type="button" data-open-form="partner">{{ins_cta}}</button>
@@ -164,7 +156,7 @@
 
     <section class="cols" aria-labelledby="ben-title">
       <h2 class="label" id="ben-title">{{ben_label}}</h2>
-      <div class="cols__grid cols__grid--4">{{ben}}</div>
+      <div class="cols__grid">{{ben}}</div>
     </section>
 
     <section class="quality" aria-labelledby="q-title">
@@ -224,7 +216,7 @@
   <div class="tri-band tri-band--foot" data-theme="light" aria-hidden="true"><canvas></canvas></div>
 
   <footer class="footer">
-    <span>Green Repair Parts</span>
+    <img class="footer__logo" src="/logo.svg" alt="Green Parts" width="158" height="55">
     <span>{{footer_tag}}</span>
     <span class="langs">{{langs}}</span>
   </footer>
@@ -264,6 +256,10 @@
           <label class="field">
             <span class="field__label">{{f_phone}}</span>
             <input type="tel" name="telefon" autocomplete="tel">
+          </label>
+          <label class="field field--wide">
+            <span class="field__label">{{f_vin}}</span>
+            <input type="text" name="vin_oe" autocomplete="off">
           </label>
           <label class="field field--wide">
             <span class="field__label" id="msg-label">{{msg_offer}}</span>
