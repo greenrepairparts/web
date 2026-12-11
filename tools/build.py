@@ -35,7 +35,7 @@ def render(lang, home, data):
         if key == "steps":
             continue
         if isinstance(val, list) and val and isinstance(val[0], tuple):
-            if key == "pilot":
+            if key in ("pilot", "law_time"):
                 values[key] = "".join(f'<li><span class="pilot__when">{fix(a)}</span><p>{fix(b)}</p></li>' for a, b in val)
             else:
                 values[key] = "".join(f'<div class="col"><h3>{fix(a)}</h3><p>{fix(b)}</p></div>' for a, b in val)

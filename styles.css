@@ -272,6 +272,23 @@ a { color: inherit; text-decoration: none; }
 .measure__cols h3 { font-size: 18px; color: #fff; }
 .measure__cols p { margin-top: 8px; font-size: 15px; line-height: 1.45; }
 
+/* ---------- Legislativa ---------- */
+.law { padding: clamp(64px, 9vw, 140px) var(--pad); border-top: 1px solid var(--line); }
+.law .cols__grid { margin-top: clamp(48px, 6vw, 80px); }
+.law .col { border-top: 1px solid var(--line); padding-top: 20px; }
+.law .col h3 { font-size: clamp(20px, 1.8vw, 26px); letter-spacing: -0.015em; }
+.law .col p { margin-top: 12px; font-size: 17px; line-height: 1.45; max-width: 24em; }
+.law__time { margin-top: clamp(40px, 5vw, 64px); grid-template-columns: repeat(4, 1fr); }
+.law__time li { border-top-color: var(--line); }
+.law__time li::before { background: var(--green); }
+.law__time li:nth-child(2) { border-top-color: var(--line); }
+.law__time li:nth-child(3) { border-top-color: var(--green); }
+.law__time .pilot__when { color: var(--ink); }
+.law__time p { color: var(--muted); }
+.law__note { margin-top: 40px; font-size: 14px; color: var(--muted); }
+.law__note a { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
+.quality__eco { grid-column: 7 / -1; font-size: 15px; color: var(--muted); max-width: 36em; }
+
 /* ---------- Sloupce: přínos, zázemí ---------- */
 .cols { padding: clamp(64px, 9vw, 140px) var(--pad); }
 .cols__title {
@@ -283,6 +300,8 @@ a { color: inherit; text-decoration: none; }
 .cols .col h3 { font-size: clamp(22px, 2vw, 28px); letter-spacing: -0.015em; }
 .cols .col p { margin-top: 12px; font-size: 17px; line-height: 1.45; max-width: 24em; }
 .cols--base { border-top: 1px solid var(--line); }
+.cols__grid--4 { grid-template-columns: repeat(4, 1fr); }
+.cols { border-top: 1px solid var(--line); }
 
 /* ---------- Split: servisy / výkup ---------- */
 .split {
@@ -434,6 +453,7 @@ a { color: inherit; text-decoration: none; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1080px) {
+  .cols__grid--4 { grid-template-columns: 1fr 1fr; }
   .menu-toggle { display: inline-block; }
   .header { gap: 12px; }
   .header__actions { margin-left: auto; }
@@ -461,7 +481,9 @@ a { color: inherit; text-decoration: none; }
   .split { grid-template-columns: 1fr; }
   .split__col + .split__col { border-left: 0; border-top: 1px solid var(--line); }
   .insurers__cols, .measure__cols, .cols__grid { grid-template-columns: 1fr; }
-  .pilot__steps { grid-template-columns: 1fr; gap: 28px; }
+  .pilot__steps, .law__time { grid-template-columns: 1fr; gap: 28px; }
+  .cols__grid--4 { grid-template-columns: 1fr; }
+  .quality__eco { grid-column: 1 / -1; }
   .pass__text, .pass__card { grid-column: 1 / -1; }
   .quality__title, .quality__lists { grid-column: 1 / -1; }
 }

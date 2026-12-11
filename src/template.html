@@ -120,14 +120,22 @@
         <div class="measure__cols">{{measure}}</div>
       </div>
       <div class="insurers__foot">
-        <p class="insurers__law">{{ins_law}} <a href="https://eur-lex.europa.eu/eli/reg/2026/1738/oj" target="_blank" rel="noopener">EUR-Lex</a></p>
+        <p class="insurers__law">{{ins_law}}</p>
         <button class="button button--light" type="button" data-open-form="partner">{{ins_cta}}</button>
       </div>
     </section>
 
+    <section class="law" id="legislativa" aria-labelledby="law-title">
+      <h2 class="label" id="law-title">{{law_label}}</h2>
+      <p class="cols__title">{{law_title}}</p>
+      <ol class="pilot__steps law__time">{{law_time}}</ol>
+      <div class="cols__grid">{{law_points}}</div>
+      <p class="law__note">{{law_note}} <a href="https://eur-lex.europa.eu/eli/reg/2026/1738/oj" target="_blank" rel="noopener">EUR-Lex: (EU) 2026/1738</a></p>
+    </section>
+
     <section class="cols" aria-labelledby="ben-title">
       <h2 class="label" id="ben-title">{{ben_label}}</h2>
-      <div class="cols__grid">{{ben}}</div>
+      <div class="cols__grid cols__grid--4">{{ben}}</div>
     </section>
 
     <section class="quality" aria-labelledby="q-title">
@@ -143,6 +151,7 @@
           <ul class="list list--no">{{q_no_items}}</ul>
         </div>
       </div>
+      <p class="quality__eco">{{eco_note}}</p>
     </section>
 
     <section class="cols cols--base" aria-labelledby="base-title">
