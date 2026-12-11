@@ -84,7 +84,8 @@ a { color: inherit; text-decoration: none; }
   background: var(--paper);
   border-bottom: 1px solid var(--line);
 }
-.wordmark { font-size: 20px; letter-spacing: -0.01em; white-space: nowrap; }
+.logo { display: block; flex: none; }
+.logo img { display: block; height: 46px; width: auto; }
 .nav {
   display: flex; align-items: center; gap: 28px;
   margin-left: auto;
@@ -345,7 +346,7 @@ a { color: inherit; text-decoration: none; }
   .quality__title, .quality__lists { grid-column: 1 / -1; }
 }
 @media (max-width: 520px) {
-  .wordmark { font-size: 17px; }
+  .logo img { height: 38px; }
   .form__grid, .quality__lists { grid-template-columns: 1fr; }
   .step__body p { padding-left: 0; }
 }
