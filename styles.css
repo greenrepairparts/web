@@ -352,7 +352,7 @@ a { color: inherit; text-decoration: none; }
 .split .button { margin-top: auto; }
 
 .list { list-style: none; padding: 0; border-top: 1px solid var(--line); }
-.list li { padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 17px; }
+.list li { padding: 11px 0 11px 22px; border-bottom: 1px solid var(--line); font-size: 17px; }
 
 /* ---------- Insurers ---------- */
 .insurers {
