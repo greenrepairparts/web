@@ -48,6 +48,7 @@ CS = {
     "f_submit": "Odeslat",
     "st_notyet": "Formulář zatím není zapojený. Zpráva nebyla odeslána.",
     "st_invalid": "Vyplňte prosím pole označená hvězdičkou.",
+    "st_sending": "Odesílám…", "st_ok": "Děkujeme, zpráva je odeslaná. Ozveme se co nejdřív.", "st_err": "Zprávu se nepodařilo odeslat. Zkuste to prosím za chvíli znovu.",
     "footer_tag": "Druhý život originálních dílů.",
 }
 
@@ -99,6 +100,7 @@ DE = {
     "f_submit": "Senden",
     "st_notyet": "Das Formular ist noch nicht angebunden. Die Nachricht wurde nicht gesendet.",
     "st_invalid": "Bitte füllen Sie die mit Stern markierten Felder aus.",
+    "st_sending": "Wird gesendet…", "st_ok": "Vielen Dank, Ihre Nachricht wurde gesendet. Wir melden uns so bald wie möglich.", "st_err": "Die Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es in Kürze erneut.",
     "footer_tag": "Ein zweites Leben für Originalteile.",
 }
 
@@ -150,6 +152,7 @@ EN = {
     "f_submit": "Send",
     "st_notyet": "The form isn’t connected yet. Your message was not sent.",
     "st_invalid": "Please fill in the fields marked with an asterisk.",
+    "st_sending": "Sending…", "st_ok": "Thank you, your message has been sent. We’ll get back to you as soon as possible.", "st_err": "Your message couldn’t be sent. Please try again shortly.",
     "footer_tag": "A second life for original parts.",
 }
 
@@ -635,3 +638,10 @@ EN["steps"] = [EN["steps"][0], EN["steps"][1], EN["steps"][2],
 CS["pass_text"] = "Na každém renovovaném dílu je QR kód. Po načtení telefonem uvidíte jeho digitální pas: odkud díl pochází a co se s ním dělo."
 DE["pass_text"] = "Auf jedem aufbereiteten Teil sitzt ein QR-Code. Mit dem Smartphone gescannt, zeigt er den digitalen Pass: woher das Teil stammt und was damit geschah."
 EN["pass_text"] = "Each refurbished part carries a QR code. Scan it with a phone to open its digital passport: where the part came from and what was done to it."
+
+
+# Web3Forms: přístupový klíč pro odesílání formuláře (přijde e-mailem po registraci adresy příjemce na web3forms.com).
+# Klíč smí být veřejně v HTML. Prázdný = formulář hlásí, že ještě není zapojený.
+W3F_KEY = ""
+for _d in (CS, DE, EN):
+    _d["w3f_key"] = W3F_KEY

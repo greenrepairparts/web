@@ -82,7 +82,10 @@
 
       <form class="form" id="form" novalidate
             data-msg-offer="Welche Teile bieten Sie an?*" data-msg-seek="Welches Teil suchen Sie?*" data-msg-partner="Worum geht es?*"
-            data-st-notyet="Das Formular ist noch nicht angebunden. Die Nachricht wurde nicht gesendet." data-st-invalid="Bitte füllen Sie die mit Stern markierten Felder aus.">
+            data-st-notyet="Das Formular ist noch nicht angebunden. Die Nachricht wurde nicht gesendet." data-st-invalid="Bitte füllen Sie die mit Stern markierten Felder aus."
+            data-st-sending="Wird gesendet…" data-st-ok="Vielen Dank, Ihre Nachricht wurde gesendet. Wir melden uns so bald wie möglich." data-st-err="Die Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es in Kürze erneut."
+            data-key="" data-lang="de">
+        <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
         <fieldset class="switch">
           <legend class="sr-only">Art der Anfrage</legend>
           <label><input type="radio" name="typ" value="offer" checked><span>Ich biete Teile an</span></label>

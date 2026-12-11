@@ -230,7 +230,10 @@
 
       <form class="form" id="form" novalidate
             data-msg-offer="{{msg_offer}}" data-msg-seek="{{msg_seek}}" data-msg-partner="{{msg_partner}}"
-            data-st-notyet="{{st_notyet}}" data-st-invalid="{{st_invalid}}">
+            data-st-notyet="{{st_notyet}}" data-st-invalid="{{st_invalid}}"
+            data-st-sending="{{st_sending}}" data-st-ok="{{st_ok}}" data-st-err="{{st_err}}"
+            data-key="{{w3f_key}}" data-lang="{{lang}}">
+        <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
         <fieldset class="switch">
           <legend class="sr-only">{{type_legend}}</legend>
           <label><input type="radio" name="typ" value="offer" checked><span>{{type_offer}}</span></label>

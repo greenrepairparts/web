@@ -82,7 +82,10 @@
 
       <form class="form" id="form" novalidate
             data-msg-offer="Which parts are you offering?*" data-msg-seek="Which part are you looking for?*" data-msg-partner="What would you like to discuss?*"
-            data-st-notyet="The form isn’t connected yet. Your message was not sent." data-st-invalid="Please fill in the fields marked with an asterisk.">
+            data-st-notyet="The form isn’t connected yet. Your message was not sent." data-st-invalid="Please fill in the fields marked with an asterisk."
+            data-st-sending="Sending…" data-st-ok="Thank you, your message has been sent. We’ll get back to you as soon as possible." data-st-err="Your message couldn’t be sent. Please try again shortly."
+            data-key="" data-lang="en">
+        <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
         <fieldset class="switch">
           <legend class="sr-only">Type of enquiry</legend>
           <label><input type="radio" name="typ" value="offer" checked><span>I’m offering parts</span></label>

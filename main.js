@@ -149,16 +149,60 @@
     if (e.target.name === 'typ') setType(e.target.value);
   });
 
-  // Odesílání zatím není zapojené. Až bude klíč (např. Web3Forms), doplní se sem.
+  // Odesílání přes Web3Forms (https://web3forms.com). Klíč je v src/content.py (W3F_KEY), smí být veřejný.
+  var sending = false;
   form.addEventListener('submit', function (e) {
     e.preventDefault();
+    if (sending) return;
     var ok = true;
     form.querySelectorAll('[required]').forEach(function (el) {
       var valid = el.checkValidity() && el.value.trim() !== '';
       el.closest('.field').classList.toggle('is-invalid', !valid);
       if (!valid) ok = false;
     });
-    status.textContent = ok ? form.dataset.stNotyet : form.dataset.stInvalid;
+    if (!ok) { status.textContent = form.dataset.stInvalid; return; }
+    var key = form.dataset.key;
+    if (!key) { status.textContent = form.dataset.stNotyet; return; }
+    if (form.botcheck.checked) return;
+
+    var typeEl = form.querySelector('input[name="typ"]:checked');
+    var typeLabel = typeEl ? typeEl.nextElementSibling.textContent.trim() : '';
+    var val = function (n) { var el = form.elements[n]; return el ? el.value.trim() : ''; };
+    var data = {
+      access_key: key,
+      subject: 'Green Parts – poptávka z webu: ' + typeLabel + ' – ' + val('jmeno'),
+      from_name: 'Web Green Parts',
+      name: val('jmeno'),
+      email: val('email'),
+      'Typ poptávky': typeLabel,
+      'Firma': val('firma'),
+      'Telefon': val('telefon'),
+      'Zpráva': val('zprava'),
+      'Jazyk webu': (form.dataset.lang || '').toUpperCase(),
+      'Stránka': location.href
+    };
+    if (typeEl && typeEl.value !== 'partner') data['VIN / OE číslo'] = val('vin_oe');
+
+    sending = true;
+    var btn = form.querySelector('button[type="submit"]');
+    btn.disabled = true;
+    status.textContent = form.dataset.stSending;
+    fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(data)
+    }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return r.ok && j.success; }); })
+      .catch(function () { return false; })
+      .then(function (done) {
+        sending = false;
+        btn.disabled = false;
+        status.textContent = done ? form.dataset.stOk : form.dataset.stErr;
+        if (done) {
+          var t = typeEl ? typeEl.value : 'offer';
+          form.reset();
+          setType(t);
+        }
+      });
   });
 
 
