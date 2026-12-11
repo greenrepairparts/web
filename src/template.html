@@ -38,23 +38,22 @@
   <main>
 <!--HOME-->
 
+    <div class="first">
     <section class="hero">
       <h1 class="hero__title">{{hero_title}}</h1>
       <figure class="hero__art">
         <img src="/naraznik.svg" alt="{{art_alt}}" width="640" height="376">
       </figure>
       <p class="hero__lead">{{hero_lead}}</p>
-      <p class="hero__meta">{{hero_meta}}</p>
       <div class="popular">
-        <div class="popular__head"><h2 class="label">{{popular_label}}</h2><a class="popular__all" href="{{cat_url}}">{{popular_all}} <span class="tri-arrow" aria-hidden="true"></span></a></div>
-        <div class="popular__grid">{{popular}}</div>
+        <h2 class="label popular__label">{{popular_label}}</h2>
+        <div class="popular__grid">{{popular}}<a class="tile tile--all" href="{{cat_url}}"><span class="tile__more"><span class="tri-arrow" aria-hidden="true"></span></span><span class="tile__name">{{popular_all}}</span></a></div>
       </div>
     </section>
 
-    <div class="greenblock">
       <section class="usp" aria-label="{{off_label}}">{{usp}}</section>
-      <div class="tri-band tri-band--hero" data-theme="dark" aria-hidden="true"><canvas></canvas></div>
     </div>
+    <div class="greenblock"><div class="tri-band tri-band--hero" data-theme="dark" aria-hidden="true"><canvas></canvas></div></div>
 
 
     <section class="official" id="oficialne" aria-labelledby="off-title">
@@ -204,6 +203,7 @@
         <p class="catalog__lead">{{cat_page_lead}}</p>
         <p class="catalog__sample" id="cat-sample" hidden>{{cat_sample}}</p>
       </div>
+      <div class="brands" id="cat-brands" role="group" aria-label="{{cat_brand}}"></div>
       <div class="catalog__filters">
         <label class="field field--q"><span class="field__label">{{cat_query}}</span><input type="search" id="cat-q" placeholder="{{search_ph}}" autocomplete="off"></label>
         <label class="field"><span class="field__label">{{cat_brand}}</span><select id="cat-brand"><option value="">{{cat_all}}</option></select></label>
