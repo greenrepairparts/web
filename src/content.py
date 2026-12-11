@@ -488,3 +488,9 @@ EN["usp"] = EN["usp"][:4] + [("Less waste", "The part goes back into use")] + EN
 CS["hero_title"] = "Druhý život <em>originálních&nbsp;dílů.</em>"
 DE["hero_title"] = "Ein zweites Leben für <em>Original&shy;teile.</em>"
 EN["hero_title"] = "A second life for <em>original&nbsp;parts.</em>"
+
+
+# ---------- Jak to funguje: čtyři kroky najednou ----------
+CS["how_title"] = "Od výkupu po dodání ve&nbsp;čtyřech krocích."
+DE["how_title"] = "Vom Ankauf bis zur Lieferung in vier Schritten."
+EN["how_title"] = "From buy-back to delivery in four steps."

@@ -48,18 +48,16 @@ def render(lang, home, data, page="home"):
         else:
             values[key] = esc(fix(val))
 
-    mini = [four_steps(20, 20, 14, 4.2, "#42795B", active=k, dim="#C3D4CB") for k in range(4)]
     steps = []
     for i, (title, body) in enumerate(data["steps"], 1):
+        art = open(os.path.join(ROOT, "dily", f"krok-{i}.svg"), encoding="utf-8").read().strip()
         steps.append(
-            f'''      <details class="step" data-step="{i - 1}" data-name="{fix(title)}">
-        <summary>
-          <span class="step__no"><svg class="step__mini" viewBox="0 0 40 40" aria-hidden="true">{mini[i - 1]}</svg>({i:02d})</span>
-          <span class="step__title">{fix(title)}</span>
-          <span class="step__icon" aria-hidden="true">↓</span>
-        </summary>
-        <div class="step__body"><p>{fix(body)}</p></div>
-      </details>'''
+            f'''        <li class="how__step">
+          <div class="how__art">{art}</div>
+          <div class="how__no">{i:02d}</div>
+          <h3 class="how__name">{fix(title)}</h3>
+          <p class="how__text">{fix(body)}</p>
+        </li>'''
         )
     values["steps"] = "\n".join(steps)
     values["ring"] = ring_svg([t for t, _ in data["steps"]])

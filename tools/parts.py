@@ -94,3 +94,35 @@ if __name__ == "__main__":
     for i, (name, (outer, holes)) in enumerate(SHAPES.items()):
         open(os.path.join(out, f"{name}.svg"), "w").write(render(outer, holes, 20 + i))
     print("ok")
+
+
+def render_progress(outer, holes, p, seed):
+    """Same part at a stage of renovation: p = 0 (worn) .. 1 (fully renovated, left to right)."""
+    rnd = random.Random(seed)
+    out = []
+    step = 5.6
+    y, row = 6.0, 0
+    front = -0.1 + p * 1.25
+    while y < H:
+        x = 4.0 + (step / 2 if row % 2 else 0)
+        while x < W:
+            if inside((x, y), outer) and not any(inside((x, y), h) for h in holes):
+                u = x / W
+                t = min(1.0, max(0.0, (front - u) / 0.12 + 0.5))  # 1 = renovated
+                drop = 0.42 * (1 - t)
+                if rnd.random() >= drop:
+                    a, b = (0x9F, 0xB3, 0xAB), (0x42, 0x79, 0x5B)
+                    col = "#%02X%02X%02X" % tuple(round(a[i] + (b[i] - a[i]) * t) for i in range(3))
+                    j = 2.2 * (1 - t)
+                    cx, cy, s = x + (rnd.random() - .5) * j, y + (rnd.random() - .5) * j, 3.0
+                    out.append(f'<path d="M{cx - s / 2:.1f} {cy - s / 2:.1f}L{cx + s / 2:.1f} {cy:.1f}L{cx - s / 2:.1f} {cy + s / 2:.1f}Z" fill="{col}"/>')
+            x += step
+        y += step * 0.866
+        row += 1
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" aria-hidden="true">{"".join(out)}</svg>\n'
+
+
+def write_steps(out):
+    outer, holes = SHAPES["narazniky"]
+    for i, p in enumerate([0.0, 0.3, 0.65, 1.0], 1):
+        open(os.path.join(out, f"krok-{i}.svg"), "w").write(render_progress(outer, holes, p, 40))

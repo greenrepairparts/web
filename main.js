@@ -92,38 +92,6 @@
     });
   }
 
-  /* ---------- Procesní kruh: zvýrazní aktivní krok ---------- */
-  var stepsSection = document.querySelector('.steps');
-  var ringNo = document.getElementById('ring-no');
-  var ringName = document.getElementById('ring-name');
-  if (stepsSection && ringNo) {
-    var defNo = ringNo.textContent, defName = ringName.textContent;
-    var steps = stepsSection.querySelectorAll('.step');
-    function show(step) {
-      if (!step) {
-        var open = stepsSection.querySelector('.step[open]');
-        if (open) return show(open);
-        stepsSection.removeAttribute('data-active');
-        ringNo.textContent = defNo; ringName.textContent = defName;
-        return;
-      }
-      var i = +step.dataset.step;
-      stepsSection.setAttribute('data-active', i);
-      ringNo.textContent = '0' + (i + 1);
-      ringName.textContent = step.dataset.name;
-    }
-    steps.forEach(function (step) {
-      step.addEventListener('mouseenter', function () { show(step); });
-      step.addEventListener('mouseleave', function () { show(null); });
-      step.addEventListener('toggle', function () {
-        if (step.open) {
-          steps.forEach(function (o) { if (o !== step) o.open = false; });
-          show(step);
-        } else { show(null); }
-      });
-    });
-  }
-
   /* ---------- Vyjíždějící poptávka ---------- */
   var drawer = document.getElementById('drawer');
   var form = document.getElementById('form');
