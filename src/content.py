@@ -323,7 +323,7 @@ CS.update({
     "hero_lead": "Oficiální cesta k použitým originálním dílům. Vykupujeme, renovujeme a prodáváme díly s fakturou, certifikátem a dohledatelným původem.",
     "search_label": "Hledat díl", "search_ph": "OE číslo, značka, model nebo díl", "search_btn": "Vyhledat",
     "search_hint": "Např. 5E0 807 221, Octavia, nárazník",
-    "usp": [("Řádná faktura", "Díl uplatníte v nákladech"),
+    "usp": [("Nižší náklady", "Renovovaný originál až o 20 % levněji"),
             ("Certifikát dílu", "Digitální pas s QR kódem"),
             ("Originální díly", "OE díly s ověřeným původem"),
             ("Výstupní kontrola", "Potvrzená technikem"),
@@ -342,7 +342,7 @@ CS.update({
               "wing_fr": "Blatník přední pravý", "bonnet": "Kapota", "grille": "Maska chladiče", "door_fr": "Dveře přední pravé", "trim": "Lišta"},
     "states": {"renovated": "Renovovaný", "excellent": "Použitý, výborný stav"},
     "off_label": "Oficiální cesta",
-    "off_title": "Použitý originální díl už nemusí být šedá zóna.",
+    "off_title": "Použitý originální díl<br>oficiální cestou.",
     "off_text": "Nařízení EU otevírá cestu k opětovnému použití dílů. Oficiální kanál, kde servis koupí použitý díl legálně a s doklady, ale zatím chybí. Díly se shánějí po inzerátech v zahraničí, často bez účtenky. My chceme být ta oficiální cesta.",
     "off_today": "Díl z inzerátu",
     "off_today_items": ["Bez dokladu, nejde uplatnit v nákladech", "Neznámý původ a právní status", "Stav jen podle fotky", "Bez záruky a reklamace", "Vlastní dovoz a riziko"],
@@ -355,7 +355,7 @@ DE.update({
     "hero_lead": "Der offizielle Weg zu gebrauchten Originalteilen. Wir kaufen an, bereiten auf und verkaufen Teile mit Rechnung, Zertifikat und nachvollziehbarer Herkunft.",
     "search_label": "Teil suchen", "search_ph": "OE-Nummer, Marke, Modell oder Teil", "search_btn": "Suchen",
     "search_hint": "z. B. 5E0 807 221, Octavia, Stoßfänger",
-    "usp": [("Ordentliche Rechnung", "Als Betriebsausgabe absetzbar"),
+    "usp": [("Niedrigere Kosten", "Aufbereitetes Original bis zu 20 % günstiger"),
             ("Teilezertifikat", "Digitaler Pass mit QR-Code"),
             ("Originalteile", "OE-Teile mit geprüfter Herkunft"),
             ("Ausgangskontrolle", "Vom Techniker bestätigt"),
@@ -374,7 +374,7 @@ DE.update({
               "wing_fr": "Kotflügel vorn rechts", "bonnet": "Motorhaube", "grille": "Kühlergrill", "door_fr": "Tür vorn rechts", "trim": "Zierleiste"},
     "states": {"renovated": "Aufbereitet", "excellent": "Gebraucht, sehr guter Zustand"},
     "off_label": "Der offizielle Weg",
-    "off_title": "Ein gebrauchtes Originalteil muss keine Grauzone mehr sein.",
+    "off_title": "Gebrauchte Originalteile<br>auf offiziellem Weg.",
     "off_text": "Die EU-Verordnung öffnet den Weg zur Wiederverwendung von Teilen. Ein offizieller Kanal, über den Werkstätten gebrauchte Teile legal und mit Belegen kaufen, fehlt aber noch. Teile werden über Kleinanzeigen beschafft, oft ohne Quittung. Wir wollen dieser offizielle Weg sein.",
     "off_today": "Teil aus der Kleinanzeige",
     "off_today_items": ["Kein Beleg, nicht als Betriebsausgabe absetzbar", "Unbekannte Herkunft und Rechtsstatus", "Zustand nur nach Foto", "Keine Garantie, keine Reklamation", "Eigener Transport und eigenes Risiko"],
@@ -387,7 +387,7 @@ EN.update({
     "hero_lead": "The official route to used original parts. We buy, refurbish and sell parts with an invoice, a certificate and traceable origin.",
     "search_label": "Search parts", "search_ph": "OE number, make, model or part", "search_btn": "Search",
     "search_hint": "e.g. 5E0 807 221, Octavia, bumper",
-    "usp": [("Proper invoice", "Book it as a business cost"),
+    "usp": [("Lower costs", "Refurbished original up to 20 % cheaper"),
             ("Part certificate", "Digital passport with QR code"),
             ("Original parts", "OE parts of verified origin"),
             ("Final inspection", "Signed off by a technician"),
@@ -406,7 +406,7 @@ EN.update({
               "wing_fr": "Front right wing", "bonnet": "Bonnet", "grille": "Radiator grille", "door_fr": "Front right door", "trim": "Trim strip"},
     "states": {"renovated": "Refurbished", "excellent": "Used, excellent condition"},
     "off_label": "The official route",
-    "off_title": "A used original part no longer has to be a grey area.",
+    "off_title": "Used original parts,<br>the official way.",
     "off_text": "The EU regulation opens the way to reusing parts. But there is still no official channel where a garage can buy a used part legally and with paperwork. Parts are sourced from classified ads abroad, often without a receipt. We want to be that official route.",
     "off_today": "Part from a classified ad",
     "off_today_items": ["No receipt, can’t be booked as a cost", "Unknown origin and legal status", "Condition judged from a photo", "No warranty, no claims", "Your own transport, your own risk"],
@@ -513,7 +513,7 @@ EN["usp"][1] = ("Part certificate", "Our own digital passport with QR code")
 
 # ---------- Poznámky od vedení (11. 12.) ----------
 CS.update({
-    "usp": [("Řádná faktura", "Díl uplatníte v nákladech"),
+    "usp": [("Nižší náklady", "Renovovaný originál až o 20 % levněji"),
             ("Certifikát dílu", "Vlastní digitální pas s QR kódem"),
             ("Originální díly", "OE díly s dohledatelným původem"),
             ("Výstupní kontrola", "U každého dílu před expedicí"),
@@ -554,7 +554,7 @@ CS["steps"] = [CS["steps"][0], CS["steps"][1], CS["steps"][2],
                ("Dodání", "Díly evidujeme podle OE čísel a našich skladových čísel, s fotografiemi před renovací a po ní. Díl skladem dodáme do 2–3 dnů.")]
 
 DE.update({
-    "usp": [("Ordentliche Rechnung", "Als Betriebsausgabe absetzbar"),
+    "usp": [("Niedrigere Kosten", "Aufbereitetes Original bis zu 20 % günstiger"),
             ("Teilezertifikat", "Eigener digitaler Pass mit QR-Code"),
             ("Originalteile", "OE-Teile mit nachvollziehbarer Herkunft"),
             ("Ausgangskontrolle", "Bei jedem Teil vor dem Versand"),
@@ -594,7 +594,7 @@ DE["steps"] = [DE["steps"][0], DE["steps"][1], DE["steps"][2],
                ("Lieferung", "Wir erfassen Teile nach OE-Nummer und eigener Lagernummer, mit Fotos vor und nach der Aufbereitung. Lagerware liefern wir in 2–3 Tagen.")]
 
 EN.update({
-    "usp": [("Proper invoice", "Book it as a business cost"),
+    "usp": [("Lower costs", "Refurbished original up to 20 % cheaper"),
             ("Part certificate", "Our own digital passport with QR code"),
             ("Original parts", "OE parts with traceable origin"),
             ("Final inspection", "For every part before dispatch"),
