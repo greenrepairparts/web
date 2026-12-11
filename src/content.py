@@ -10,7 +10,7 @@ CS = {
     "hero_lead": "Vykupujeme opravitelné originální díly, odborně je renovujeme a dodáváme servisům, karosárnám i pro pojistné opravy. S doloženým původem a stavem.",
     "hero_meta": "Výkup, renovace<br>a distribuce autodílů",
     "hero_more": "Jak to funguje",
-    "art_alt": "Nárazník složený z bodů: vlevo opotřebovaný, vpravo renovovaný",
+    "art_alt": "Příď auta z bodů se zvýrazněným nárazníkem: vlevo opotřebovaný, vpravo renovovaný",
     "how_label": "Jak to funguje",
     "ring_default": "Od výkupu po dodání",
     "steps": [
@@ -61,7 +61,7 @@ DE = {
     "hero_lead": "Wir kaufen reparierbare Originalteile an, bereiten sie fachgerecht auf und liefern sie an Werkstätten, Karosseriebetriebe und für Versicherungsreparaturen. Mit nachgewiesener Herkunft und dokumentiertem Zustand.",
     "hero_meta": "Ankauf, Aufbereitung<br>und Vertrieb von Autoteilen",
     "hero_more": "So funktioniert’s",
-    "art_alt": "Stoßfänger aus Punkten: links abgenutzt, rechts aufbereitet",
+    "art_alt": "Fahrzeugfront aus Punkten mit hervorgehobenem Stoßfänger: links abgenutzt, rechts aufbereitet",
     "how_label": "So funktioniert’s",
     "ring_default": "Vom Ankauf bis zur Lieferung",
     "steps": [
@@ -112,7 +112,7 @@ EN = {
     "hero_lead": "We buy repairable original parts, refurbish them professionally and supply them to garages, body shops and insurance repairs. With proven origin and documented condition.",
     "hero_meta": "Buy-back, refurbishment<br>and distribution of car parts",
     "hero_more": "How it works",
-    "art_alt": "Bumper made of dots: worn on the left, refurbished on the right",
+    "art_alt": "Car front made of dots with the bumper highlighted: worn on the left, refurbished on the right",
     "how_label": "How it works",
     "ring_default": "From buy-back to delivery",
     "steps": [

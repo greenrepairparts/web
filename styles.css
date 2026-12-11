@@ -121,7 +121,7 @@ a { color: inherit; text-decoration: none; }
   letter-spacing: -0.035em;
   hyphens: manual;
 }
-.hero__art { grid-column: 8 / -1; grid-row: 1; align-self: start; padding-top: 1vw; }
+.hero__art { grid-column: 8 / -1; grid-row: 1 / span 2; align-self: start; padding-top: 0; }
 .hero__art img { width: 100%; height: auto; display: block; }
 .hero__lead {
   grid-column: 7 / -1; grid-row: 2; align-self: end;
@@ -240,10 +240,10 @@ a { color: inherit; text-decoration: none; }
 .card__ph {
   aspect-ratio: 4 / 3; border-radius: 6px;
   background: var(--mint-soft) url("/naraznik.svg") no-repeat;
-  background-size: 230% auto;
+  background-size: 250% auto;
 }
-.card__ph--before { background-position: 8% 55%; }
-.card__ph--after { background-position: 92% 55%; }
+.card__ph--before { background-position: 6% 84%; }
+.card__ph--after { background-position: 94% 84%; }
 .card__photos figcaption { margin-top: 6px; font-size: 13px; color: var(--muted); }
 .card__rows { margin: 16px 0 0; }
 .card__rows > div { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
