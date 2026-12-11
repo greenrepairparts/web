@@ -320,7 +320,7 @@ EN.update({
 # ---------- Oficiální cesta, vyhledávač, katalog, výhody ----------
 CS.update({
     "nav_catalog": "Katalog dílů",
-    "hero_lead": "Oficiální cesta k použitým originálním dílům. Vykupujeme, renovujeme a prodáváme díly s fakturou, certifikátem a dohledatelným původem.",
+    "hero_lead": "Oficiální cesta k použitým originálním dílům. Vykupujeme, renovujeme a prodáváme díly s certifikátem a dohledatelným původem.",
     "search_label": "Hledat díl", "search_ph": "OE číslo, značka, model nebo díl", "search_btn": "Vyhledat",
     "search_hint": "Např. 5E0 807 221, Octavia, nárazník",
     "usp": [("Nižší náklady", "Renovovaný originál až o 20 % levněji"),
@@ -352,7 +352,7 @@ CS.update({
 })
 DE.update({
     "nav_catalog": "Teilekatalog",
-    "hero_lead": "Der offizielle Weg zu gebrauchten Originalteilen. Wir kaufen an, bereiten auf und verkaufen Teile mit Rechnung, Zertifikat und nachvollziehbarer Herkunft.",
+    "hero_lead": "Der offizielle Weg zu gebrauchten Originalteilen. Wir kaufen an, bereiten auf und verkaufen Teile mit Zertifikat und nachvollziehbarer Herkunft.",
     "search_label": "Teil suchen", "search_ph": "OE-Nummer, Marke, Modell oder Teil", "search_btn": "Suchen",
     "search_hint": "z. B. 5E0 807 221, Octavia, Stoßfänger",
     "usp": [("Niedrigere Kosten", "Aufbereitetes Original bis zu 20 % günstiger"),
@@ -384,7 +384,7 @@ DE.update({
 })
 EN.update({
     "nav_catalog": "Parts catalogue",
-    "hero_lead": "The official route to used original parts. We buy, refurbish and sell parts with an invoice, a certificate and traceable origin.",
+    "hero_lead": "The official route to used original parts. We buy, refurbish and sell parts with a certificate and traceable origin.",
     "search_label": "Search parts", "search_ph": "OE number, make, model or part", "search_btn": "Search",
     "search_hint": "e.g. 5E0 807 221, Octavia, bumper",
     "usp": [("Lower costs", "Refurbished original up to 20 % cheaper"),
@@ -457,7 +457,7 @@ CS.update({
     "popular_label": "Nejčastěji poptávané díly",
     "popular_all": "Celý katalog",
     "cat_page_title": "Katalog dílů – Green Parts",
-    "cat_page_lead": "Použité a renovované originální díly s fakturou, certifikátem a dohledatelným původem.",
+    "cat_page_lead": "Použité a renovované originální díly s certifikátem a dohledatelným původem.",
     "q_yes_t": "Vykupujeme a renovujeme", "q_yes_s": "Nenosné karosářské díly, u kterých výrobce opravu připouští.",
     "q_no_t": "Nevykupujeme", "q_no_s": "Z bezpečnostních důvodů tyto díly neopravujeme ani neprodáváme.",
 })
@@ -467,7 +467,7 @@ DE.update({
     "popular_label": "Am häufigsten angefragt",
     "popular_all": "Alle Teile",
     "cat_page_title": "Teilekatalog – Green Parts",
-    "cat_page_lead": "Gebrauchte und aufbereitete Originalteile mit Rechnung, Zertifikat und nachvollziehbarer Herkunft.",
+    "cat_page_lead": "Gebrauchte und aufbereitete Originalteile mit Zertifikat und nachvollziehbarer Herkunft.",
     "q_yes_t": "Wir kaufen an und bereiten auf", "q_yes_s": "Nichttragende Karosserieteile, deren Reparatur der Hersteller zulässt.",
     "q_no_t": "Wir kaufen nicht an", "q_no_s": "Aus Sicherheitsgründen reparieren und verkaufen wir diese Teile nicht.",
 })
@@ -477,7 +477,7 @@ EN.update({
     "popular_label": "Most requested parts",
     "popular_all": "Full catalogue",
     "cat_page_title": "Parts catalogue – Green Parts",
-    "cat_page_lead": "Used and refurbished original parts with an invoice, a certificate and traceable origin.",
+    "cat_page_lead": "Used and refurbished original parts with a certificate and traceable origin.",
     "q_yes_t": "We buy and refurbish", "q_yes_s": "Non-structural body parts that the manufacturer allows to be repaired.",
     "q_no_t": "We don’t buy", "q_no_s": "For safety reasons we don’t repair or sell these parts.",
 })
