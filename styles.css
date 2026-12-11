@@ -171,7 +171,7 @@ a { color: inherit; text-decoration: none; }
 /* dlaždice nejčastějších dílů: malé, jako katalogové náhledy */
 .popular { grid-column: 1 / span 6; grid-row: 3; align-self: end; }
 .popular__label { margin-bottom: 10px; }
-.popular__grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.popular__grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
 .tile {
   display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 6px;
   background: #fff; border: 1px solid var(--line); border-radius: 8px;
@@ -179,7 +179,7 @@ a { color: inherit; text-decoration: none; }
   transition: border-color .2s, transform .2s, box-shadow .2s;
 }
 .tile svg { display: block; width: 100%; max-width: 110px; height: auto; aspect-ratio: 200 / 120; }
-.tile__name { font-size: 14px; line-height: 1.2; }
+.tile__name { font-size: 14px; line-height: 1.2; max-width: 100%; overflow-wrap: anywhere; hyphens: auto; }
 .tile:hover { border-color: var(--green); transform: translateY(-2px); box-shadow: 0 12px 26px -20px rgba(36, 59, 51, 0.6); }
 .tile--all { background: var(--mint-soft); border-color: transparent; justify-content: center; }
 .tile__more { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--green); margin: 6px 0 4px; }
@@ -622,7 +622,7 @@ a { color: inherit; text-decoration: none; }
 }
 @media (max-width: 860px) {
   .popular { grid-column: 1 / -1; grid-row: auto; }
-  .popular__grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .popular__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .usp { grid-template-columns: 1fr 1fr; }
   .usp__item { border-left: 0 !important; border-top: 1px solid rgba(237, 248, 240, 0.14); }
   .usp__item:nth-child(-n+2) { border-top: 0; }
@@ -676,6 +676,9 @@ a { color: inherit; text-decoration: none; }
 
 /* Užší desktopy: úvod a výhody se musí vejít na první obrazovku */
 @media (min-width: 861px) and (max-width: 1100px) {
+  .popular__grid { gap: 6px; }
+  .tile { padding: 8px 3px 7px; }
+  .tile__name { font-size: 12px; }
   .hero__lead { font-size: 16px; }
   .tile { padding: 8px 6px 7px; }
   .tile__name { font-size: 13px; }

@@ -83,7 +83,7 @@ def render(lang, home, data, page="home"):
     cat_url = home + "katalog/"
     values["cat_url"] = cat_url
     values["page_title"] = esc(data["meta_title"] if page == "home" else data["cat_page_title"])
-    tiles = [("bumper", "narazniky"), ("wing", "blatniky"), ("bonnet", "kapoty"), ("door", "dvere")]
+    tiles = [("bumper", "narazniky"), ("wing", "blatniky"), ("bonnet", "kapoty"), ("door", "dvere"), ("light", "svetla")]
     values["popular"] = "".join(
         f'<a class="tile" href="{cat_url}?kat={k}">'
         f'{open(os.path.join(ROOT, "dily", f + ".svg"), encoding="utf-8").read().strip()}'
