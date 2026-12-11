@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Parts catalogue – Green Repair Parts</title>
+  <meta name="description" content="Buy-back, refurbishment and distribution of original car parts for garages, body shops and insurers.">
+  <link rel="alternate" hreflang="cs" href="/">
+  <link rel="alternate" hreflang="de" href="/de/">
+  <link rel="alternate" hreflang="en" href="/en/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/host-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/host-grotesk-latin-ext-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+  <header class="header">
+    <a class="logo" href="/en/"><img src="/logo.svg" alt="Green Repair Parts" width="129" height="55"></a>
+
+    <nav class="nav" id="nav" aria-label="Menu">
+      <a href="/en/katalog/">Parts catalogue</a>
+      <a href="/en/#jak">How it works</a>
+      <a href="/en/#pas">Digital passport</a>
+      <a href="/en/#servisy">For garages</a>
+      <a href="/en/#vykup">We buy parts</a>
+      <a href="/en/#pojistovny">For insurers</a>
+      <span class="langs"><a href="/katalog/" hreflang="cs">CZ</a> <a href="/de/katalog/" hreflang="de">DE</a> <a href="/en/katalog/" hreflang="en" aria-current="page">EN</a></span>
+    </nav>
+
+    <div class="header__actions">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+      <button class="button button--small" type="button" data-open-form="offer">Enquiry</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="catalog" id="katalog" aria-labelledby="cat-title">
+      <div class="catalog__head">
+        <h2 class="label" id="cat-title">Parts catalogue</h2>
+        <h1 class="catalog__title">Find a part by vehicle or number.</h1>
+        <p class="catalog__lead">Used and refurbished original parts with an invoice, a certificate and traceable origin.</p>
+        <p class="catalog__sample" id="cat-sample" hidden>Sample data. The catalogue is being filled.</p>
+      </div>
+      <div class="catalog__filters">
+        <label class="field field--q"><span class="field__label">Search</span><input type="search" id="cat-q" placeholder="OE number, make, model or part" autocomplete="off"></label>
+        <label class="field"><span class="field__label">Make</span><select id="cat-brand"><option value="">All</option></select></label>
+        <label class="field"><span class="field__label">Model</span><select id="cat-model"><option value="">All</option></select></label>
+        <label class="field"><span class="field__label">Part</span><select id="cat-type"><option value="">All</option></select></label>
+      </div>
+      <div class="catalog__bar"><span id="cat-count" aria-live="polite"></span><button type="button" class="linkbtn" id="cat-reset">Clear filters</button></div>
+      <div class="catalog__table">
+        <div class="catalog__row catalog__row--head" aria-hidden="true">
+          <span>Part and vehicle</span><span>OE number</span><span>Our number</span><span>Condition</span><span></span>
+        </div>
+        <div id="cat-rows"></div>
+      </div>
+      <div class="catalog__empty" id="cat-empty" hidden>
+        <p>We don’t have this part in the catalogue yet. Write to us and we’ll try to source it.</p>
+        <button class="button" type="button" data-open-form="seek">Request a part</button>
+      </div>
+      <script type="application/json" id="cat-i18n">{"types": {"bumper_front": "Front bumper cover", "bumper_rear": "Rear bumper cover", "wing_fl": "Front left wing", "wing_fr": "Front right wing", "bonnet": "Bonnet", "grille": "Radiator grille", "door_fr": "Front right door", "trim": "Trim strip"}, "states": {"renovated": "Refurbished", "excellent": "Used, excellent condition"}, "cats": {"bumper": "Bumpers", "wing": "Wings", "bonnet": "Bonnets", "door": "Doors", "grille": "Grilles", "trim": "Trim strips"}, "cat_count": "{n} parts", "cat_count1": "1 part", "cat_count24": "{n} parts", "cat_ask": "Enquire", "cat_prefill": "I’m interested in part {grp}: {part}, {car}, OE {oe}.", "cat_all": "All", "lang": "en"}</script>
+    </section>
+  </main>
+  <div class="tri-band tri-band--foot" data-theme="light" aria-hidden="true"><canvas></canvas></div>
+
+  <footer class="footer">
+    <span>Green Repair Parts</span>
+    <span>A second life for original parts.</span>
+    <span class="langs"><a href="/katalog/" hreflang="cs">CZ</a> <a href="/de/katalog/" hreflang="de">DE</a> <a href="/en/katalog/" hreflang="en" aria-current="page">EN</a></span>
+  </footer>
+
+  <div class="drawer" id="drawer" hidden>
+    <div class="drawer__backdrop" data-close-form></div>
+    <aside class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <div class="drawer__head">
+        <h2 id="drawer-title">Enquiry</h2>
+        <button class="drawer__close" type="button" data-close-form aria-label="Close">×</button>
+      </div>
+      <p class="drawer__intro">Tell us what you’re offering or looking for. We’ll get back to you.</p>
+
+      <form class="form" id="form" novalidate
+            data-msg-offer="Which parts are you offering?*" data-msg-seek="Which part are you looking for?*" data-msg-partner="What would you like to discuss?*"
+            data-st-notyet="The form isn’t connected yet. Your message was not sent." data-st-invalid="Please fill in the fields marked with an asterisk.">
+        <fieldset class="switch">
+          <legend class="sr-only">Type of enquiry</legend>
+          <label><input type="radio" name="typ" value="offer" checked><span>I’m offering parts</span></label>
+          <label><input type="radio" name="typ" value="seek"><span>I’m looking for parts</span></label>
+          <label><input type="radio" name="typ" value="partner"><span>Partnership</span></label>
+        </fieldset>
+
+        <div class="form__grid">
+          <label class="field">
+            <span class="field__label">Name*</span>
+            <input type="text" name="jmeno" autocomplete="name" required>
+          </label>
+          <label class="field">
+            <span class="field__label">Company</span>
+            <input type="text" name="firma" autocomplete="organization">
+          </label>
+          <label class="field">
+            <span class="field__label">Email*</span>
+            <input type="email" name="email" autocomplete="email" required>
+          </label>
+          <label class="field">
+            <span class="field__label">Phone</span>
+            <input type="tel" name="telefon" autocomplete="tel">
+          </label>
+          <label class="field field--wide">
+            <span class="field__label" id="msg-label">Which parts are you offering?*</span>
+            <textarea name="zprava" rows="5" required></textarea>
+          </label>
+        </div>
+
+        <div class="form__foot">
+          <button class="button" type="submit">Send</button>
+          <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+      <div class="tri-band tri-band--drawer" data-theme="light" aria-hidden="true"><canvas></canvas></div>
+    </aside>
+  </div>
+
+  <script src="/main.js" defer></script>
+</body>
+</html>

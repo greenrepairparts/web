@@ -14,7 +14,7 @@ from content import LANGS  # noqa: E402
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 from marks import ring_svg, four_steps  # noqa: E402
 
-ICONS = ['<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 11h7M9 14h7M9 17h4"/>', '<rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><path d="M14 14h2v2h-2zM18 14h2M14 18h2M18 18h2v2"/>', '<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>', '<circle cx="12" cy="12" r="8.5"/><path d="M8 12.2l2.8 2.8L16 9.8"/>', '<circle cx="19.50" cy="12.00" r="1.1" fill="currentColor" stroke="none"/><circle cx="18.50" cy="15.75" r="1.1" fill="currentColor" stroke="none"/><circle cx="15.75" cy="18.50" r="1.1" fill="currentColor" stroke="none"/><circle cx="12.00" cy="19.50" r="1.1" fill="currentColor" stroke="none"/><circle cx="8.25" cy="18.50" r="1.1" fill="currentColor" stroke="none"/><circle cx="5.50" cy="15.75" r="1.1" fill="currentColor" stroke="none"/><circle cx="4.50" cy="12.00" r="1.1" fill="currentColor" stroke="none"/><circle cx="5.50" cy="8.25" r="1.1" fill="currentColor" stroke="none"/><circle cx="8.25" cy="5.50" r="1.1" fill="currentColor" stroke="none"/><circle cx="12.00" cy="4.50" r="1.1" fill="currentColor" stroke="none"/><circle cx="15.75" cy="5.50" r="1.1" fill="currentColor" stroke="none"/><circle cx="18.50" cy="8.25" r="1.1" fill="currentColor" stroke="none"/>']
+ICONS = ['<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 11h7M9 14h7M9 17h4"/>', '<rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><path d="M14 14h2v2h-2zM18 14h2M14 18h2M18 18h2v2"/>', '<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>', '<circle cx="12" cy="12" r="8.5"/><path d="M8 12.2l2.8 2.8L16 9.8"/>', '<path d="M5 7h14M10 7V4.5h4V7M6.5 7l1 13h9l1-13"/><path d="M9.5 13.5h5"/>', '<circle cx="19.50" cy="12.00" r="1.1" fill="currentColor" stroke="none"/><circle cx="18.50" cy="15.75" r="1.1" fill="currentColor" stroke="none"/><circle cx="15.75" cy="18.50" r="1.1" fill="currentColor" stroke="none"/><circle cx="12.00" cy="19.50" r="1.1" fill="currentColor" stroke="none"/><circle cx="8.25" cy="18.50" r="1.1" fill="currentColor" stroke="none"/><circle cx="5.50" cy="15.75" r="1.1" fill="currentColor" stroke="none"/><circle cx="4.50" cy="12.00" r="1.1" fill="currentColor" stroke="none"/><circle cx="5.50" cy="8.25" r="1.1" fill="currentColor" stroke="none"/><circle cx="8.25" cy="5.50" r="1.1" fill="currentColor" stroke="none"/><circle cx="12.00" cy="4.50" r="1.1" fill="currentColor" stroke="none"/><circle cx="15.75" cy="5.50" r="1.1" fill="currentColor" stroke="none"/><circle cx="18.50" cy="8.25" r="1.1" fill="currentColor" stroke="none"/>']
 
 # Czech: keep one-letter prepositions/conjunctions with the next word
 CZ_NBSP = re.compile(r"(?<![\w&])([kKsSvVzZoOuUaAiI]) ")
@@ -29,13 +29,13 @@ def esc(text):
     return text.replace('"', "&quot;")
 
 
-def render(lang, home, data):
+def render(lang, home, data, page="home"):
     tpl = open(os.path.join(ROOT, "src", "template.html"), encoding="utf-8").read()
     fix = nbsp_cs if lang == "cs" else (lambda s: s)
 
     values = {}
     for key, val in data.items():
-        if key in ("steps", "usp", "types", "states", "sav_rows", "sav_total"):
+        if key in ("steps", "usp", "types", "states", "sav_rows", "sav_total", "cats"):
             continue
         if isinstance(val, list) and val and isinstance(val[0], tuple):
             if key in ("pilot", "law_time"):
@@ -73,13 +73,22 @@ def render(lang, home, data):
         f'<div class="usp__item"><svg class="usp__icon" viewBox="0 0 24 24" aria-hidden="true">{icons[i]}</svg>'
         f'<div><p class="usp__t">{fix(a)}</p><p class="usp__s">{fix(s)}</p></div></div>'
         for i, (a, s) in enumerate(data["usp"]))
-    cat = {k: data[k] for k in ("types", "states", "cat_count", "cat_count1", "cat_count24", "cat_ask", "cat_prefill", "cat_all")}
+    cat_url = home + "katalog/"
+    values["cat_url"] = cat_url
+    values["page_title"] = esc(data["meta_title"] if page == "home" else data["cat_page_title"])
+    tiles = [("bumper", "narazniky"), ("wing", "blatniky"), ("bonnet", "kapoty"), ("door", "dvere")]
+    values["popular"] = "".join(
+        f'<a class="tile" href="{cat_url}?kat={k}">'
+        f'{open(os.path.join(ROOT, "dily", f + ".svg"), encoding="utf-8").read().strip()}'
+        f'<span class="tile__name">{data["cats"][k]}</span><span class="tri-arrow" aria-hidden="true"></span></a>'
+        for k, f in tiles)
+    cat = {k: data[k] for k in ("types", "states", "cats", "cat_count", "cat_count1", "cat_count24", "cat_ask", "cat_prefill", "cat_all")}
     cat["lang"] = lang
     values["cat_i18n"] = json.dumps(cat, ensure_ascii=False).replace("</", "<\\/")
     values["lang"] = lang
     values["home"] = home
     values["langs"] = " ".join(
-        f'<a href="{h}" hreflang="{l}"{" aria-current=\"page\"" if l == lang else ""}>{label}</a>'
+        f'<a href="{h if page == "home" else h + "katalog/"}" hreflang="{l}"{" aria-current=\"page\"" if l == lang else ""}>{label}</a>'
         for l, label, h, _ in LANGS
     )
 
@@ -89,6 +98,9 @@ def render(lang, home, data):
             raise KeyError(f"missing text '{key}' for {lang}")
         return values[key]
 
+    keep, drop = ("HOME", "CATALOG") if page == "home" else ("CATALOG", "HOME")
+    tpl = re.sub(r"<!--%s-->.*?<!--/%s-->\n" % (drop, drop), "", tpl, flags=re.S)
+    tpl = tpl.replace("<!--%s-->\n" % keep, "").replace("<!--/%s-->\n" % keep, "")
     return re.sub(r"\{\{(\w+)\}\}", sub, tpl)
 
 
@@ -97,4 +109,8 @@ for lang, _label, home, data in LANGS:
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as fh:
         fh.write(render(lang, home, data))
-    print("built", os.path.relpath(os.path.join(out_dir, "index.html"), ROOT))
+    cat_dir = os.path.join(out_dir, "katalog")
+    os.makedirs(cat_dir, exist_ok=True)
+    with open(os.path.join(cat_dir, "index.html"), "w", encoding="utf-8") as fh:
+        fh.write(render(lang, home, data, "catalog"))
+    print("built", os.path.relpath(out_dir, ROOT) or ".", "+ katalog")

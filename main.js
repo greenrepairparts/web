@@ -231,9 +231,9 @@
       var list = parts.filter(function (p) {
         if (selBrand.value && p.znacka !== selBrand.value) return false;
         if (selModel.value && p.model !== selModel.value) return false;
-        if (selType.value && p.typ !== selType.value) return false;
+        if (selType.value && p.cat !== selType.value) return false;
         if (!words.length) return true;
-        var hay = norm([p.grp, p.oe, p.znacka, p.model, p.roky, p.name, p.state].join(' '));
+        var hay = norm([p.grp, p.oe, p.znacka, p.model, p.roky, p.name, p.state, I.cats[p.cat] || ''].join(' '));
         if (qc.length >= 4 && (compact(p.oe).indexOf(qc) !== -1 || compact(p.grp).indexOf(qc) !== -1)) return true;
         return words.every(function (w) { return hay.indexOf(w) !== -1; });
       });
@@ -254,12 +254,16 @@
       parts = d.dily.map(function (p) {
         p.name = I.types[p.typ] || p.typ;
         p.state = I.states[p.stav] || p.stav;
+        p.cat = p.typ.split('_')[0];
         return p;
       });
       document.getElementById('cat-sample').hidden = !d.ukazka;
       opts(selBrand, uniq(parts.map(function (p) { return p.znacka; })).map(function (b) { return [b, b]; }));
-      var types = uniq(parts.map(function (p) { return p.typ; }));
-      opts(selType, types.map(function (t) { return [t, I.types[t] || t]; }).sort(function (a, b) { return a[1].localeCompare(b[1], I.lang); }));
+      var cats = uniq(parts.map(function (p) { return p.cat; }));
+      opts(selType, cats.map(function (c) { return [c, I.cats[c] || c]; }).sort(function (a, b) { return a[1].localeCompare(b[1], I.lang); }));
+      var params = new URLSearchParams(location.search);
+      if (params.get('kat')) selType.value = params.get('kat');
+      if (params.get('q')) qIn.value = params.get('q');
       refreshModels();
       render();
     });

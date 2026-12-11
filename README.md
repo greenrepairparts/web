@@ -15,3 +15,9 @@ Jednostránkový statický web ve třech jazycích (CZ `/`, DE `/de/`, EN `/en/`
 
 Web má `noindex` a `robots.txt` zakazuje indexaci.
 Vercel: Application Preset „Other“, bez build příkazu. `src/` a `tools/` se nenasazují (`.vercelignore`).
+
+## Katalog dílů
+- Stránka `/katalog/` (a `/de/katalog/`, `/en/katalog/`) se generuje ze stejné šablony (bloky `<!--CATALOG-->`).
+- Díly jsou v `data/dily.json`. Pole `ukazka: true` zobrazí štítek „Ukázková data“; u ostrých dat ho přepni na `false`.
+- Kategorie (nárazníky, blatníky…) se odvozují z typu dílu (`bumper_front` → `bumper`). Odkaz `/katalog/?kat=bumper` otevře katalog s filtrem.
+- Ikony dílů v úvodu generuje `tools/parts.py` (složka `dily/`).

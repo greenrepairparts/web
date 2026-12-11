@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Katalog dílů – Green Repair Parts</title>
+  <meta name="description" content="Výkup, renovace a&nbsp;distribuce originálních automobilových dílů pro servisy, karosárny a&nbsp;pojišťovny.">
+  <link rel="alternate" hreflang="cs" href="/">
+  <link rel="alternate" hreflang="de" href="/de/">
+  <link rel="alternate" hreflang="en" href="/en/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/host-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/host-grotesk-latin-ext-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+  <header class="header">
+    <a class="logo" href="/"><img src="/logo.svg" alt="Green Repair Parts" width="129" height="55"></a>
+
+    <nav class="nav" id="nav" aria-label="Menu">
+      <a href="/katalog/">Katalog dílů</a>
+      <a href="/#jak">Jak to funguje</a>
+      <a href="/#pas">Digitální pas</a>
+      <a href="/#servisy">Pro servisy</a>
+      <a href="/#vykup">Výkup dílů</a>
+      <a href="/#pojistovny">Pro pojišťovny</a>
+      <span class="langs"><a href="/katalog/" hreflang="cs" aria-current="page">CZ</a> <a href="/de/katalog/" hreflang="de">DE</a> <a href="/en/katalog/" hreflang="en">EN</a></span>
+    </nav>
+
+    <div class="header__actions">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+      <button class="button button--small" type="button" data-open-form="offer">Poptávka</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="catalog" id="katalog" aria-labelledby="cat-title">
+      <div class="catalog__head">
+        <h2 class="label" id="cat-title">Katalog dílů</h2>
+        <h1 class="catalog__title">Najděte díl podle vozu nebo čísla.</h1>
+        <p class="catalog__lead">Použité a&nbsp;renovované originální díly s&nbsp;fakturou, certifikátem a&nbsp;dohledatelným původem.</p>
+        <p class="catalog__sample" id="cat-sample" hidden>Ukázková data. Katalog právě plníme.</p>
+      </div>
+      <div class="catalog__filters">
+        <label class="field field--q"><span class="field__label">Hledat</span><input type="search" id="cat-q" placeholder="OE číslo, značka, model nebo díl" autocomplete="off"></label>
+        <label class="field"><span class="field__label">Značka</span><select id="cat-brand"><option value="">Vše</option></select></label>
+        <label class="field"><span class="field__label">Model</span><select id="cat-model"><option value="">Vše</option></select></label>
+        <label class="field"><span class="field__label">Díl</span><select id="cat-type"><option value="">Vše</option></select></label>
+      </div>
+      <div class="catalog__bar"><span id="cat-count" aria-live="polite"></span><button type="button" class="linkbtn" id="cat-reset">Zrušit filtry</button></div>
+      <div class="catalog__table">
+        <div class="catalog__row catalog__row--head" aria-hidden="true">
+          <span>Díl a&nbsp;vůz</span><span>OE číslo</span><span>Naše číslo</span><span>Stav</span><span></span>
+        </div>
+        <div id="cat-rows"></div>
+      </div>
+      <div class="catalog__empty" id="cat-empty" hidden>
+        <p>Tenhle díl zatím v&nbsp;katalogu nemáme. Napište nám, zkusíme ho sehnat.</p>
+        <button class="button" type="button" data-open-form="seek">Poptat díl</button>
+      </div>
+      <script type="application/json" id="cat-i18n">{"types": {"bumper_front": "Kryt předního nárazníku", "bumper_rear": "Kryt zadního nárazníku", "wing_fl": "Blatník přední levý", "wing_fr": "Blatník přední pravý", "bonnet": "Kapota", "grille": "Maska chladiče", "door_fr": "Dveře přední pravé", "trim": "Lišta"}, "states": {"renovated": "Renovovaný", "excellent": "Použitý, výborný stav"}, "cats": {"bumper": "Nárazníky", "wing": "Blatníky", "bonnet": "Kapoty", "door": "Dveře", "grille": "Masky", "trim": "Lišty"}, "cat_count": "{n} dílů", "cat_count1": "1 díl", "cat_count24": "{n} díly", "cat_ask": "Poptat", "cat_prefill": "Mám zájem o díl {grp}: {part}, {car}, OE {oe}.", "cat_all": "Vše", "lang": "cs"}</script>
+    </section>
+  </main>
+  <div class="tri-band tri-band--foot" data-theme="light" aria-hidden="true"><canvas></canvas></div>
+
+  <footer class="footer">
+    <span>Green Repair Parts</span>
+    <span>Druhý život originálních dílů.</span>
+    <span class="langs"><a href="/katalog/" hreflang="cs" aria-current="page">CZ</a> <a href="/de/katalog/" hreflang="de">DE</a> <a href="/en/katalog/" hreflang="en">EN</a></span>
+  </footer>
+
+  <div class="drawer" id="drawer" hidden>
+    <div class="drawer__backdrop" data-close-form></div>
+    <aside class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <div class="drawer__head">
+        <h2 id="drawer-title">Poptávka</h2>
+        <button class="drawer__close" type="button" data-close-form aria-label="Zavřít">×</button>
+      </div>
+      <p class="drawer__intro">Napište nám, co nabízíte nebo hledáte. Ozveme se.</p>
+
+      <form class="form" id="form" novalidate
+            data-msg-offer="Jaké díly nabízíte?*" data-msg-seek="Jaký díl hledáte?*" data-msg-partner="S&nbsp;čím se na nás obracíte?*"
+            data-st-notyet="Formulář zatím není zapojený. Zpráva nebyla odeslána." data-st-invalid="Vyplňte prosím pole označená hvězdičkou.">
+        <fieldset class="switch">
+          <legend class="sr-only">Typ zprávy</legend>
+          <label><input type="radio" name="typ" value="offer" checked><span>Nabízím díly</span></label>
+          <label><input type="radio" name="typ" value="seek"><span>Hledám díly</span></label>
+          <label><input type="radio" name="typ" value="partner"><span>Spolupráce</span></label>
+        </fieldset>
+
+        <div class="form__grid">
+          <label class="field">
+            <span class="field__label">Jméno*</span>
+            <input type="text" name="jmeno" autocomplete="name" required>
+          </label>
+          <label class="field">
+            <span class="field__label">Firma</span>
+            <input type="text" name="firma" autocomplete="organization">
+          </label>
+          <label class="field">
+            <span class="field__label">E-mail*</span>
+            <input type="email" name="email" autocomplete="email" required>
+          </label>
+          <label class="field">
+            <span class="field__label">Telefon</span>
+            <input type="tel" name="telefon" autocomplete="tel">
+          </label>
+          <label class="field field--wide">
+            <span class="field__label" id="msg-label">Jaké díly nabízíte?*</span>
+            <textarea name="zprava" rows="5" required></textarea>
+          </label>
+        </div>
+
+        <div class="form__foot">
+          <button class="button" type="submit">Odeslat</button>
+          <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+      <div class="tri-band tri-band--drawer" data-theme="light" aria-hidden="true"><canvas></canvas></div>
+    </aside>
+  </div>
+
+  <script src="/main.js" defer></script>
+</body>
+</html>

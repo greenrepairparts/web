@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>{{meta_title}}</title>
+  <title>{{page_title}}</title>
   <meta name="description" content="{{meta_desc}}">
   <link rel="alternate" hreflang="cs" href="/">
   <link rel="alternate" hreflang="de" href="/de/">
@@ -20,12 +20,12 @@
     <a class="logo" href="{{home}}"><img src="/logo.svg" alt="Green Repair Parts" width="129" height="55"></a>
 
     <nav class="nav" id="nav" aria-label="{{menu}}">
-      <a href="#katalog">{{nav_catalog}}</a>
-      <a href="#jak">{{nav_how}}</a>
-      <a href="#pas">{{nav_pass}}</a>
-      <a href="#servisy">{{nav_garages}}</a>
-      <a href="#vykup">{{nav_buy}}</a>
-      <a href="#pojistovny">{{nav_insurers}}</a>
+      <a href="{{cat_url}}">{{nav_catalog}}</a>
+      <a href="{{home}}#jak">{{nav_how}}</a>
+      <a href="{{home}}#pas">{{nav_pass}}</a>
+      <a href="{{home}}#servisy">{{nav_garages}}</a>
+      <a href="{{home}}#vykup">{{nav_buy}}</a>
+      <a href="{{home}}#pojistovny">{{nav_insurers}}</a>
       <span class="langs">{{langs}}</span>
     </nav>
 
@@ -36,6 +36,7 @@
   </header>
 
   <main>
+<!--HOME-->
 
     <section class="hero">
       <h1 class="hero__title">{{hero_title}}</h1>
@@ -44,44 +45,17 @@
       </figure>
       <p class="hero__lead">{{hero_lead}}</p>
       <p class="hero__meta">{{hero_meta}}</p>
-      <form class="hero__search" id="hero-search" role="search">
-        <label class="sr-only" for="hero-q">{{search_label}}</label>
-        <div class="search">
-          <input id="hero-q" type="search" placeholder="{{search_ph}}" autocomplete="off">
-          <button class="button" type="submit">{{search_btn}}</button>
-        </div>
-        <p class="hero__hint">{{search_hint}}</p>
-      </form>
+      <div class="popular">
+        <div class="popular__head"><h2 class="label">{{popular_label}}</h2><a class="popular__all" href="{{cat_url}}">{{popular_all}} <span class="tri-arrow" aria-hidden="true"></span></a></div>
+        <div class="popular__grid">{{popular}}</div>
+      </div>
     </section>
 
-    <section class="usp" aria-label="{{off_label}}">{{usp}}</section>
-    <div class="tri-band tri-band--hero" data-theme="light" aria-hidden="true"><canvas></canvas></div>
+    <div class="greenblock">
+      <section class="usp" aria-label="{{off_label}}">{{usp}}</section>
+      <div class="tri-band tri-band--hero" data-theme="dark" aria-hidden="true"><canvas></canvas></div>
+    </div>
 
-    <section class="catalog" id="katalog" aria-labelledby="cat-title">
-      <div class="catalog__head">
-        <h2 class="label" id="cat-title">{{cat_label}}</h2>
-        <p class="catalog__title">{{cat_title}}</p>
-        <p class="catalog__sample" id="cat-sample" hidden>{{cat_sample}}</p>
-      </div>
-      <div class="catalog__filters">
-        <label class="field field--q"><span class="field__label">{{cat_query}}</span><input type="search" id="cat-q" placeholder="{{search_ph}}" autocomplete="off"></label>
-        <label class="field"><span class="field__label">{{cat_brand}}</span><select id="cat-brand"><option value="">{{cat_all}}</option></select></label>
-        <label class="field"><span class="field__label">{{cat_model}}</span><select id="cat-model"><option value="">{{cat_all}}</option></select></label>
-        <label class="field"><span class="field__label">{{cat_type}}</span><select id="cat-type"><option value="">{{cat_all}}</option></select></label>
-      </div>
-      <div class="catalog__bar"><span id="cat-count" aria-live="polite"></span><button type="button" class="linkbtn" id="cat-reset">{{cat_reset}}</button></div>
-      <div class="catalog__table">
-        <div class="catalog__row catalog__row--head" aria-hidden="true">
-          <span>{{cat_col_part}}</span><span>{{cat_col_oe}}</span><span>{{cat_col_grp}}</span><span>{{cat_col_state}}</span><span></span>
-        </div>
-        <div id="cat-rows"></div>
-      </div>
-      <div class="catalog__empty" id="cat-empty" hidden>
-        <p>{{cat_empty}}</p>
-        <button class="button" type="button" data-open-form="seek">{{cat_empty_btn}}</button>
-      </div>
-      <script type="application/json" id="cat-i18n">{{cat_i18n}}</script>
-    </section>
 
     <section class="official" id="oficialne" aria-labelledby="off-title">
       <h2 class="label" id="off-title">{{off_label}}</h2>
@@ -201,12 +175,14 @@
       <h2 class="label" id="q-title">{{q_label}}</h2>
       <p class="quality__title">{{q_title}}</p>
       <div class="quality__lists">
-        <div>
-          <h3 class="quality__head">{{q_yes_t}}</h3>
+        <div class="qcard qcard--yes">
+          <div class="qcard__head"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M7.8 12.3l2.9 2.9 5.5-5.8"/></svg><h3>{{q_yes_t}}</h3></div>
+          <p class="qcard__s">{{q_yes_s}}</p>
           <ul class="list">{{q_yes_items}}</ul>
         </div>
-        <div>
-          <h3 class="quality__head">{{q_no_t}}</h3>
+        <div class="qcard qcard--no">
+          <div class="qcard__head"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg><h3>{{q_no_t}}</h3></div>
+          <p class="qcard__s">{{q_no_s}}</p>
           <ul class="list list--no">{{q_no_items}}</ul>
         </div>
       </div>
@@ -219,6 +195,35 @@
       <div class="cols__grid">{{base}}</div>
     </section>
 
+<!--/HOME-->
+<!--CATALOG-->
+    <section class="catalog" id="katalog" aria-labelledby="cat-title">
+      <div class="catalog__head">
+        <h2 class="label" id="cat-title">{{cat_label}}</h2>
+        <h1 class="catalog__title">{{cat_title}}</h1>
+        <p class="catalog__lead">{{cat_page_lead}}</p>
+        <p class="catalog__sample" id="cat-sample" hidden>{{cat_sample}}</p>
+      </div>
+      <div class="catalog__filters">
+        <label class="field field--q"><span class="field__label">{{cat_query}}</span><input type="search" id="cat-q" placeholder="{{search_ph}}" autocomplete="off"></label>
+        <label class="field"><span class="field__label">{{cat_brand}}</span><select id="cat-brand"><option value="">{{cat_all}}</option></select></label>
+        <label class="field"><span class="field__label">{{cat_model}}</span><select id="cat-model"><option value="">{{cat_all}}</option></select></label>
+        <label class="field"><span class="field__label">{{cat_type}}</span><select id="cat-type"><option value="">{{cat_all}}</option></select></label>
+      </div>
+      <div class="catalog__bar"><span id="cat-count" aria-live="polite"></span><button type="button" class="linkbtn" id="cat-reset">{{cat_reset}}</button></div>
+      <div class="catalog__table">
+        <div class="catalog__row catalog__row--head" aria-hidden="true">
+          <span>{{cat_col_part}}</span><span>{{cat_col_oe}}</span><span>{{cat_col_grp}}</span><span>{{cat_col_state}}</span><span></span>
+        </div>
+        <div id="cat-rows"></div>
+      </div>
+      <div class="catalog__empty" id="cat-empty" hidden>
+        <p>{{cat_empty}}</p>
+        <button class="button" type="button" data-open-form="seek">{{cat_empty_btn}}</button>
+      </div>
+      <script type="application/json" id="cat-i18n">{{cat_i18n}}</script>
+    </section>
+<!--/CATALOG-->
   </main>
   <div class="tri-band tri-band--foot" data-theme="light" aria-hidden="true"><canvas></canvas></div>
 

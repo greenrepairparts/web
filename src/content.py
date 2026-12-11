@@ -444,3 +444,47 @@ EN.update({
     "sav_total": ("Extra saving per part", "CZK 1,800"),
     "sav_note": "Illustrative calculation. Excludes differences in other repair costs; the pilot will show real results.",
 })
+
+
+# ---------- Dlaždice dílů, katalog na vlastní stránce, méně odpadu, bereme/nebereme ----------
+_cats = {
+    "cs": {"bumper": "Nárazníky", "wing": "Blatníky", "bonnet": "Kapoty", "door": "Dveře", "grille": "Masky", "trim": "Lišty"},
+    "de": {"bumper": "Stoßfänger", "wing": "Kotflügel", "bonnet": "Motorhauben", "door": "Türen", "grille": "Kühlergrills", "trim": "Zierleisten"},
+    "en": {"bumper": "Bumpers", "wing": "Wings", "bonnet": "Bonnets", "door": "Doors", "grille": "Grilles", "trim": "Trim strips"},
+}
+CS.update({
+    "cats": _cats["cs"],
+    "popular_label": "Nejčastěji poptávané díly",
+    "popular_all": "Celý katalog",
+    "cat_page_title": "Katalog dílů – Green Repair Parts",
+    "cat_page_lead": "Použité a renovované originální díly s fakturou, certifikátem a dohledatelným původem.",
+    "q_yes_t": "Vykupujeme a renovujeme", "q_yes_s": "Nenosné karosářské díly, u kterých výrobce opravu připouští.",
+    "q_no_t": "Nevykupujeme", "q_no_s": "Z bezpečnostních důvodů tyto díly neopravujeme ani neprodáváme.",
+})
+CS["usp"] = CS["usp"][:4] + [("Méně odpadu", "Díl se vrací do oběhu")] + CS["usp"][4:]
+DE.update({
+    "cats": _cats["de"],
+    "popular_label": "Am häufigsten angefragt",
+    "popular_all": "Gesamter Katalog",
+    "cat_page_title": "Teilekatalog – Green Repair Parts",
+    "cat_page_lead": "Gebrauchte und aufbereitete Originalteile mit Rechnung, Zertifikat und nachvollziehbarer Herkunft.",
+    "q_yes_t": "Wir kaufen an und bereiten auf", "q_yes_s": "Nichttragende Karosserieteile, deren Reparatur der Hersteller zulässt.",
+    "q_no_t": "Wir kaufen nicht an", "q_no_s": "Aus Sicherheitsgründen reparieren und verkaufen wir diese Teile nicht.",
+})
+DE["usp"] = DE["usp"][:4] + [("Weniger Abfall", "Das Teil kehrt in den Kreislauf zurück")] + DE["usp"][4:]
+EN.update({
+    "cats": _cats["en"],
+    "popular_label": "Most requested parts",
+    "popular_all": "Full catalogue",
+    "cat_page_title": "Parts catalogue – Green Repair Parts",
+    "cat_page_lead": "Used and refurbished original parts with an invoice, a certificate and traceable origin.",
+    "q_yes_t": "We buy and refurbish", "q_yes_s": "Non-structural body parts that the manufacturer allows to be repaired.",
+    "q_no_t": "We don’t buy", "q_no_s": "For safety reasons we don’t repair or sell these parts.",
+})
+EN["usp"] = EN["usp"][:4] + [("Less waste", "The part goes back into use")] + EN["usp"][4:]
+
+
+# ---------- Zelená výš: zvýraznění v nadpisu ----------
+CS["hero_title"] = "Druhý život <em>originálních&nbsp;dílů.</em>"
+DE["hero_title"] = "Ein zweites Leben für <em>Original&shy;teile.</em>"
+EN["hero_title"] = "A second life for <em>original&nbsp;parts.</em>"
