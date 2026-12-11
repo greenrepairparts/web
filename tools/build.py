@@ -20,6 +20,29 @@ ICONS = ['<path d="M4 6l6 6 4-4 6 6"/><path d="M15 14h5V9"/>', '<rect x="4" y="4
 CZ_NBSP = re.compile(r"(?<![\w&])([kKsSvVzZoOuUaAiI]) ")
 
 
+# Kruh ze čtyř oblouků se stejnou geometrií jako znak v logu; krok N = N vybarvených oblouků.
+RING_ARCS = [
+    "M42.28,25.65c-.91-6.47-6.06-11.62-12.53-12.53l.91-6.43c9.32,1.31,16.74,8.74,18.05,18.05L42.28,25.65Z",
+    "M30.66,48.71l-.91-6.43c6.47-.91,11.62-6.06,12.53-12.53l6.43.91C47.4,39.98,39.98,47.4,30.66,48.71Z",
+    "M24.74,48.71c-9.31-1.31-16.74-8.73-18.05-18.05l6.43-.91c.91,6.47,6.06,11.62,12.53,12.53L24.74,48.71Z",
+    "M13.12,25.65l-6.43-.91c1.31-9.31,8.74-16.74,18.05-18.05l.91,6.43C19.18,14.03,14.03,19.18,13.12,25.65Z",
+]
+STEP_ICONS = [
+    '<path d="M4 8.5l8-4 8 4v9l-8 4-8-4z"/><path d="M4 8.5l8 4 8-4M12 12.5v9"/>',
+    '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.3 15.3L20.5 20.5"/><path d="M7.8 10.6l2 2 3.6-3.7"/>',
+    '<path d="M7.5 10h7v11h-7z"/><path d="M9.5 10V6.5h3V10"/><path d="M16.5 5.5h.01M19 4h.01M19 7h.01M21 5.5h.01"/>',
+    '<path d="M2.5 7h11v9h-11zM13.5 10h4l3 3v3h-7z"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>',
+]
+
+
+def step_ring(n):
+    arcs = "".join(f'<path d="{d}" fill="{"#42795B" if k < n else "#DBF0E0"}"/>' for k, d in enumerate(RING_ARCS))
+    s = 17 / 24
+    icon = (f'<g transform="translate({27.7 - 12 * s:.2f} {27.7 - 12 * s:.2f}) scale({s:.4f})" fill="none" stroke="#243B33" '
+            f'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{STEP_ICONS[n - 1]}</g>')
+    return f'<svg class="how__ring" viewBox="5.5 5.5 44.4 44.4" aria-hidden="true">{arcs}{icon}</svg>'
+
+
 def nbsp_cs(text):
     return CZ_NBSP.sub(r"\1&nbsp;", text)
 
@@ -50,7 +73,7 @@ def render(lang, home, data, page="home"):
 
     steps = []
     for i, (title, body) in enumerate(data["steps"], 1):
-        art = open(os.path.join(ROOT, "dily", f"krok-{i}.svg"), encoding="utf-8").read().strip()
+        art = step_ring(i)
         steps.append(
             f'''        <li class="how__step">
           <div class="how__art">{art}</div>
