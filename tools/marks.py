@@ -3,7 +3,7 @@ import math
 import os
 import sys
 
-DARK, GREEN, MINT, WHITE = "#243B33", "#167C59", "#A7E5C1", "#FFFFFF"
+DARK, GREEN, MINT, WHITE = "#243B33", "#42795B", "#B7E2C2", "#FFFFFF"
 
 
 def pt(cx, cy, r, deg):
@@ -85,7 +85,7 @@ def main():
     # step icons for the web: four rings, one quarter active each
     for i in range(4):
         svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">'
-               f'{four_steps(20, 20, 14, 4.2, GREEN, active=i, dim="#C9DDD2")}</svg>\n')
+               f'{four_steps(20, 20, 14, 4.2, GREEN, active=i, dim="#C3D4CB")}</svg>\n')
         open(os.path.join(OUT, f"krok-{i + 1}.svg"), "w").write(svg)
     print("ok")
 

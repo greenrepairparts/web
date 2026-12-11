@@ -2,7 +2,7 @@
   /* ---------- Pásy z trojúhelníčků: „renovace“ zleva doprava ---------- */
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var THEMES = {
-    light: { from: [159, 179, 171], to: [22, 124, 89] },
+    light: { from: [159, 179, 171], to: [66, 121, 91] },
     dark: { from: [82, 102, 94], to: [183, 226, 194] }
   };
   function rng(seed) { return function () { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }

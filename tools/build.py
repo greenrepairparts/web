@@ -45,7 +45,7 @@ def render(lang, home, data):
         else:
             values[key] = esc(fix(val))
 
-    mini = [four_steps(20, 20, 14, 4.2, "#167C59", active=k, dim="#C9DDD2") for k in range(4)]
+    mini = [four_steps(20, 20, 14, 4.2, "#42795B", active=k, dim="#C3D4CB") for k in range(4)]
     steps = []
     for i, (title, body) in enumerate(data["steps"], 1):
         steps.append(
@@ -61,7 +61,7 @@ def render(lang, home, data):
     values["steps"] = "\n".join(steps)
     values["ring"] = ring_svg([t for t, _ in data["steps"]])
     import segno
-    qr = segno.make("GRP-0012", error="m").svg_inline(scale=1, border=0, dark="#12352E", omitsize=True)
+    qr = segno.make("GRP-0012", error="m").svg_inline(scale=1, border=0, dark="#243B33", omitsize=True)
     values["qr"] = qr
     values["lang"] = lang
     values["home"] = home

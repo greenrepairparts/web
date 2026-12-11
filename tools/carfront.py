@@ -63,7 +63,7 @@ while y < H:
         p = (x, y)
         u = x / W
         if any(inside(p, w) for w in WHEELS):
-            tri(x, y, 3.2, "#12352E", 0.85)
+            tri(x, y, 3.2, "#243B33", 0.85)
         elif inside(p, BUMPER):
             holes = [LOWER_GRILLE, PLATE] + FOGS
             if not any(inside(p, h) for h in holes):
@@ -74,13 +74,13 @@ while y < H:
                     drop = 0.95
                 if random.random() >= drop:
                     t = min(1.0, max(0.0, (u - 0.34) / 0.3))
-                    a, b = (0x7A, 0x8C, 0x84), (0x16, 0x7C, 0x59)
+                    a, b = (0x7A, 0x8C, 0x84), (0x42, 0x79, 0x5B)
                     col = '#%02X%02X%02X' % tuple(round(a[i] + (b[i] - a[i]) * t) for i in range(3))
                     j = max(0.0, 0.5 - u) * 3
                     tri(x + (random.random() - .5) * j, y + (random.random() - .5) * j, 3.8, col, 0.95)
         elif inside(p, BODY) or any(inside(p, m) for m in MIRRORS):
             if any(inside(p, l) for l in LIGHTS):
-                tri(x, y, 3.2, "#12352E", 0.75)       # headlights: dark
+                tri(x, y, 3.2, "#243B33", 0.75)       # headlights: dark
             elif inside(p, UPPER_GRILLE):
                 pass                                   # grille opening: empty
             elif inside(p, GLASS):

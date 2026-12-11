@@ -4,7 +4,7 @@ import os
 import random
 import sys
 
-DARK, GREEN, MINT, PAPER, SLATE = "#243B33", "#167C59", "#B7E2C2", "#F5F8F6", "#52665E"
+DARK, GREEN, MINT, PAPER, SLATE = "#243B33", "#42795B", "#B7E2C2", "#F5F8F6", "#52665E"
 
 
 def tri_path(cx, cy, s, angle=0.0):
@@ -38,7 +38,7 @@ def mark_triangles(size=55.4, light="#fff", accent=MINT, bg=DARK):
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {size} {size}">{"".join(out)}</svg>'
 
 
-def pattern(w, h, step=10, size=5.4, seed=3, bg=None, from_col=(0x9F, 0xB3, 0xAB), to_col=(0x16, 0x7C, 0x59), mint_last=False):
+def pattern(w, h, step=10, size=5.4, seed=3, bg=None, from_col=(0x9F, 0xB3, 0xAB), to_col=(0x42, 0x79, 0x5B), mint_last=False):
     """Field of triangles: sparse and grey on the left, full and green on the right ("second life")."""
     rnd = random.Random(seed)
     out = [f'<rect width="{w}" height="{h}" fill="{bg}"/>'] if bg else []
