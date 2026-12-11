@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>{{meta_title}}</title>
+  <meta name="description" content="{{meta_desc}}">
+  <link rel="alternate" hreflang="cs" href="/">
+  <link rel="alternate" hreflang="de" href="/de/">
+  <link rel="alternate" hreflang="en" href="/en/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/host-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/host-grotesk-latin-ext-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+  <header class="header">
+    <a class="wordmark" href="{{home}}">Green Repair Parts</a>
+
+    <nav class="nav" id="nav" aria-label="{{menu}}">
+      <a href="#jak">{{nav_how}}</a>
+      <a href="#servisy">{{nav_garages}}</a>
+      <a href="#vykup">{{nav_buy}}</a>
+      <a href="#pojistovny">{{nav_insurers}}</a>
+      <span class="langs">{{langs}}</span>
+    </nav>
+
+    <div class="header__actions">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav">{{menu}}</button>
+      <button class="button button--small" type="button" data-open-form="offer">{{nav_cta}}</button>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <h1 class="hero__title">{{hero_title}}</h1>
+      <figure class="hero__art">
+        <img src="/naraznik.svg" alt="{{art_alt}}" width="640" height="230">
+      </figure>
+      <p class="hero__lead">{{hero_lead}}</p>
+      <p class="hero__meta">{{hero_meta}}</p>
+      <a class="hero__more" href="#jak">{{hero_more}} <span class="arrow" aria-hidden="true">↓</span></a>
+    </section>
+
+    <section class="steps" id="jak" aria-labelledby="jak-title">
+      <h2 class="label" id="jak-title">{{how_label}}</h2>
+{{steps}}
+    </section>
+
+    <section class="split">
+      <div class="split__col" id="servisy">
+        <h2 class="label">{{gar_label}}</h2>
+        <p class="split__title">{{gar_title}}</p>
+        <p class="split__text">{{gar_text}}</p>
+        <ul class="list">{{gar_items}}</ul>
+        <button class="button" type="button" data-open-form="seek">{{gar_cta}}</button>
+      </div>
+      <div class="split__col" id="vykup">
+        <h2 class="label">{{buy_label}}</h2>
+        <p class="split__title">{{buy_title}}</p>
+        <p class="split__text">{{buy_text}}</p>
+        <ul class="list">{{buy_items}}</ul>
+        <button class="button" type="button" data-open-form="offer">{{buy_cta}}</button>
+      </div>
+    </section>
+
+    <section class="insurers" id="pojistovny" aria-labelledby="ins-title">
+      <h2 class="label" id="ins-title">{{ins_label}}</h2>
+      <p class="insurers__title">{{ins_title}}</p>
+      <div class="insurers__cols">
+        <div><h3>{{ins_c1_t}}</h3><p>{{ins_c1_b}}</p></div>
+        <div><h3>{{ins_c2_t}}</h3><p>{{ins_c2_b}}</p></div>
+        <div><h3>{{ins_c3_t}}</h3><p>{{ins_c3_b}}</p></div>
+      </div>
+      <div class="insurers__foot">
+        <p class="insurers__law">{{ins_law}} <a href="https://eur-lex.europa.eu/eli/reg/2026/1738/oj" target="_blank" rel="noopener">EUR-Lex</a></p>
+        <button class="button button--light" type="button" data-open-form="partner">{{ins_cta}}</button>
+      </div>
+    </section>
+
+    <section class="quality" aria-labelledby="q-title">
+      <h2 class="label" id="q-title">{{q_label}}</h2>
+      <p class="quality__title">{{q_title}}</p>
+      <div class="quality__lists">
+        <div>
+          <h3 class="quality__head">{{q_yes_t}}</h3>
+          <ul class="list">{{q_yes_items}}</ul>
+        </div>
+        <div>
+          <h3 class="quality__head">{{q_no_t}}</h3>
+          <ul class="list list--no">{{q_no_items}}</ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <span>Green Repair Parts</span>
+    <span>{{footer_tag}}</span>
+    <span class="langs">{{langs}}</span>
+  </footer>
+
+  <div class="drawer" id="drawer" hidden>
+    <div class="drawer__backdrop" data-close-form></div>
+    <aside class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <div class="drawer__head">
+        <h2 id="drawer-title">{{form_title}}</h2>
+        <button class="drawer__close" type="button" data-close-form aria-label="{{close}}">×</button>
+      </div>
+      <p class="drawer__intro">{{form_intro}}</p>
+
+      <form class="form" id="form" novalidate
+            data-msg-offer="{{msg_offer}}" data-msg-seek="{{msg_seek}}" data-msg-partner="{{msg_partner}}"
+            data-st-notyet="{{st_notyet}}" data-st-invalid="{{st_invalid}}">
+        <fieldset class="switch">
+          <legend class="sr-only">{{type_legend}}</legend>
+          <label><input type="radio" name="typ" value="offer" checked><span>{{type_offer}}</span></label>
+          <label><input type="radio" name="typ" value="seek"><span>{{type_seek}}</span></label>
+          <label><input type="radio" name="typ" value="partner"><span>{{type_partner}}</span></label>
+        </fieldset>
+
+        <div class="form__grid">
+          <label class="field">
+            <span class="field__label">{{f_name}}*</span>
+            <input type="text" name="jmeno" autocomplete="name" required>
+          </label>
+          <label class="field">
+            <span class="field__label">{{f_company}}</span>
+            <input type="text" name="firma" autocomplete="organization">
+          </label>
+          <label class="field">
+            <span class="field__label">{{f_email}}*</span>
+            <input type="email" name="email" autocomplete="email" required>
+          </label>
+          <label class="field">
+            <span class="field__label">{{f_phone}}</span>
+            <input type="tel" name="telefon" autocomplete="tel">
+          </label>
+          <label class="field field--wide">
+            <span class="field__label" id="msg-label">{{msg_offer}}</span>
+            <textarea name="zprava" rows="5" required></textarea>
+          </label>
+        </div>
+
+        <div class="form__foot">
+          <button class="button" type="submit">{{f_submit}}</button>
+          <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </aside>
+  </div>
+
+  <script src="/main.js" defer></script>
+</body>
+</html>

@@ -1,12 +1,17 @@
 # Green Repair Parts – web
 
-Jednostránkový statický web (HTML + CSS, bez frameworku a bez buildu).
+Jednostránkový statický web ve třech jazycích (CZ `/`, DE `/de/`, EN `/en/`). Bez frameworku.
 
-- `index.html` – obsah stránky
-- `styles.css` – vzhled
-- `main.js` – přepínač ve formuláři; odesílání zatím není zapojené
-- `naraznik.svg` – grafika nárazníku z bodů (generuje `tools/bumper.py` mimo repo, lze nahradit vlastní)
-- `fonts/` – Host Grotesk (SIL Open Font License)
+## Úpravy textů
+1. Texty jsou v `src/content.py` (CS, DE, EN), kostra stránky v `src/template.html`.
+2. Po úpravě spusť z kořene repa: `python3 tools/build.py`
+3. Skript přegeneruje `index.html`, `de/index.html` a `en/index.html`. Ty se commitují, Vercel je jen vystaví.
+
+## Soubory
+- `styles.css`: vzhled (barvy z prezentací Green Repair)
+- `main.js`: mobilní menu a vyjíždějící poptávka; odesílání formuláře zatím není zapojené
+- `naraznik.svg`: grafika nárazníku z bodů (generuje `tools/bumper.py`, lze nahradit vlastní)
+- `fonts/`: Host Grotesk (SIL Open Font License)
 
 Web má `noindex` a `robots.txt` zakazuje indexaci.
-Nasazení: Vercel, Framework Preset „Other“, bez build příkazu.
+Vercel: Application Preset „Other“, bez build příkazu. `src/` a `tools/` se nenasazují (`.vercelignore`).
