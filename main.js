@@ -1,4 +1,81 @@
 (function () {
+  /* ---------- Pásy z trojúhelníčků: „renovace“ zleva doprava ---------- */
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var THEMES = {
+    light: { from: [159, 179, 171], to: [22, 124, 89] },
+    dark: { from: [82, 102, 94], to: [183, 226, 194] }
+  };
+  function rng(seed) { return function () { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }
+
+  function setupBand(el, index) {
+    var canvas = el.querySelector('canvas');
+    var theme = THEMES[el.dataset.theme] || THEMES.light;
+    var tris = [], start = null, drawn = false, visible = false;
+
+    function build() {
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var w = el.clientWidth, h = el.clientHeight;
+      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+      var ctx = canvas.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var step = w < 600 ? 8 : 10, size = step * 0.54, rand = rng(1234 + index * 97);
+      tris = [];
+      var row = 0;
+      for (var y = step / 2; y < h; y += step * 0.866, row++) {
+        for (var x = step / 2 + (row % 2 ? step / 2 : 0); x < w + step; x += step) {
+          var u = x / w;
+          var r = rand();
+          if (r < Math.max(0, 0.75 - u * 1.3)) continue;
+          var t = Math.min(1, Math.max(0, (u - 0.25) / 0.45));
+          var c = theme.from.map(function (a, i) { return Math.round(a + (theme.to[i] - a) * t); });
+          var j = Math.max(0, 0.45 - u) * 4;
+          tris.push({ x: x + (rand() - .5) * j, y: y + (rand() - .5) * j, s: size,
+                      col: 'rgb(' + c.join(',') + ')', a: 0.35 + 0.65 * t, at: u * 900 + rand() * 300 });
+        }
+      }
+      return ctx;
+    }
+    var ctx = build();
+
+    function paint(now) {
+      var w = el.clientWidth, h = el.clientHeight;
+      ctx.clearRect(0, 0, w, h);
+      var elapsed = reduce ? 1e9 : now - start, done = true;
+      for (var i = 0; i < tris.length; i++) {
+        var tr = tris[i], k = Math.min(1, Math.max(0, (elapsed - tr.at) / 220));
+        if (k < 1) done = false;
+        if (k <= 0) continue;
+        ctx.globalAlpha = tr.a * k;
+        ctx.fillStyle = tr.col;
+        var s = tr.s * (0.6 + 0.4 * k);
+        ctx.beginPath();
+        ctx.moveTo(tr.x - s / 2, tr.y - s / 2);
+        ctx.lineTo(tr.x + s / 2, tr.y);
+        ctx.lineTo(tr.x - s / 2, tr.y + s / 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      if (!done) requestAnimationFrame(paint); else drawn = true;
+    }
+    function run() { start = performance.now(); requestAnimationFrame(paint); }
+
+    if ('IntersectionObserver' in window && !reduce) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting && !visible) { visible = true; run(); io.disconnect(); }
+        });
+      }, { threshold: 0.4 });
+      io.observe(el);
+    } else { visible = true; run(); }
+
+    var rt;
+    window.addEventListener('resize', function () {
+      clearTimeout(rt);
+      rt = setTimeout(function () { ctx = build(); if (visible) { start = performance.now() - 1e9; requestAnimationFrame(paint); } }, 150);
+    });
+    el._replay = function () { ctx = build(); visible = true; run(); };
+  }
+  document.querySelectorAll('.tri-band').forEach(setupBand);
+
   /* ---------- Mobilní menu ---------- */
   var toggle = document.querySelector('.menu-toggle');
   var nav = document.getElementById('nav');
@@ -68,6 +145,8 @@
     document.body.classList.add('is-locked');
     requestAnimationFrame(function () {
       drawer.classList.add('is-open');
+      var b = drawer.querySelector('.tri-band');
+      if (b && b._replay) setTimeout(b._replay, 250);
       setTimeout(function () { form.querySelector('input[name="jmeno"]').focus({ preventScroll: true }); }, 350);
     });
   }

@@ -76,6 +76,32 @@ a { color: inherit; text-decoration: none; }
 .button--light { background: var(--mint-bright); color: var(--forest); }
 .button--light:hover { background: #fff; }
 
+/* ---------- Trojúhelníčky: pásy, odrážky, šipky ---------- */
+.tri-band { position: relative; height: 112px; }
+.tri-band canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.tri-band--hero { height: clamp(72px, 9vw, 128px); margin-top: -8px; }
+.tri-band--ins { height: clamp(60px, 7vw, 96px); margin: calc(-1 * clamp(72px, 10vw, 160px)) calc(-1 * var(--pad)) clamp(48px, 6vw, 80px); }
+.tri-band--foot { height: clamp(56px, 6vw, 88px); }
+.tri-band--drawer { height: 70px; flex: none; margin: auto calc(-1 * clamp(20px, 3vw, 40px)) -40px; }
+
+.list li { position: relative; padding-left: 22px; }
+.list li::before {
+  content: ""; position: absolute; left: 2px; top: 50%;
+  width: 7px; height: 8px; margin-top: -4px;
+  background: var(--green);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.list--no li::before { background: #9FB3AB; }
+
+.button::after {
+  content: ""; display: inline-block;
+  width: 7px; height: 8px; margin-left: 10px;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  transition: transform .2s ease;
+}
+.button:hover::after { transform: translateX(3px); }
+
 /* ---------- Header ---------- */
 .header {
   position: sticky; top: 0; z-index: 20;
@@ -330,6 +356,8 @@ a { color: inherit; text-decoration: none; }
 
 /* ---------- Insurers ---------- */
 .insurers {
+  position: relative;
+  overflow: hidden;
   background: var(--forest);
   color: var(--mint-soft);
   padding: clamp(72px, 10vw, 160px) var(--pad);
@@ -401,6 +429,7 @@ a { color: inherit; text-decoration: none; }
   background: var(--paper);
   padding: 24px clamp(20px, 3vw, 40px) 40px;
   overflow-y: auto;
+  display: flex; flex-direction: column;
   transform: translateX(100%);
   transition: transform .45s cubic-bezier(.2, .7, .1, 1);
 }
@@ -414,6 +443,7 @@ a { color: inherit; text-decoration: none; }
   background: var(--mint); border: 0; border-radius: 4px; cursor: pointer;
 }
 .drawer__close:hover { background: var(--mint-bright); }
+.form { margin-bottom: 40px; }
 .drawer__intro { margin: 20px 0 32px; font-size: 18px; color: var(--muted); max-width: 26em; }
 
 .switch {
