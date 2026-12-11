@@ -191,5 +191,106 @@
     status.textContent = ok ? form.dataset.stNotyet : form.dataset.stInvalid;
   });
 
+
+  /* ---------- Katalog dílů a vyhledávání ---------- */
+  var catEl = document.getElementById('katalog');
+  if (catEl) {
+    var I = JSON.parse(document.getElementById('cat-i18n').textContent);
+    var qIn = document.getElementById('cat-q');
+    var selBrand = document.getElementById('cat-brand');
+    var selModel = document.getElementById('cat-model');
+    var selType = document.getElementById('cat-type');
+    var rowsEl = document.getElementById('cat-rows');
+    var countEl = document.getElementById('cat-count');
+    var emptyEl = document.getElementById('cat-empty');
+    var parts = [];
+
+    function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+    function norm(s) { return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+    function compact(s) { return norm(s).replace(/[\s\-.]/g, ''); }
+    function opts(sel, values, label) {
+      var keep = sel.value;
+      sel.innerHTML = '<option value="">' + esc(I.cat_all) + '</option>' + values.map(function (v) {
+        return '<option value="' + esc(v[0]) + '">' + esc(v[1]) + '</option>';
+      }).join('');
+      sel.value = values.some(function (v) { return v[0] === keep; }) ? keep : '';
+    }
+    function uniq(arr) { return arr.filter(function (v, i) { return arr.indexOf(v) === i; }).sort(function (a, b) { return a.localeCompare(b, I.lang); }); }
+    function plural(n) {
+      if (n === 1) return I.cat_count1;
+      if (n >= 2 && n <= 4) return I.cat_count24.replace('{n}', n);
+      return I.cat_count.replace('{n}', n);
+    }
+    function refreshModels() {
+      var b = selBrand.value;
+      opts(selModel, uniq(parts.filter(function (p) { return !b || p.znacka === b; }).map(function (p) { return p.model; })).map(function (m) { return [m, m]; }));
+    }
+    function render() {
+      var q = norm(qIn.value.trim()), qc = compact(qIn.value);
+      var words = q.split(/\s+/).filter(Boolean);
+      var list = parts.filter(function (p) {
+        if (selBrand.value && p.znacka !== selBrand.value) return false;
+        if (selModel.value && p.model !== selModel.value) return false;
+        if (selType.value && p.typ !== selType.value) return false;
+        if (!words.length) return true;
+        var hay = norm([p.grp, p.oe, p.znacka, p.model, p.roky, p.name, p.state].join(' '));
+        if (qc.length >= 4 && (compact(p.oe).indexOf(qc) !== -1 || compact(p.grp).indexOf(qc) !== -1)) return true;
+        return words.every(function (w) { return hay.indexOf(w) !== -1; });
+      });
+      countEl.textContent = plural(list.length);
+      emptyEl.hidden = list.length > 0;
+      rowsEl.innerHTML = list.map(function (p) {
+        return '<div class="catalog__row">' +
+          '<div class="c-part"><span class="c-name">' + esc(p.name) + '</span><span class="c-car">' + esc(p.znacka + ' ' + p.model + ' · ' + p.roky) + '</span></div>' +
+          '<div class="c-oe"><span class="c-k">OE</span>' + esc(p.oe) + '</div>' +
+          '<div class="c-grp">' + esc(p.grp) + '</div>' +
+          '<div class="c-state"><span class="pill pill--' + esc(p.stav) + '">' + esc(p.state) + '</span></div>' +
+          '<div class="c-act"><button class="button button--small" type="button" data-ask="' + esc(p.grp) + '">' + esc(I.cat_ask) + '</button></div>' +
+          '</div>';
+      }).join('');
+    }
+
+    fetch('/data/dily.json').then(function (r) { return r.json(); }).then(function (d) {
+      parts = d.dily.map(function (p) {
+        p.name = I.types[p.typ] || p.typ;
+        p.state = I.states[p.stav] || p.stav;
+        return p;
+      });
+      document.getElementById('cat-sample').hidden = !d.ukazka;
+      opts(selBrand, uniq(parts.map(function (p) { return p.znacka; })).map(function (b) { return [b, b]; }));
+      var types = uniq(parts.map(function (p) { return p.typ; }));
+      opts(selType, types.map(function (t) { return [t, I.types[t] || t]; }).sort(function (a, b) { return a[1].localeCompare(b[1], I.lang); }));
+      refreshModels();
+      render();
+    });
+
+    qIn.addEventListener('input', render);
+    selBrand.addEventListener('change', function () { refreshModels(); render(); });
+    selModel.addEventListener('change', render);
+    selType.addEventListener('change', render);
+    document.getElementById('cat-reset').addEventListener('click', function () {
+      qIn.value = ''; selBrand.value = ''; refreshModels(); selModel.value = ''; selType.value = ''; render();
+    });
+
+    rowsEl.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-ask]');
+      if (!btn) return;
+      var p = parts.filter(function (x) { return x.grp === btn.getAttribute('data-ask'); })[0];
+      openDrawer('seek');
+      form.querySelector('textarea[name="zprava"]').value = I.cat_prefill
+        .replace('{grp}', p.grp).replace('{part}', p.name)
+        .replace('{car}', p.znacka + ' ' + p.model).replace('{oe}', p.oe);
+    });
+
+    var heroForm = document.getElementById('hero-search');
+    if (heroForm) heroForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      qIn.value = document.getElementById('hero-q').value;
+      selBrand.value = ''; refreshModels(); selModel.value = ''; selType.value = '';
+      render();
+      catEl.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+    });
+  }
+
   if (location.hash === '#poptavka') openDrawer('offer');
 })();

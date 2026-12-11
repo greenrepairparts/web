@@ -20,6 +20,7 @@
     <a class="logo" href="/"><img src="/logo.svg" alt="Green Repair Parts" width="129" height="55"></a>
 
     <nav class="nav" id="nav" aria-label="Menu">
+      <a href="#katalog">Katalog dílů</a>
       <a href="#jak">Jak to funguje</a>
       <a href="#pas">Digitální pas</a>
       <a href="#servisy">Pro servisy</a>
@@ -41,11 +42,56 @@
       <figure class="hero__art">
         <img src="/naraznik.svg" alt="Příď auta z&nbsp;bodů se zvýrazněným nárazníkem: vlevo opotřebovaný, vpravo renovovaný" width="640" height="376">
       </figure>
-      <p class="hero__lead">Vykupujeme opravitelné originální díly, odborně je renovujeme a&nbsp;dodáváme servisům, karosárnám i&nbsp;pro pojistné opravy. Každý díl má vlastní digitální pas.</p>
+      <p class="hero__lead">Oficiální cesta k&nbsp;použitým originálním dílům. Vykupujeme, renovujeme a&nbsp;prodáváme díly s&nbsp;fakturou, certifikátem a&nbsp;dohledatelným původem.</p>
       <p class="hero__meta">Výkup, renovace<br>a&nbsp;distribuce autodílů</p>
-      <a class="hero__more" href="#jak">Jak to funguje <span class="arrow" aria-hidden="true">↓</span></a>
+      <form class="hero__search" id="hero-search" role="search">
+        <label class="sr-only" for="hero-q">Hledat díl</label>
+        <div class="search">
+          <input id="hero-q" type="search" placeholder="OE číslo, značka, model nebo díl" autocomplete="off">
+          <button class="button" type="submit">Vyhledat</button>
+        </div>
+        <p class="hero__hint">Např. 5E0 807 221, Octavia, nárazník</p>
+      </form>
     </section>
+
+    <section class="usp" aria-label="Oficiální cesta"><div class="usp__item"><svg class="usp__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 11h7M9 14h7M9 17h4"/></svg><div><p class="usp__t">Faktura s&nbsp;DPH</p><p class="usp__s">Řádný daňový doklad</p></div></div><div class="usp__item"><svg class="usp__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><path d="M14 14h2v2h-2zM18 14h2M14 18h2M18 18h2v2"/></svg><div><p class="usp__t">Certifikát dílu</p><p class="usp__s">Digitální pas s&nbsp;QR kódem</p></div></div><div class="usp__item"><svg class="usp__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><div><p class="usp__t">Originální díly</p><p class="usp__s">OE díly s&nbsp;ověřeným původem</p></div></div><div class="usp__item"><svg class="usp__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8 12.2l2.8 2.8L16 9.8"/></svg><div><p class="usp__t">Výstupní kontrola</p><p class="usp__s">Potvrzená technikem</p></div></div><div class="usp__item"><svg class="usp__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="19.50" cy="12.00" r="1.1" fill="currentColor" stroke="none"/><circle cx="18.50" cy="15.75" r="1.1" fill="currentColor" stroke="none"/><circle cx="15.75" cy="18.50" r="1.1" fill="currentColor" stroke="none"/><circle cx="12.00" cy="19.50" r="1.1" fill="currentColor" stroke="none"/><circle cx="8.25" cy="18.50" r="1.1" fill="currentColor" stroke="none"/><circle cx="5.50" cy="15.75" r="1.1" fill="currentColor" stroke="none"/><circle cx="4.50" cy="12.00" r="1.1" fill="currentColor" stroke="none"/><circle cx="5.50" cy="8.25" r="1.1" fill="currentColor" stroke="none"/><circle cx="8.25" cy="5.50" r="1.1" fill="currentColor" stroke="none"/><circle cx="12.00" cy="4.50" r="1.1" fill="currentColor" stroke="none"/><circle cx="15.75" cy="5.50" r="1.1" fill="currentColor" stroke="none"/><circle cx="18.50" cy="8.25" r="1.1" fill="currentColor" stroke="none"/></svg><div><p class="usp__t">Nová pravidla EU</p><p class="usp__s">Navazujeme na nařízení 2026/1738</p></div></div></section>
     <div class="tri-band tri-band--hero" data-theme="light" aria-hidden="true"><canvas></canvas></div>
+
+    <section class="catalog" id="katalog" aria-labelledby="cat-title">
+      <div class="catalog__head">
+        <h2 class="label" id="cat-title">Katalog dílů</h2>
+        <p class="catalog__title">Najděte díl podle vozu nebo čísla.</p>
+        <p class="catalog__sample" id="cat-sample" hidden>Ukázková data. Katalog právě plníme.</p>
+      </div>
+      <div class="catalog__filters">
+        <label class="field field--q"><span class="field__label">Hledat</span><input type="search" id="cat-q" placeholder="OE číslo, značka, model nebo díl" autocomplete="off"></label>
+        <label class="field"><span class="field__label">Značka</span><select id="cat-brand"><option value="">Vše</option></select></label>
+        <label class="field"><span class="field__label">Model</span><select id="cat-model"><option value="">Vše</option></select></label>
+        <label class="field"><span class="field__label">Díl</span><select id="cat-type"><option value="">Vše</option></select></label>
+      </div>
+      <div class="catalog__bar"><span id="cat-count" aria-live="polite"></span><button type="button" class="linkbtn" id="cat-reset">Zrušit filtry</button></div>
+      <div class="catalog__table">
+        <div class="catalog__row catalog__row--head" aria-hidden="true">
+          <span>Díl a&nbsp;vůz</span><span>OE číslo</span><span>Naše číslo</span><span>Stav</span><span></span>
+        </div>
+        <div id="cat-rows"></div>
+      </div>
+      <div class="catalog__empty" id="cat-empty" hidden>
+        <p>Tenhle díl zatím v&nbsp;katalogu nemáme. Napište nám, zkusíme ho sehnat.</p>
+        <button class="button" type="button" data-open-form="seek">Poptat díl</button>
+      </div>
+      <script type="application/json" id="cat-i18n">{"types": {"bumper_front": "Kryt předního nárazníku", "bumper_rear": "Kryt zadního nárazníku", "wing_fl": "Blatník přední levý", "wing_fr": "Blatník přední pravý", "bonnet": "Kapota", "grille": "Maska chladiče", "door_fr": "Dveře přední pravé", "trim": "Lišta"}, "states": {"renovated": "Renovovaný", "excellent": "Použitý, výborný stav"}, "cat_count": "{n} dílů", "cat_count1": "1 díl", "cat_count24": "{n} díly", "cat_ask": "Poptat", "cat_prefill": "Mám zájem o díl {grp}: {part}, {car}, OE {oe}.", "cat_all": "Vše", "lang": "cs"}</script>
+    </section>
+
+    <section class="official" id="oficialne" aria-labelledby="off-title">
+      <h2 class="label" id="off-title">Oficiální cesta</h2>
+      <p class="official__title">Použitý originální díl už nemusí být šedá zóna.</p>
+      <p class="official__text">Nařízení EU otevírá cestu k&nbsp;opětovnému použití dílů. Oficiální kanál, kde servis koupí použitý díl legálně a&nbsp;s&nbsp;doklady, ale zatím chybí. Díly se shánějí po inzerátech v&nbsp;zahraničí, často bez účtenky. My chceme být ta oficiální cesta. A&nbsp;nejde o&nbsp;díly „z&nbsp;vrakoviště“: každý prochází kontrolou, odbornou renovací a&nbsp;dostane certifikát.</p>
+      <div class="official__cols">
+        <div class="official__col"><h3>Díl z&nbsp;inzerátu</h3><ul class="list list--no"><li>Bez dokladu, nejde uplatnit v&nbsp;nákladech</li><li>Neznámý původ a&nbsp;právní status</li><li>Stav jen podle fotky</li><li>Bez záruky a&nbsp;reklamace</li><li>Vlastní dovoz a&nbsp;riziko</li></ul></div>
+        <div class="official__col official__col--us"><h3>Díl od Green Repair Parts</h3><ul class="list"><li>Faktura s&nbsp;DPH: díl uplatníte v&nbsp;nákladech i&nbsp;při odpočtu daně</li><li>Ověřený původ, vlastnictví a&nbsp;právní status</li><li>Digitální pas: fotky před a&nbsp;po, výstupní kontrola</li><li>Záruka a&nbsp;podmínky reklamace</li><li>Doručení nebo pravidelný svoz</li></ul></div>
+      </div>
+    </section>
 
     <section class="steps" id="jak" aria-labelledby="jak-title">
       <h2 class="label" id="jak-title">Jak to funguje</h2>
@@ -122,7 +168,7 @@
       <div class="split__col" id="servisy">
         <h2 class="label">Pro servisy a&nbsp;karosárny</h2>
         <p class="split__title">Originální díl jako dostupnější alternativa k&nbsp;novému.</p>
-        <p class="split__text">Dodáváme renovované originální díly s&nbsp;jasným popisem stavu. Pro jednotlivé opravy i&nbsp;pravidelné odběry.</p>
+        <p class="split__text">Použité a&nbsp;renovované originální díly s&nbsp;fakturou, certifikátem a&nbsp;jasným popisem stavu. Pro jednotlivé opravy i&nbsp;pravidelné odběry.</p>
         <ul class="list"><li>Velkoobchodní a&nbsp;pravidelné dodávky</li><li>Katalog podle OEM čísla</li><li>Popis stavu, fotografie a&nbsp;podmínky reklamace</li><li>Technická podpora</li></ul>
         <button class="button" type="button" data-open-form="seek">Poptat díl</button>
       </div>
@@ -143,6 +189,17 @@
         <div><h3>Transparentní cena</h3><p>Ke každému dílu doložíme původ, stav, renovaci a&nbsp;způsob ocenění.</p></div>
         <div><h3>Souhlas klienta</h3><p>Renovovaný díl použijeme jen s&nbsp;informovaným souhlasem klienta. Bez automatického příslibu úhrady.</p></div>
         <div><h3>Pilotní projekt</h3><p>Šest měsíců: dohoda o&nbsp;pravidlech, opravy s&nbsp;evidencí nákladů a&nbsp;kvality, společné vyhodnocení.</p></div>
+      </div>
+      <div class="saving">
+        <div class="saving__lead">
+          <div class="saving__big">15–20 %</div>
+          <p>Navrhované zvýhodnění renovovaného originálního dílu oproti ceníku nového. Se souhlasem klienta tak pojišťovna ušetří na materiálu, ne na práci.</p>
+        </div>
+        <div class="saving__ex">
+          <h3>Příklad: Škoda Octavia, kryt nárazníku</h3>
+          <dl><div><dt>Nový originál, ceník</dt><dd>12 000 Kč</dd></div><div><dt>Nový díl po slevě 5 %</dt><dd>11 400 Kč</dd></div><div><dt>Green Repair Parts po slevě 20 %</dt><dd>9 600 Kč</dd></div><div class="saving__total"><dt>Úspora navíc na dílu</dt><dd>1 800 Kč</dd></div></dl>
+          <p class="saving__note">Ilustrační kalkulace. Nezahrnuje rozdíly v&nbsp;dalších nákladech opravy; skutečné výsledky ukáže pilot.</p>
+        </div>
       </div>
       <div class="pilot">
         <h3 class="pilot__label">Pilotní projekt na šest měsíců</h3>

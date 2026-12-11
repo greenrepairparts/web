@@ -1,0 +1,17 @@
+{
+  "ukazka": true,
+  "dily": [
+    {"grp": "GRP-0012", "typ": "bumper_front", "znacka": "Škoda", "model": "Octavia III", "roky": "2017–2020", "oe": "5E0 807 221", "stav": "renovated"},
+    {"grp": "GRP-0013", "typ": "bumper_rear", "znacka": "Škoda", "model": "Octavia III", "roky": "2013–2020", "oe": "5E9 807 421", "stav": "renovated"},
+    {"grp": "GRP-0014", "typ": "wing_fl", "znacka": "Škoda", "model": "Fabia III", "roky": "2014–2021", "oe": "6V0 821 021", "stav": "excellent"},
+    {"grp": "GRP-0015", "typ": "bonnet", "znacka": "Škoda", "model": "Kodiaq", "roky": "2017–2023", "oe": "565 823 031", "stav": "renovated"},
+    {"grp": "GRP-0016", "typ": "bumper_front", "znacka": "Volkswagen", "model": "Golf VII", "roky": "2012–2017", "oe": "5G0 807 221", "stav": "renovated"},
+    {"grp": "GRP-0017", "typ": "grille", "znacka": "Volkswagen", "model": "Passat B8", "roky": "2014–2019", "oe": "3G0 853 651", "stav": "excellent"},
+    {"grp": "GRP-0018", "typ": "bumper_rear", "znacka": "Audi", "model": "A4 B9", "roky": "2015–2019", "oe": "8W0 807 511", "stav": "renovated"},
+    {"grp": "GRP-0019", "typ": "bumper_front", "znacka": "Peugeot", "model": "308 II", "roky": "2017–2021", "oe": "98 123 456 80", "stav": "renovated"},
+    {"grp": "GRP-0020", "typ": "door_fr", "znacka": "Peugeot", "model": "2008", "roky": "2013–2019", "oe": "96 789 012 80", "stav": "excellent"},
+    {"grp": "GRP-0021", "typ": "wing_fr", "znacka": "Toyota", "model": "Corolla E21", "roky": "2019–", "oe": "53811-02D10", "stav": "renovated"},
+    {"grp": "GRP-0022", "typ": "trim", "znacka": "Hyundai", "model": "i30 III", "roky": "2017–2020", "oe": "86591-G4000", "stav": "excellent"},
+    {"grp": "GRP-0023", "typ": "bumper_front", "znacka": "Hyundai", "model": "i30 III", "roky": "2017–2020", "oe": "86511-G4000", "stav": "renovated"}
+  ]
+}

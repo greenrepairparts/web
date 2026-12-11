@@ -20,6 +20,7 @@
     <a class="logo" href="/de/"><img src="/logo.svg" alt="Green Repair Parts" width="129" height="55"></a>
 
     <nav class="nav" id="nav" aria-label="Menü">
+      <a href="#katalog">Teilekatalog</a>
       <a href="#jak">So funktioniert’s</a>
       <a href="#pas">Digitaler Pass</a>
       <a href="#servisy">Für Werkstätten</a>
@@ -41,11 +42,56 @@
       <figure class="hero__art">
         <img src="/naraznik.svg" alt="Fahrzeugfront aus Punkten mit hervorgehobenem Stoßfänger: links abgenutzt, rechts aufbereitet" width="640" height="376">
       </figure>
-      <p class="hero__lead">Wir kaufen reparierbare Originalteile an, bereiten sie fachgerecht auf und liefern sie an Werkstätten, Karosseriebetriebe und für Versicherungsreparaturen. Jedes Teil hat einen eigenen digitalen Pass.</p>
+      <p class="hero__lead">Der offizielle Weg zu gebrauchten Originalteilen. Wir kaufen an, bereiten auf und verkaufen Teile mit Rechnung, Zertifikat und nachvollziehbarer Herkunft.</p>
       <p class="hero__meta">Ankauf, Aufbereitung<br>und Vertrieb von Autoteilen</p>
-      <a class="hero__more" href="#jak">So funktioniert’s <span class="arrow" aria-hidden="true">↓</span></a>
+      <form class="hero__search" id="hero-search" role="search">
+        <label class="sr-only" for="hero-q">Teil suchen</label>
+        <div class="search">
+          <input id="hero-q" type="search" placeholder="OE-Nummer, Marke, Modell oder Teil" autocomplete="off">
+          <button class="button" type="submit">Suchen</button>
+        </div>
+        <p class="hero__hint">z. B. 5E0 807 221, Octavia, Stoßfänger</p>
+      </form>
     </section>
+
+    <section class="usp" aria-label="Der offizielle Weg"><div class="usp__item"><svg class="usp__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 11h7M9 14h7M9 17h4"/></svg><div><p class="usp__t">Rechnung mit MwSt.</p><p class="usp__s">Ordnungsgemäßer Steuerbeleg</p></div></div><div class="usp__item"><svg class="usp__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><path d="M14 14h2v2h-2zM18 14h2M14 18h2M18 18h2v2"/></svg><div><p class="usp__t">Teilezertifikat</p><p class="usp__s">Digitaler Pass mit QR-Code</p></div></div><div class="usp__item"><svg class="usp__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><div><p class="usp__t">Originalteile</p><p class="usp__s">OE-Teile mit geprüfter Herkunft</p></div></div><div class="usp__item"><svg class="usp__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8 12.2l2.8 2.8L16 9.8"/></svg><div><p class="usp__t">Ausgangskontrolle</p><p class="usp__s">Vom Techniker bestätigt</p></div></div><div class="usp__item"><svg class="usp__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="19.50" cy="12.00" r="1.1" fill="currentColor" stroke="none"/><circle cx="18.50" cy="15.75" r="1.1" fill="currentColor" stroke="none"/><circle cx="15.75" cy="18.50" r="1.1" fill="currentColor" stroke="none"/><circle cx="12.00" cy="19.50" r="1.1" fill="currentColor" stroke="none"/><circle cx="8.25" cy="18.50" r="1.1" fill="currentColor" stroke="none"/><circle cx="5.50" cy="15.75" r="1.1" fill="currentColor" stroke="none"/><circle cx="4.50" cy="12.00" r="1.1" fill="currentColor" stroke="none"/><circle cx="5.50" cy="8.25" r="1.1" fill="currentColor" stroke="none"/><circle cx="8.25" cy="5.50" r="1.1" fill="currentColor" stroke="none"/><circle cx="12.00" cy="4.50" r="1.1" fill="currentColor" stroke="none"/><circle cx="15.75" cy="5.50" r="1.1" fill="currentColor" stroke="none"/><circle cx="18.50" cy="8.25" r="1.1" fill="currentColor" stroke="none"/></svg><div><p class="usp__t">Neue EU-Regeln</p><p class="usp__s">Wir knüpfen an die Verordnung 2026/1738 an</p></div></div></section>
     <div class="tri-band tri-band--hero" data-theme="light" aria-hidden="true"><canvas></canvas></div>
+
+    <section class="catalog" id="katalog" aria-labelledby="cat-title">
+      <div class="catalog__head">
+        <h2 class="label" id="cat-title">Teilekatalog</h2>
+        <p class="catalog__title">Finden Sie Teile nach Fahrzeug oder Nummer.</p>
+        <p class="catalog__sample" id="cat-sample" hidden>Beispieldaten. Der Katalog wird gerade befüllt.</p>
+      </div>
+      <div class="catalog__filters">
+        <label class="field field--q"><span class="field__label">Suchen</span><input type="search" id="cat-q" placeholder="OE-Nummer, Marke, Modell oder Teil" autocomplete="off"></label>
+        <label class="field"><span class="field__label">Marke</span><select id="cat-brand"><option value="">Alle</option></select></label>
+        <label class="field"><span class="field__label">Modell</span><select id="cat-model"><option value="">Alle</option></select></label>
+        <label class="field"><span class="field__label">Teil</span><select id="cat-type"><option value="">Alle</option></select></label>
+      </div>
+      <div class="catalog__bar"><span id="cat-count" aria-live="polite"></span><button type="button" class="linkbtn" id="cat-reset">Filter zurücksetzen</button></div>
+      <div class="catalog__table">
+        <div class="catalog__row catalog__row--head" aria-hidden="true">
+          <span>Teil und Fahrzeug</span><span>OE-Nummer</span><span>Unsere Nummer</span><span>Zustand</span><span></span>
+        </div>
+        <div id="cat-rows"></div>
+      </div>
+      <div class="catalog__empty" id="cat-empty" hidden>
+        <p>Dieses Teil haben wir noch nicht im Katalog. Schreiben Sie uns, wir versuchen es zu beschaffen.</p>
+        <button class="button" type="button" data-open-form="seek">Teil anfragen</button>
+      </div>
+      <script type="application/json" id="cat-i18n">{"types": {"bumper_front": "Stoßfängerverkleidung vorn", "bumper_rear": "Stoßfängerverkleidung hinten", "wing_fl": "Kotflügel vorn links", "wing_fr": "Kotflügel vorn rechts", "bonnet": "Motorhaube", "grille": "Kühlergrill", "door_fr": "Tür vorn rechts", "trim": "Zierleiste"}, "states": {"renovated": "Aufbereitet", "excellent": "Gebraucht, sehr guter Zustand"}, "cat_count": "{n} Teile", "cat_count1": "1 Teil", "cat_count24": "{n} Teile", "cat_ask": "Anfragen", "cat_prefill": "Ich interessiere mich für Teil {grp}: {part}, {car}, OE {oe}.", "cat_all": "Alle", "lang": "de"}</script>
+    </section>
+
+    <section class="official" id="oficialne" aria-labelledby="off-title">
+      <h2 class="label" id="off-title">Der offizielle Weg</h2>
+      <p class="official__title">Ein gebrauchtes Originalteil muss keine Grauzone mehr sein.</p>
+      <p class="official__text">Die EU-Verordnung öffnet den Weg zur Wiederverwendung von Teilen. Ein offizieller Kanal, über den Werkstätten gebrauchte Teile legal und mit Belegen kaufen, fehlt aber noch. Teile werden über Kleinanzeigen beschafft, oft ohne Quittung. Wir wollen dieser offizielle Weg sein. Und es sind keine Teile „vom Schrottplatz“: Jedes Teil wird geprüft, fachgerecht aufbereitet und erhält ein Zertifikat.</p>
+      <div class="official__cols">
+        <div class="official__col"><h3>Teil aus der Kleinanzeige</h3><ul class="list list--no"><li>Kein Beleg, nicht als Betriebsausgabe absetzbar</li><li>Unbekannte Herkunft und Rechtsstatus</li><li>Zustand nur nach Foto</li><li>Keine Garantie, keine Reklamation</li><li>Eigener Transport und eigenes Risiko</li></ul></div>
+        <div class="official__col official__col--us"><h3>Teil von Green Repair Parts</h3><ul class="list"><li>Rechnung mit MwSt.: als Betriebsausgabe und mit Vorsteuerabzug</li><li>Geprüfte Herkunft, Eigentum und Rechtsstatus</li><li>Digitaler Pass: Fotos vorher und nachher, Ausgangskontrolle</li><li>Garantie und Reklamationsbedingungen</li><li>Lieferung oder regelmäßige Abholung</li></ul></div>
+      </div>
+    </section>
 
     <section class="steps" id="jak" aria-labelledby="jak-title">
       <h2 class="label" id="jak-title">So funktioniert’s</h2>
@@ -122,7 +168,7 @@
       <div class="split__col" id="servisy">
         <h2 class="label">Für Werkstätten und Karosseriebetriebe</h2>
         <p class="split__title">Das Originalteil als günstigere Alternative zum Neuteil.</p>
-        <p class="split__text">Wir liefern aufbereitete Originalteile mit klarer Zustandsbeschreibung. Für einzelne Reparaturen und regelmäßige Abnahme.</p>
+        <p class="split__text">Gebrauchte und aufbereitete Originalteile mit Rechnung, Zertifikat und klarer Zustandsbeschreibung. Für einzelne Reparaturen und regelmäßige Abnahme.</p>
         <ul class="list"><li>Großhandel und regelmäßige Lieferungen</li><li>Katalog nach OEM-Nummer</li><li>Zustandsbeschreibung, Fotos und Reklamationsbedingungen</li><li>Technische Unterstützung</li></ul>
         <button class="button" type="button" data-open-form="seek">Teil anfragen</button>
       </div>
@@ -143,6 +189,17 @@
         <div><h3>Transparenter Preis</h3><p>Für jedes Teil belegen wir Herkunft, Zustand, Aufbereitung und Preisbildung.</p></div>
         <div><h3>Zustimmung des Kunden</h3><p>Aufbereitete Teile verwenden wir nur mit informierter Zustimmung des Kunden. Ohne automatische Kostenzusage.</p></div>
         <div><h3>Pilotprojekt</h3><p>Sechs Monate: Vereinbarung der Regeln, Reparaturen mit Erfassung von Kosten und Qualität, gemeinsame Auswertung.</p></div>
+      </div>
+      <div class="saving">
+        <div class="saving__lead">
+          <div class="saving__big">15–20 %</div>
+          <p>Vorgeschlagener Preisvorteil eines aufbereiteten Originalteils gegenüber dem Neuteil-Listenpreis. Mit Zustimmung des Kunden spart die Versicherung beim Material, nicht bei der Arbeit.</p>
+        </div>
+        <div class="saving__ex">
+          <h3>Beispiel: Škoda Octavia, Stoßfängerverkleidung</h3>
+          <dl><div><dt>Neues Originalteil, Listenpreis</dt><dd>12 000 CZK</dd></div><div><dt>Neuteil mit 5 % Rabatt</dt><dd>11 400 CZK</dd></div><div><dt>Green Repair Parts mit 20 % Rabatt</dt><dd>9 600 CZK</dd></div><div class="saving__total"><dt>Zusätzliche Ersparnis pro Teil</dt><dd>1 800 CZK</dd></div></dl>
+          <p class="saving__note">Beispielrechnung. Unterschiede bei weiteren Reparaturkosten sind nicht enthalten; echte Ergebnisse zeigt der Pilot.</p>
+        </div>
       </div>
       <div class="pilot">
         <h3 class="pilot__label">Sechsmonatiges Pilotprojekt</h3>

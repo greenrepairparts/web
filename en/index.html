@@ -20,6 +20,7 @@
     <a class="logo" href="/en/"><img src="/logo.svg" alt="Green Repair Parts" width="129" height="55"></a>
 
     <nav class="nav" id="nav" aria-label="Menu">
+      <a href="#katalog">Parts catalogue</a>
       <a href="#jak">How it works</a>
       <a href="#pas">Digital passport</a>
       <a href="#servisy">For garages</a>
@@ -41,11 +42,56 @@
       <figure class="hero__art">
         <img src="/naraznik.svg" alt="Car front made of dots with the bumper highlighted: worn on the left, refurbished on the right" width="640" height="376">
       </figure>
-      <p class="hero__lead">We buy repairable original parts, refurbish them professionally and supply them to garages, body shops and insurance repairs. Every part has its own digital passport.</p>
+      <p class="hero__lead">The official route to used original parts. We buy, refurbish and sell parts with an invoice, a certificate and traceable origin.</p>
       <p class="hero__meta">Buy-back, refurbishment<br>and distribution of car parts</p>
-      <a class="hero__more" href="#jak">How it works <span class="arrow" aria-hidden="true">↓</span></a>
+      <form class="hero__search" id="hero-search" role="search">
+        <label class="sr-only" for="hero-q">Search parts</label>
+        <div class="search">
+          <input id="hero-q" type="search" placeholder="OE number, make, model or part" autocomplete="off">
+          <button class="button" type="submit">Search</button>
+        </div>
+        <p class="hero__hint">e.g. 5E0 807 221, Octavia, bumper</p>
+      </form>
     </section>
+
+    <section class="usp" aria-label="The official route"><div class="usp__item"><svg class="usp__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 11h7M9 14h7M9 17h4"/></svg><div><p class="usp__t">VAT invoice</p><p class="usp__s">A proper tax document</p></div></div><div class="usp__item"><svg class="usp__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><path d="M14 14h2v2h-2zM18 14h2M14 18h2M18 18h2v2"/></svg><div><p class="usp__t">Part certificate</p><p class="usp__s">Digital passport with QR code</p></div></div><div class="usp__item"><svg class="usp__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><div><p class="usp__t">Original parts</p><p class="usp__s">OE parts of verified origin</p></div></div><div class="usp__item"><svg class="usp__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8 12.2l2.8 2.8L16 9.8"/></svg><div><p class="usp__t">Final inspection</p><p class="usp__s">Signed off by a technician</p></div></div><div class="usp__item"><svg class="usp__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="19.50" cy="12.00" r="1.1" fill="currentColor" stroke="none"/><circle cx="18.50" cy="15.75" r="1.1" fill="currentColor" stroke="none"/><circle cx="15.75" cy="18.50" r="1.1" fill="currentColor" stroke="none"/><circle cx="12.00" cy="19.50" r="1.1" fill="currentColor" stroke="none"/><circle cx="8.25" cy="18.50" r="1.1" fill="currentColor" stroke="none"/><circle cx="5.50" cy="15.75" r="1.1" fill="currentColor" stroke="none"/><circle cx="4.50" cy="12.00" r="1.1" fill="currentColor" stroke="none"/><circle cx="5.50" cy="8.25" r="1.1" fill="currentColor" stroke="none"/><circle cx="8.25" cy="5.50" r="1.1" fill="currentColor" stroke="none"/><circle cx="12.00" cy="4.50" r="1.1" fill="currentColor" stroke="none"/><circle cx="15.75" cy="5.50" r="1.1" fill="currentColor" stroke="none"/><circle cx="18.50" cy="8.25" r="1.1" fill="currentColor" stroke="none"/></svg><div><p class="usp__t">New EU rules</p><p class="usp__s">Building on Regulation 2026/1738</p></div></div></section>
     <div class="tri-band tri-band--hero" data-theme="light" aria-hidden="true"><canvas></canvas></div>
+
+    <section class="catalog" id="katalog" aria-labelledby="cat-title">
+      <div class="catalog__head">
+        <h2 class="label" id="cat-title">Parts catalogue</h2>
+        <p class="catalog__title">Find a part by vehicle or number.</p>
+        <p class="catalog__sample" id="cat-sample" hidden>Sample data. The catalogue is being filled.</p>
+      </div>
+      <div class="catalog__filters">
+        <label class="field field--q"><span class="field__label">Search</span><input type="search" id="cat-q" placeholder="OE number, make, model or part" autocomplete="off"></label>
+        <label class="field"><span class="field__label">Make</span><select id="cat-brand"><option value="">All</option></select></label>
+        <label class="field"><span class="field__label">Model</span><select id="cat-model"><option value="">All</option></select></label>
+        <label class="field"><span class="field__label">Part</span><select id="cat-type"><option value="">All</option></select></label>
+      </div>
+      <div class="catalog__bar"><span id="cat-count" aria-live="polite"></span><button type="button" class="linkbtn" id="cat-reset">Clear filters</button></div>
+      <div class="catalog__table">
+        <div class="catalog__row catalog__row--head" aria-hidden="true">
+          <span>Part and vehicle</span><span>OE number</span><span>Our number</span><span>Condition</span><span></span>
+        </div>
+        <div id="cat-rows"></div>
+      </div>
+      <div class="catalog__empty" id="cat-empty" hidden>
+        <p>We don’t have this part in the catalogue yet. Write to us and we’ll try to source it.</p>
+        <button class="button" type="button" data-open-form="seek">Request a part</button>
+      </div>
+      <script type="application/json" id="cat-i18n">{"types": {"bumper_front": "Front bumper cover", "bumper_rear": "Rear bumper cover", "wing_fl": "Front left wing", "wing_fr": "Front right wing", "bonnet": "Bonnet", "grille": "Radiator grille", "door_fr": "Front right door", "trim": "Trim strip"}, "states": {"renovated": "Refurbished", "excellent": "Used, excellent condition"}, "cat_count": "{n} parts", "cat_count1": "1 part", "cat_count24": "{n} parts", "cat_ask": "Enquire", "cat_prefill": "I’m interested in part {grp}: {part}, {car}, OE {oe}.", "cat_all": "All", "lang": "en"}</script>
+    </section>
+
+    <section class="official" id="oficialne" aria-labelledby="off-title">
+      <h2 class="label" id="off-title">The official route</h2>
+      <p class="official__title">A used original part no longer has to be a grey area.</p>
+      <p class="official__text">The EU regulation opens the way to reusing parts. But there is still no official channel where a garage can buy a used part legally and with paperwork. Parts are sourced from classified ads abroad, often without a receipt. We want to be that official route. And these are not “scrapyard” parts: each one is inspected, professionally refurbished and certified.</p>
+      <div class="official__cols">
+        <div class="official__col"><h3>Part from a classified ad</h3><ul class="list list--no"><li>No receipt, can’t be booked as a cost</li><li>Unknown origin and legal status</li><li>Condition judged from a photo</li><li>No warranty, no claims</li><li>Your own transport, your own risk</li></ul></div>
+        <div class="official__col official__col--us"><h3>Part from Green Repair Parts</h3><ul class="list"><li>VAT invoice: book it as a cost and reclaim the VAT</li><li>Verified origin, ownership and legal status</li><li>Digital passport: before/after photos, final inspection</li><li>Warranty and claims terms</li><li>Delivery or regular collection</li></ul></div>
+      </div>
+    </section>
 
     <section class="steps" id="jak" aria-labelledby="jak-title">
       <h2 class="label" id="jak-title">How it works</h2>
@@ -122,7 +168,7 @@
       <div class="split__col" id="servisy">
         <h2 class="label">For garages and body shops</h2>
         <p class="split__title">The original part as an affordable alternative to new.</p>
-        <p class="split__text">We supply refurbished original parts with a clear description of their condition. For single repairs and regular orders.</p>
+        <p class="split__text">Used and refurbished original parts with an invoice, a certificate and a clear condition report. For single repairs and regular orders.</p>
         <ul class="list"><li>Wholesale and regular deliveries</li><li>Catalogue by OEM number</li><li>Condition report, photos and claims terms</li><li>Technical support</li></ul>
         <button class="button" type="button" data-open-form="seek">Request a part</button>
       </div>
@@ -143,6 +189,17 @@
         <div><h3>Transparent pricing</h3><p>For every part we document origin, condition, refurbishment and how the price was set.</p></div>
         <div><h3>Customer consent</h3><p>We only fit refurbished parts with the customer’s informed consent. No automatic promise of cover.</p></div>
         <div><h3>Pilot project</h3><p>Six months: agreeing the rules, repairs with cost and quality tracking, joint evaluation.</p></div>
+      </div>
+      <div class="saving">
+        <div class="saving__lead">
+          <div class="saving__big">15–20 %</div>
+          <p>Proposed discount on a refurbished original part compared with the new-part list price. With the customer’s consent, the insurer saves on materials, not on labour.</p>
+        </div>
+        <div class="saving__ex">
+          <h3>Example: Škoda Octavia, bumper cover</h3>
+          <dl><div><dt>New original, list price</dt><dd>CZK 12,000</dd></div><div><dt>New part with 5 % discount</dt><dd>CZK 11,400</dd></div><div><dt>Green Repair Parts with 20 % discount</dt><dd>CZK 9,600</dd></div><div class="saving__total"><dt>Extra saving per part</dt><dd>CZK 1,800</dd></div></dl>
+          <p class="saving__note">Illustrative calculation. Excludes differences in other repair costs; the pilot will show real results.</p>
+        </div>
       </div>
       <div class="pilot">
         <h3 class="pilot__label">Six-month pilot project</h3>

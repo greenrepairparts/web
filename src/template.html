@@ -20,6 +20,7 @@
     <a class="logo" href="{{home}}"><img src="/logo.svg" alt="Green Repair Parts" width="129" height="55"></a>
 
     <nav class="nav" id="nav" aria-label="{{menu}}">
+      <a href="#katalog">{{nav_catalog}}</a>
       <a href="#jak">{{nav_how}}</a>
       <a href="#pas">{{nav_pass}}</a>
       <a href="#servisy">{{nav_garages}}</a>
@@ -43,9 +44,54 @@
       </figure>
       <p class="hero__lead">{{hero_lead}}</p>
       <p class="hero__meta">{{hero_meta}}</p>
-      <a class="hero__more" href="#jak">{{hero_more}} <span class="arrow" aria-hidden="true">↓</span></a>
+      <form class="hero__search" id="hero-search" role="search">
+        <label class="sr-only" for="hero-q">{{search_label}}</label>
+        <div class="search">
+          <input id="hero-q" type="search" placeholder="{{search_ph}}" autocomplete="off">
+          <button class="button" type="submit">{{search_btn}}</button>
+        </div>
+        <p class="hero__hint">{{search_hint}}</p>
+      </form>
     </section>
+
+    <section class="usp" aria-label="{{off_label}}">{{usp}}</section>
     <div class="tri-band tri-band--hero" data-theme="light" aria-hidden="true"><canvas></canvas></div>
+
+    <section class="catalog" id="katalog" aria-labelledby="cat-title">
+      <div class="catalog__head">
+        <h2 class="label" id="cat-title">{{cat_label}}</h2>
+        <p class="catalog__title">{{cat_title}}</p>
+        <p class="catalog__sample" id="cat-sample" hidden>{{cat_sample}}</p>
+      </div>
+      <div class="catalog__filters">
+        <label class="field field--q"><span class="field__label">{{cat_query}}</span><input type="search" id="cat-q" placeholder="{{search_ph}}" autocomplete="off"></label>
+        <label class="field"><span class="field__label">{{cat_brand}}</span><select id="cat-brand"><option value="">{{cat_all}}</option></select></label>
+        <label class="field"><span class="field__label">{{cat_model}}</span><select id="cat-model"><option value="">{{cat_all}}</option></select></label>
+        <label class="field"><span class="field__label">{{cat_type}}</span><select id="cat-type"><option value="">{{cat_all}}</option></select></label>
+      </div>
+      <div class="catalog__bar"><span id="cat-count" aria-live="polite"></span><button type="button" class="linkbtn" id="cat-reset">{{cat_reset}}</button></div>
+      <div class="catalog__table">
+        <div class="catalog__row catalog__row--head" aria-hidden="true">
+          <span>{{cat_col_part}}</span><span>{{cat_col_oe}}</span><span>{{cat_col_grp}}</span><span>{{cat_col_state}}</span><span></span>
+        </div>
+        <div id="cat-rows"></div>
+      </div>
+      <div class="catalog__empty" id="cat-empty" hidden>
+        <p>{{cat_empty}}</p>
+        <button class="button" type="button" data-open-form="seek">{{cat_empty_btn}}</button>
+      </div>
+      <script type="application/json" id="cat-i18n">{{cat_i18n}}</script>
+    </section>
+
+    <section class="official" id="oficialne" aria-labelledby="off-title">
+      <h2 class="label" id="off-title">{{off_label}}</h2>
+      <p class="official__title">{{off_title}}</p>
+      <p class="official__text">{{off_text}}</p>
+      <div class="official__cols">
+        <div class="official__col"><h3>{{off_today}}</h3><ul class="list list--no">{{off_today_items}}</ul></div>
+        <div class="official__col official__col--us"><h3>{{off_us}}</h3><ul class="list">{{off_us_items}}</ul></div>
+      </div>
+    </section>
 
     <section class="steps" id="jak" aria-labelledby="jak-title">
       <h2 class="label" id="jak-title">{{how_label}}</h2>
@@ -112,6 +158,17 @@
         <div><h3>{{ins_c1_t}}</h3><p>{{ins_c1_b}}</p></div>
         <div><h3>{{ins_c2_t}}</h3><p>{{ins_c2_b}}</p></div>
         <div><h3>{{ins_c3_t}}</h3><p>{{ins_c3_b}}</p></div>
+      </div>
+      <div class="saving">
+        <div class="saving__lead">
+          <div class="saving__big">{{sav_big}}</div>
+          <p>{{sav_text}}</p>
+        </div>
+        <div class="saving__ex">
+          <h3>{{sav_ex_t}}</h3>
+          <dl>{{sav_rows}}<div class="saving__total"><dt>{{sav_total_k}}</dt><dd>{{sav_total_v}}</dd></div></dl>
+          <p class="saving__note">{{sav_note}}</p>
+        </div>
       </div>
       <div class="pilot">
         <h3 class="pilot__label">{{pilot_label}}</h3>

@@ -3,6 +3,7 @@
 Spuštění z kořene repozitáře:  python3 tools/build.py
 Výstup: index.html (CZ), de/index.html, en/index.html
 """
+import json
 import os
 import re
 import sys
@@ -12,6 +13,8 @@ sys.path.insert(0, os.path.join(ROOT, "src"))
 from content import LANGS  # noqa: E402
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 from marks import ring_svg, four_steps  # noqa: E402
+
+ICONS = ['<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 11h7M9 14h7M9 17h4"/>', '<rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><path d="M14 14h2v2h-2zM18 14h2M14 18h2M18 18h2v2"/>', '<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>', '<circle cx="12" cy="12" r="8.5"/><path d="M8 12.2l2.8 2.8L16 9.8"/>', '<circle cx="19.50" cy="12.00" r="1.1" fill="currentColor" stroke="none"/><circle cx="18.50" cy="15.75" r="1.1" fill="currentColor" stroke="none"/><circle cx="15.75" cy="18.50" r="1.1" fill="currentColor" stroke="none"/><circle cx="12.00" cy="19.50" r="1.1" fill="currentColor" stroke="none"/><circle cx="8.25" cy="18.50" r="1.1" fill="currentColor" stroke="none"/><circle cx="5.50" cy="15.75" r="1.1" fill="currentColor" stroke="none"/><circle cx="4.50" cy="12.00" r="1.1" fill="currentColor" stroke="none"/><circle cx="5.50" cy="8.25" r="1.1" fill="currentColor" stroke="none"/><circle cx="8.25" cy="5.50" r="1.1" fill="currentColor" stroke="none"/><circle cx="12.00" cy="4.50" r="1.1" fill="currentColor" stroke="none"/><circle cx="15.75" cy="5.50" r="1.1" fill="currentColor" stroke="none"/><circle cx="18.50" cy="8.25" r="1.1" fill="currentColor" stroke="none"/>']
 
 # Czech: keep one-letter prepositions/conjunctions with the next word
 CZ_NBSP = re.compile(r"(?<![\w&])([kKsSvVzZoOuUaAiI]) ")
@@ -32,7 +35,7 @@ def render(lang, home, data):
 
     values = {}
     for key, val in data.items():
-        if key == "steps":
+        if key in ("steps", "usp", "types", "states", "sav_rows", "sav_total"):
             continue
         if isinstance(val, list) and val and isinstance(val[0], tuple):
             if key in ("pilot", "law_time"):
@@ -63,6 +66,16 @@ def render(lang, home, data):
     import segno
     qr = segno.make("GRP-0012", error="m").svg_inline(scale=1, border=0, dark="#243B33", omitsize=True)
     values["qr"] = qr
+    values["sav_rows"] = "".join(f"<div><dt>{fix(k)}</dt><dd>{v}</dd></div>" for k, v in data["sav_rows"])
+    values["sav_total_k"], values["sav_total_v"] = fix(data["sav_total"][0]), data["sav_total"][1]
+    icons = ICONS
+    values["usp"] = "".join(
+        f'<div class="usp__item"><svg class="usp__icon" viewBox="0 0 24 24" aria-hidden="true">{icons[i]}</svg>'
+        f'<div><p class="usp__t">{fix(a)}</p><p class="usp__s">{fix(s)}</p></div></div>'
+        for i, (a, s) in enumerate(data["usp"]))
+    cat = {k: data[k] for k in ("types", "states", "cat_count", "cat_count1", "cat_count24", "cat_ask", "cat_prefill", "cat_all")}
+    cat["lang"] = lang
+    values["cat_i18n"] = json.dumps(cat, ensure_ascii=False).replace("</", "<\\/")
     values["lang"] = lang
     values["home"] = home
     values["langs"] = " ".join(
