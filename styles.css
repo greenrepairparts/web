@@ -137,25 +137,25 @@ a { color: inherit; text-decoration: none; }
   flex: 1;
   display: grid;
   grid-template-columns: repeat(12, 1fr);
-  grid-template-rows: auto auto;
+  grid-template-rows: auto auto auto;
   align-content: center;
   column-gap: var(--pad);
   row-gap: clamp(18px, 3.6vh, 48px);
   padding: clamp(20px, 4vh, 56px) var(--pad) clamp(20px, 3.6vh, 44px);
 }
 .hero__title {
-  grid-column: 1 / span 7; grid-row: 1; align-self: center;
-  font-size: clamp(40px, min(7vw, 10.6vh), 120px);
+  grid-column: 1 / span 6; grid-row: 1; align-self: center;
+  font-size: clamp(40px, min(6.4vw, 10.6vh), 120px);
   line-height: 0.96;
   letter-spacing: -0.035em;
   hyphens: manual;
 }
 .hero__title em { font-style: normal; color: var(--green); }
-.hero__art { grid-column: 8 / -1; grid-row: 1; align-self: center; justify-self: end; width: 100%; max-width: 460px; }
-.hero__art img { display: block; width: 100%; height: auto; max-height: 30vh; object-fit: contain; object-position: right center; }
+.hero__art { grid-column: 7 / -1; grid-row: 1 / span 3; align-self: center; justify-self: stretch; width: 100%; }
+.hero__art img { display: block; width: 100%; height: auto; max-height: 54vh; object-fit: contain; object-position: center; }
 .hero__lead {
-  grid-column: 1 / span 6; grid-row: 2; align-self: end;
-  font-size: clamp(17px, min(1.7vw, 2.7vh), 28px);
+  grid-column: 1 / span 6; grid-row: 2; align-self: start;
+  font-size: clamp(17px, min(1.6vw, 2.6vh), 26px);
   line-height: 1.26;
   letter-spacing: -0.015em;
   max-width: 24em;
@@ -169,7 +169,7 @@ a { color: inherit; text-decoration: none; }
 }
 
 /* dlaždice nejčastějších dílů: malé, jako katalogové náhledy */
-.popular { grid-column: 7 / -1; grid-row: 2; align-self: end; }
+.popular { grid-column: 1 / span 6; grid-row: 3; align-self: end; }
 .popular__label { margin-bottom: 10px; }
 .popular__grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
 .tile {
@@ -223,19 +223,7 @@ a { color: inherit; text-decoration: none; }
   grid-column: 9 / -1; justify-self: end; align-self: end;
   font-size: 13px; color: var(--ink); background: var(--mint); border-radius: 3px; padding: 6px 10px;
 }
-.brands { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
-.brand {
-  display: inline-flex; align-items: center; gap: 10px;
-  font: inherit; font-size: 15px; color: var(--ink);
-  background: #fff; border: 1px solid var(--line); border-radius: 8px;
-  padding: 8px 14px 8px 10px; cursor: pointer;
-  transition: border-color .2s, box-shadow .2s, background .2s;
-}
-.brand:hover { border-color: var(--green); }
-.brand.is-active { border-color: var(--green); background: var(--mint-soft); box-shadow: inset 0 0 0 1px var(--green); }
-.brand__logo { width: 44px; height: 28px; object-fit: contain; }
-.brand__n { font-size: 12px; color: var(--muted); background: var(--paper); border-radius: 10px; padding: 1px 7px; }
-.catalog__filters { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 20px var(--pad); margin-top: 28px; }
+.catalog__filters { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 20px var(--pad); margin-top: 40px; }
 .catalog__filters select, .catalog__filters input {
   width: 100%; font: inherit; font-size: 18px; color: var(--ink);
   background: transparent; border: 0; border-bottom: 1px solid rgba(36, 59, 51, 0.35); border-radius: 0;
@@ -638,6 +626,7 @@ a { color: inherit; text-decoration: none; }
 }
 @media (max-width: 1240px) {
   .usp { grid-template-columns: repeat(3, 1fr); }
+  .usp__item { padding-top: clamp(10px, 1.8vh, 20px); padding-bottom: clamp(10px, 1.8vh, 20px); }
   .usp__item:nth-child(4) { border-left: 0; }
   .usp__item:nth-child(n+4) { border-top: 1px solid rgba(237, 248, 240, 0.14); }
 }
@@ -694,4 +683,13 @@ a { color: inherit; text-decoration: none; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .drawer__panel, .drawer__backdrop { transition: none; }
+}
+
+/* Užší desktopy: úvod a výhody se musí vejít na první obrazovku */
+@media (min-width: 861px) and (max-width: 1100px) {
+  .hero__lead { font-size: 16px; }
+  .tile { padding: 8px 6px 7px; }
+  .tile__name { font-size: 13px; }
+  .usp__s { font-size: 13px; }
+  .hero { padding-top: 16px; padding-bottom: 16px; row-gap: 14px; }
 }

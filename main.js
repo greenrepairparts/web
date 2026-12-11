@@ -207,17 +207,8 @@
 
     function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
     function norm(s) { return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
-    var brandsEl = document.getElementById('cat-brands');
     function slug(s) { return norm(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
     function logo(brand, cls) { return '<img class="' + cls + '" src="/znacky/' + slug(brand) + '.svg" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">'; }
-    function renderBrands() {
-      var counts = {};
-      parts.forEach(function (p) { counts[p.znacka] = (counts[p.znacka] || 0) + 1; });
-      brandsEl.innerHTML = uniq(Object.keys(counts)).map(function (b) {
-        return '<button type="button" class="brand' + (selBrand.value === b ? ' is-active' : '') + '" data-brand="' + esc(b) + '" aria-pressed="' + (selBrand.value === b) + '">' +
-          logo(b, 'brand__logo') + '<span class="brand__name">' + esc(b) + '</span><span class="brand__n">' + counts[b] + '</span></button>';
-      }).join('');
-    }
     function compact(s) { return norm(s).replace(/[\s\-.]/g, ''); }
     function opts(sel, values, label) {
       var keep = sel.value;
@@ -249,7 +240,6 @@
         return words.every(function (w) { return hay.indexOf(w) !== -1; });
       });
       countEl.textContent = plural(list.length);
-      renderBrands();
       emptyEl.hidden = list.length > 0;
       rowsEl.innerHTML = list.map(function (p) {
         return '<div class="catalog__row">' +
@@ -280,13 +270,6 @@
       render();
     });
 
-    brandsEl.addEventListener('click', function (e) {
-      var btn = e.target.closest('[data-brand]');
-      if (!btn) return;
-      var b = btn.getAttribute('data-brand');
-      selBrand.value = selBrand.value === b ? '' : b;
-      refreshModels(); render();
-    });
     qIn.addEventListener('input', render);
     selBrand.addEventListener('change', function () { refreshModels(); render(); });
     selModel.addEventListener('change', render);
