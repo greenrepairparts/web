@@ -494,3 +494,18 @@ EN["hero_title"] = "A second life for <em>original&nbsp;parts.</em>"
 CS["how_title"] = "Od výkupu po dodání ve&nbsp;čtyřech krocích."
 DE["how_title"] = "Vom Ankauf bis zur Lieferung in vier Schritten."
 EN["how_title"] = "From buy-back to delivery in four steps."
+
+
+# ---------- Digitální pas = vlastní nadstandardní systém, ne zákonná povinnost ----------
+CS["pass_note"] = ("Digitální pas dílu je náš vlastní nadstandardní systém, nikoli zákonná povinnost. "
+                   "Nařízení (EU) 2026/1738 od září 2029 vyžaduje, aby prodávané použité díly nesly štítek (čl. 31); "
+                   "digitální pas zavádí pouze pro vozidla. My dáváme pas navíc každému dílu.")
+DE["pass_note"] = ("Der digitale Teilepass ist unser eigenes, freiwilliges Zusatzsystem, keine gesetzliche Pflicht. "
+                   "Die Verordnung (EU) 2026/1738 verlangt ab September 2029, dass verkaufte Gebrauchtteile ein Etikett tragen (Art. 31); "
+                   "einen digitalen Pass führt sie nur für Fahrzeuge ein. Wir geben zusätzlich jedem Teil einen Pass.")
+EN["pass_note"] = ("The digital part passport is our own additional system, not a legal requirement. "
+                   "From September 2029, Regulation (EU) 2026/1738 requires used parts on sale to carry a label (Art. 31); "
+                   "it introduces a digital passport only for vehicles. We go further and give every part a passport.")
+CS["usp"][1] = ("Certifikát dílu", "Vlastní digitální pas s QR kódem")
+DE["usp"][1] = ("Teilezertifikat", "Eigener digitaler Pass mit QR-Code")
+EN["usp"][1] = ("Part certificate", "Our own digital passport with QR code")
