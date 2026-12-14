@@ -642,6 +642,6 @@ EN["pass_text"] = "Each refurbished part carries a QR code. Scan it with a phone
 
 # Web3Forms: přístupový klíč pro odesílání formuláře (přijde e-mailem po registraci adresy příjemce na web3forms.com).
 # Klíč smí být veřejně v HTML. Prázdný = formulář hlásí, že ještě není zapojený.
-W3F_KEY = ""
+W3F_KEY = "9e3ce1d7-900e-472c-8a96-93eb9761ab58"
 for _d in (CS, DE, EN):
     _d["w3f_key"] = W3F_KEY
