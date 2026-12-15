@@ -56,7 +56,7 @@ def render(lang, home, data, page="home"):
 
     values = {}
     for key, val in data.items():
-        if key in ("steps", "usp", "types", "states", "sav_rows", "sav_total", "cats"):
+        if key in ("steps", "usp", "types", "states", "sav_rows", "sav_total", "cats", "tiers"):
             continue
         if isinstance(val, list) and val and isinstance(val[0], tuple):
             if key in ("pilot", "law_time"):
@@ -80,10 +80,21 @@ def render(lang, home, data, page="home"):
         </li>'''
         )
     values["steps"] = "\n".join(steps)
+    tiers = []
+    for i, (name, body, badge) in enumerate(data["tiers"], 1):
+        level = "".join(f'<span class="tiers__tri{" is-on" if k <= i else ""}"></span>' for k in (1, 2, 3))
+        tiers.append(
+            f'''        <li class="tiers__item{" tiers__item--main" if badge else ""}">
+          <div class="tiers__head"><span class="tiers__level" aria-hidden="true">{level}</span>{f'<span class="tiers__badge">{fix(badge)}</span>' if badge else ""}</div>
+          <h3 class="tiers__name">{name}</h3>
+          <p class="tiers__text">{fix(body)}</p>
+        </li>'''
+        )
+    values["tiers"] = "\n".join(tiers)
     # trojúhelníček místo tečky na konci velkých nadpisů (jako v logu)
     dot = '<span class="tri-dot" aria-hidden="true"></span>'
     for k in ("hero_title", "how_title", "off_title", "cat_title", "pass_title", "gar_title",
-              "ins_title", "law_title", "q_title", "base_title"):
+              "ins_title", "law_title", "q_title", "base_title", "tier_title"):
         v = values.get(k, "")
         if v.endswith(".</em>"):
             values[k] = v[:-6] + "</em>" + dot

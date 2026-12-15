@@ -61,9 +61,18 @@
       <p class="official__title">{{off_title}}</p>
       <p class="official__text">{{off_text}}</p>
       <div class="official__cols">
+        <div class="official__col official__col--new"><h3>{{off_new}}</h3><ul class="list list--no">{{off_new_items}}</ul></div>
         <div class="official__col"><h3>{{off_today}}</h3><ul class="list list--no">{{off_today_items}}</ul></div>
         <div class="official__col official__col--us"><h3>{{off_us}}</h3><ul class="list">{{off_us_items}}</ul></div>
       </div>
+    </section>
+
+    <section class="tiers" id="urovne" aria-labelledby="tier-title">
+      <h2 class="label" id="tier-title">{{tier_label}}</h2>
+      <p class="tiers__title">{{tier_title}}</p>
+      <ol class="tiers__list">
+{{tiers}}
+      </ol>
     </section>
 
     <section class="how" id="jak" aria-labelledby="jak-title">

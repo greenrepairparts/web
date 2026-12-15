@@ -725,3 +725,27 @@ a.c-name { color: inherit; text-decoration: none; }
   .ppass__photos { gap: 10px; }
 }
 .ppass__body[hidden] { display: none; }
+
+/* ---------- Tři úrovně produktu ---------- */
+.tiers { padding: clamp(56px, 7vw, 112px) var(--pad); border-top: 1px solid var(--line); }
+.tiers__title { margin-top: 18px; font-size: clamp(30px, 3.6vw, 56px); line-height: 1.04; letter-spacing: -0.03em; max-width: 16em; }
+.tiers__list { list-style: none; margin: clamp(36px, 4vw, 56px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--pad); }
+.tiers__item { padding: 26px 28px 30px; border: 1px solid var(--line); border-radius: 8px; background: #fff; display: flex; flex-direction: column; }
+.tiers__item--main { background: var(--ink); color: var(--mint-soft); border-color: var(--ink); }
+.tiers__head { display: flex; justify-content: space-between; align-items: center; min-height: 26px; }
+.tiers__level { display: inline-flex; gap: 5px; }
+.tiers__tri { width: 11px; height: 13px; background: #C9DDD2; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.tiers__tri.is-on { background: var(--green); }
+.tiers__item--main .tiers__tri { background: rgba(237, 248, 240, .25); }
+.tiers__item--main .tiers__tri.is-on { background: var(--mint-bright); }
+.tiers__badge { font-size: 12px; letter-spacing: .04em; text-transform: uppercase; background: var(--mint-bright); color: var(--ink); padding: 3px 8px; border-radius: 3px; }
+.tiers__name { margin-top: 40px; font-size: clamp(26px, 2.4vw, 36px); letter-spacing: -0.02em; }
+.tiers__item--main .tiers__name { color: #fff; }
+.tiers__text { margin-top: 12px; font-size: 16px; line-height: 1.45; color: var(--muted); }
+.tiers__item--main .tiers__text { color: rgba(237, 248, 240, .8); }
+@media (max-width: 860px) { .tiers__list { grid-template-columns: 1fr; } .tiers__name { margin-top: 24px; } }
+
+/* srovnání: tři sloupce */
+.official__cols { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pill--fit { background: var(--green); color: #fff; }
+@media (max-width: 860px) { .official__cols { grid-template-columns: 1fr; } }
