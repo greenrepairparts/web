@@ -105,7 +105,7 @@ def render(lang, home, data, page="home"):
             values[k] = v[:-1] + dot
     values["ring"] = ring_svg([t for t, _ in data["steps"]])
     import segno
-    qr = segno.make("https://www.greenparts.cz/pas/GP-0012", error="m").svg_inline(scale=1, border=0, dark="#243B33", omitsize=True)
+    qr = segno.make("https://www.greenparts.cz/pas/GP-000012", error="m").svg_inline(scale=1, border=0, dark="#243B33", omitsize=True)
     values["qr"] = qr
     values["sav_rows"] = "".join(f"<div><dt>{fix(k)}</dt><dd>{v}</dd></div>" for k, v in data["sav_rows"])
     values["sav_total_k"], values["sav_total_v"] = fix(data["sav_total"][0]), data["sav_total"][1]

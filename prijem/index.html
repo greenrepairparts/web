@@ -157,7 +157,7 @@ const ST = {prijato:'Přijato', kontrola:'Kontrola', renovace:'Renovace', sklade
 const FLOW = {prijato:['kontrola','vyrazeno'], kontrola:['renovace','skladem','vyrazeno'], renovace:['skladem','vyrazeno'], skladem:['rezervovano','prodano'], rezervovano:['prodano','skladem'], prodano:[], vyrazeno:[]};
 const BASE = 'https://www.greenparts.cz/pas/';
 const PASS = '/pas/';
-const KEY = 'gp-sklad-v1';
+const KEY = 'gp-sklad-v2';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); };
@@ -168,13 +168,13 @@ const id6 = n => 'GP-' + String(n).padStart(6, '0');
 let db = { next: 4, parts: [] };
 try { const s = localStorage.getItem(KEY); if (s) db = JSON.parse(s); } catch (e) {}
 if (!db.parts.length) {
-  db = { next: 4, parts: [
-    { id: id6(1), typ:'bumper_front', znacka:'Škoda', model:'Octavia III', roky:'2017–2020', oe:'5E0 807 221', vin:'', lvl:'paint', pozn:'Škrábance na spodní hraně.', foto:'',
-      log: [{s:'prijato', at:'2026-11-28 08:12', n:'Výkup od partnerského servisu'}, {s:'kontrola', at:'2026-11-28 10:40', n:'Úchyty celé, opravitelné'}, {s:'renovace', at:'2026-12-01 14:05', n:'Přebroušeno, tmel, plnič'}, {s:'skladem', at:'2026-12-02 09:30', n:'Regál B3'}] },
-    { id: id6(2), typ:'light_fl', znacka:'Volkswagen', model:'Golf VII', roky:'2017–2020', oe:'5G1 941 005', vin:'', lvl:'original', pozn:'', foto:'',
-      log: [{s:'prijato', at:'2026-12-08 09:02', n:''}, {s:'kontrola', at:'2026-12-08 11:15', n:'Bez prasklin, úchyty v pořádku'}, {s:'skladem', at:'2026-12-08 11:20', n:''}, {s:'prodano', at:'2026-12-12 15:44', n:'Faktura 2026-0142'}] },
-    { id: id6(3), typ:'wing_fl', znacka:'Peugeot', model:'308 II', roky:'2017–2021', oe:'9677906180', vin:'', lvl:'paint', pozn:'Promáčklina ve střední části.', foto:'',
-      log: [{s:'prijato', at:'2026-12-14 13:30', n:''}] }
+  db = { next: 26, parts: [
+    { id: id6(12), typ:'bumper_front', znacka:'Škoda', model:'Octavia III', roky:'2017–2020', oe:'5E0 807 221', vin:'', lvl:'paint', pozn:'Škrábance na spodní hraně.', foto:'',
+      log: [{s:'prijato', at:'2026-10-30 08:12', n:'Výkup od partnerského servisu'}, {s:'kontrola', at:'2026-10-30 10:40', n:'Úchyty celé, opravitelné'}, {s:'renovace', at:'2026-11-02 14:05', n:'Přebroušeno, tmel, plnič'}, {s:'skladem', at:'2026-11-03 09:30', n:'Regál B3'}] },
+    { id: id6(24), typ:'light_fl', znacka:'Škoda', model:'Octavia III', roky:'2017–2020', oe:'5E1 941 015', vin:'', lvl:'original', pozn:'', foto:'',
+      log: [{s:'prijato', at:'2026-11-13 09:02', n:''}, {s:'kontrola', at:'2026-11-13 11:15', n:'Bez prasklin, úchyty v pořádku'}, {s:'skladem', at:'2026-11-13 11:20', n:'Regál D1'}] },
+    { id: id6(15), typ:'bonnet', znacka:'Škoda', model:'Kodiaq', roky:'2017–2023', oe:'565 823 031', vin:'', lvl:'paint', pozn:'Promáčklina u přední hrany.', foto:'',
+      log: [{s:'prijato', at:'2026-11-09 13:30', n:''}, {s:'kontrola', at:'2026-11-09 15:10', n:'Opravitelné'}, {s:'renovace', at:'2026-11-11 10:00', n:'Probíhá'}] }
   ]};
 }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) { $('pvMsg').textContent = 'Úložiště prohlížeče je plné nebo nedostupné, data se neuloží.'; } };

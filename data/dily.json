@@ -2,7 +2,7 @@
  "ukazka": true,
  "dily": [
   {
-   "grp": "GP-0012",
+   "grp": "GP-000012",
    "typ": "bumper_front",
    "znacka": "Škoda",
    "model": "Octavia III",
@@ -19,7 +19,7 @@
    }
   },
   {
-   "grp": "GP-0013",
+   "grp": "GP-000013",
    "typ": "bumper_rear",
    "znacka": "Škoda",
    "model": "Octavia III",
@@ -36,7 +36,7 @@
    }
   },
   {
-   "grp": "GP-0014",
+   "grp": "GP-000014",
    "typ": "wing_fl",
    "znacka": "Škoda",
    "model": "Fabia III",
@@ -53,7 +53,7 @@
    }
   },
   {
-   "grp": "GP-0015",
+   "grp": "GP-000015",
    "typ": "bonnet",
    "znacka": "Škoda",
    "model": "Kodiaq",
@@ -70,7 +70,7 @@
    }
   },
   {
-   "grp": "GP-0016",
+   "grp": "GP-000016",
    "typ": "bumper_front",
    "znacka": "Volkswagen",
    "model": "Golf VII",
@@ -87,7 +87,7 @@
    }
   },
   {
-   "grp": "GP-0017",
+   "grp": "GP-000017",
    "typ": "grille",
    "znacka": "Volkswagen",
    "model": "Passat B8",
@@ -104,7 +104,7 @@
    }
   },
   {
-   "grp": "GP-0018",
+   "grp": "GP-000018",
    "typ": "bumper_rear",
    "znacka": "Audi",
    "model": "A4 B9",
@@ -121,7 +121,7 @@
    }
   },
   {
-   "grp": "GP-0019",
+   "grp": "GP-000019",
    "typ": "bumper_front",
    "znacka": "Peugeot",
    "model": "308 II",
@@ -138,7 +138,7 @@
    }
   },
   {
-   "grp": "GP-0020",
+   "grp": "GP-000020",
    "typ": "door_fr",
    "znacka": "Peugeot",
    "model": "2008",
@@ -155,7 +155,7 @@
    }
   },
   {
-   "grp": "GP-0021",
+   "grp": "GP-000021",
    "typ": "wing_fr",
    "znacka": "Toyota",
    "model": "Corolla E21",
@@ -172,7 +172,7 @@
    }
   },
   {
-   "grp": "GP-0022",
+   "grp": "GP-000022",
    "typ": "trim",
    "znacka": "Hyundai",
    "model": "i30 III",
@@ -189,7 +189,7 @@
    }
   },
   {
-   "grp": "GP-0023",
+   "grp": "GP-000023",
    "typ": "bumper_front",
    "znacka": "Hyundai",
    "model": "i30 III",
@@ -206,7 +206,7 @@
    }
   },
   {
-   "grp": "GP-0024",
+   "grp": "GP-000024",
    "typ": "light_fl",
    "znacka": "Škoda",
    "model": "Octavia III",
@@ -223,7 +223,7 @@
    }
   },
   {
-   "grp": "GP-0025",
+   "grp": "GP-000025",
    "typ": "light_fr",
    "znacka": "Volkswagen",
    "model": "Golf VII",
