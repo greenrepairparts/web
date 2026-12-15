@@ -112,6 +112,29 @@
       </div>
     </section>
 
+    <section class="quality" aria-labelledby="q-title">
+      <h2 class="label" id="q-title">{{q_label}}</h2>
+      <p class="quality__title">{{q_title}}</p>
+      <div class="quality__lists">
+        <div class="qcard qcard--yes">
+          <div class="qcard__head"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M7.8 12.3l2.9 2.9 5.5-5.8"/></svg><h3>{{q_yes_t}}</h3></div>
+          <p class="qcard__s">{{q_yes_s}}</p>
+          <ul class="list">{{q_yes_items}}</ul>
+        </div>
+        <div class="qcard qcard--no">
+          <div class="qcard__head"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg><h3>{{q_no_t}}</h3></div>
+          <p class="qcard__s">{{q_no_s}}</p>
+          <ul class="list list--no">{{q_no_items}}</ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="cols cols--base" aria-labelledby="base-title">
+      <h2 class="label" id="base-title">{{base_label}}</h2>
+      <p class="cols__title">{{base_title}}</p>
+      <div class="cols__grid">{{base}}</div>
+    </section>
+
     <section class="split">
       <div class="split__col" id="servisy">
         <h2 class="label">{{gar_label}}</h2>
@@ -154,6 +177,11 @@
       </div>
     </section>
 
+    <section class="cols" aria-labelledby="ben-title">
+      <h2 class="label" id="ben-title">{{ben_label}}</h2>
+      <div class="cols__grid">{{ben}}</div>
+    </section>
+
     <section class="law" id="legislativa" aria-labelledby="law-title">
       <h2 class="label" id="law-title">{{law_label}}</h2>
       <p class="cols__title">{{law_title}}</p>
@@ -161,35 +189,6 @@
       <div class="cols__grid">{{law_points}}</div>
       <p class="law__note">{{law_note}} <a href="https://eur-lex.europa.eu/eli/reg/2026/1738/oj" target="_blank" rel="noopener">EUR-Lex: (EU) 2026/1738</a></p>
     </section>
-
-    <section class="cols" aria-labelledby="ben-title">
-      <h2 class="label" id="ben-title">{{ben_label}}</h2>
-      <div class="cols__grid">{{ben}}</div>
-    </section>
-
-    <section class="quality" aria-labelledby="q-title">
-      <h2 class="label" id="q-title">{{q_label}}</h2>
-      <p class="quality__title">{{q_title}}</p>
-      <div class="quality__lists">
-        <div class="qcard qcard--yes">
-          <div class="qcard__head"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M7.8 12.3l2.9 2.9 5.5-5.8"/></svg><h3>{{q_yes_t}}</h3></div>
-          <p class="qcard__s">{{q_yes_s}}</p>
-          <ul class="list">{{q_yes_items}}</ul>
-        </div>
-        <div class="qcard qcard--no">
-          <div class="qcard__head"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg><h3>{{q_no_t}}</h3></div>
-          <p class="qcard__s">{{q_no_s}}</p>
-          <ul class="list list--no">{{q_no_items}}</ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="cols cols--base" aria-labelledby="base-title">
-      <h2 class="label" id="base-title">{{base_label}}</h2>
-      <p class="cols__title">{{base_title}}</p>
-      <div class="cols__grid">{{base}}</div>
-    </section>
-
 <!--/HOME-->
 <!--CATALOG-->
     <section class="catalog" id="katalog" aria-labelledby="cat-title">
