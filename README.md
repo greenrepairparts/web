@@ -21,3 +21,13 @@ Vercel: Application Preset „Other“, bez build příkazu. `src/` a `tools/` s
 - Díly jsou v `data/dily.json`. Pole `ukazka: true` zobrazí štítek „Ukázková data“; u ostrých dat ho přepni na `false`.
 - Kategorie (nárazníky, blatníky…) se odvozují z typu dílu (`bumper_front` → `bumper`). Odkaz `/katalog/?kat=bumper` otevře katalog s filtrem.
 - Ikony dílů v úvodu generuje `tools/parts.py` (složka `dily/`).
+
+## Digitální pas dílu
+
+Každý díl z `data/dily.json` má stránku `/pas/<číslo>` (např. `/pas/GP-0012`, také `/de/pas/…`, `/en/pas/…`).
+Adresy obsluhuje `vercel.json` (rewrite na `/pas/index.html`), obsah doplní `main.js` z `data/dily.json`.
+QR kódy se generují při buildu do `pas/qr/<číslo>.svg` a vedou na `https://www.greenparts.cz/pas/<číslo>`.
+
+Pole dílu: `grp` (naše číslo), `typ`, `znacka`, `model`, `roky`, `oe`, `stav` (`renovated` | `excellent`),
+`renovace` (datum ISO nebo `null`), `povrch` (`primer` | `original`), `kontrola` (datum ISO), `skladem` (true/false),
+`foto` (`{"pred": [url], "po": [url]}`, prázdné = zástupná ilustrace „Fotografie doplníme“).

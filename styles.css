@@ -681,3 +681,47 @@ a { color: inherit; text-decoration: none; }
 }
 
 .field[hidden] { display: none; }
+
+/* ---------- Katalog: řádek vede na digitální pas ---------- */
+.catalog__row[data-href] { cursor: pointer; }
+a.c-name { color: inherit; text-decoration: none; }
+.catalog__row[data-href]:hover a.c-name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+/* ---------- Digitální pas dílu ---------- */
+.ppass { padding: clamp(28px, 4vw, 56px) var(--pad) clamp(56px, 7vw, 112px); }
+.ppass__head { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.ppass__back { color: var(--forest); text-decoration: none; font-size: 15px; display: inline-flex; align-items: center; gap: 8px; }
+.ppass__back::before { content: ""; width: 8px; height: 10px; background: var(--green); clip-path: polygon(100% 0, 0 50%, 100% 100%); }
+.ppass__back:hover { text-decoration: underline; text-underline-offset: 3px; }
+.ppass__body { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 4vw, 64px); margin-top: 32px; align-items: start; }
+.ppass__photos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.ppass__photos figure { margin: 0; }
+.ppass__photos figcaption { margin-top: 10px; font-size: 14px; color: var(--muted); }
+.ppass__img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; background: #fff; }
+.ppass__ph { aspect-ratio: 4 / 3; border-radius: 4px; background: #fff; border: 1px solid var(--line); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; overflow: hidden; }
+.ppass__ph img { width: 70%; height: auto; }
+.ppass__ph--before img { clip-path: inset(0 45% 0 0); transform: translateX(14%); }
+.ppass__ph--after img { clip-path: inset(0 0 0 45%); transform: translateX(-14%); }
+.ppass__ph span { font-size: 13px; color: var(--muted); }
+.ppass__note { margin-top: 24px; font-size: 14px; color: var(--muted); max-width: 40em; }
+.ppass__card { position: sticky; top: calc(var(--header-h) + 24px); }
+.ppass__name { margin: 8px 0 0; font-size: 16px; color: var(--muted); }
+.ppass .card__no { margin: 4px 0 0; font-weight: 400; }
+.ppass .card__qr img { display: block; width: 86px; height: 86px; }
+.ppass .card__rows > div { align-items: baseline; }
+.ppass .card__rows dd { flex-wrap: wrap; justify-content: flex-end; }
+.ppass__stack { display: inline-flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+.ppass__stack small { font-size: 13px; color: var(--muted); max-width: 22em; }
+.ppass__mono { font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+.ppass__brand { width: 34px; height: 20px; object-fit: contain; }
+.ppass__in { color: var(--green); }
+.ppass__actions { margin-top: 20px; }
+.ppass__actions .button { width: 100%; justify-content: center; }
+.ppass__qrnote { margin: 14px 0 0; font-size: 13px; color: var(--muted); }
+.ppass .catalog__empty { margin-top: 32px; }
+@media (max-width: 860px) {
+  .ppass__body { grid-template-columns: 1fr; }
+  .ppass__card { position: static; order: -1; }
+  .ppass__photos { gap: 10px; }
+}
+.ppass__body[hidden] { display: none; }

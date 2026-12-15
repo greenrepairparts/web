@@ -8,7 +8,15 @@
    "model": "Octavia III",
    "roky": "2017–2020",
    "oe": "5E0 807 221",
-   "stav": "renovated"
+   "stav": "renovated",
+   "renovace": "2026-11-02",
+   "povrch": "primer",
+   "kontrola": "2026-11-03",
+   "skladem": true,
+   "foto": {
+    "pred": [],
+    "po": []
+   }
   },
   {
    "grp": "GP-0013",
@@ -17,7 +25,15 @@
    "model": "Octavia III",
    "roky": "2013–2020",
    "oe": "5E9 807 421",
-   "stav": "renovated"
+   "stav": "renovated",
+   "renovace": "2026-11-05",
+   "povrch": "primer",
+   "kontrola": "2026-11-06",
+   "skladem": true,
+   "foto": {
+    "pred": [],
+    "po": []
+   }
   },
   {
    "grp": "GP-0014",
@@ -26,7 +42,15 @@
    "model": "Fabia III",
    "roky": "2014–2021",
    "oe": "6V0 821 021",
-   "stav": "excellent"
+   "stav": "excellent",
+   "renovace": null,
+   "povrch": "original",
+   "kontrola": "2026-11-08",
+   "skladem": true,
+   "foto": {
+    "pred": [],
+    "po": []
+   }
   },
   {
    "grp": "GP-0015",
@@ -35,7 +59,15 @@
    "model": "Kodiaq",
    "roky": "2017–2023",
    "oe": "565 823 031",
-   "stav": "renovated"
+   "stav": "renovated",
+   "renovace": "2026-11-11",
+   "povrch": "primer",
+   "kontrola": "2026-11-12",
+   "skladem": false,
+   "foto": {
+    "pred": [],
+    "po": []
+   }
   },
   {
    "grp": "GP-0016",
@@ -44,7 +76,15 @@
    "model": "Golf VII",
    "roky": "2012–2017",
    "oe": "5G0 807 221",
-   "stav": "renovated"
+   "stav": "renovated",
+   "renovace": "2026-11-14",
+   "povrch": "primer",
+   "kontrola": "2026-11-15",
+   "skladem": true,
+   "foto": {
+    "pred": [],
+    "po": []
+   }
   },
   {
    "grp": "GP-0017",
@@ -53,7 +93,15 @@
    "model": "Passat B8",
    "roky": "2014–2019",
    "oe": "3G0 853 651",
-   "stav": "excellent"
+   "stav": "excellent",
+   "renovace": null,
+   "povrch": "original",
+   "kontrola": "2026-11-17",
+   "skladem": true,
+   "foto": {
+    "pred": [],
+    "po": []
+   }
   },
   {
    "grp": "GP-0018",
@@ -62,7 +110,15 @@
    "model": "A4 B9",
    "roky": "2015–2019",
    "oe": "8W0 807 511",
-   "stav": "renovated"
+   "stav": "renovated",
+   "renovace": "2026-11-20",
+   "povrch": "primer",
+   "kontrola": "2026-11-21",
+   "skladem": true,
+   "foto": {
+    "pred": [],
+    "po": []
+   }
   },
   {
    "grp": "GP-0019",
@@ -71,7 +127,15 @@
    "model": "308 II",
    "roky": "2017–2021",
    "oe": "98 123 456 80",
-   "stav": "renovated"
+   "stav": "renovated",
+   "renovace": "2026-11-23",
+   "povrch": "primer",
+   "kontrola": "2026-11-24",
+   "skladem": true,
+   "foto": {
+    "pred": [],
+    "po": []
+   }
   },
   {
    "grp": "GP-0020",
@@ -80,7 +144,15 @@
    "model": "2008",
    "roky": "2013–2019",
    "oe": "96 789 012 80",
-   "stav": "excellent"
+   "stav": "excellent",
+   "renovace": null,
+   "povrch": "original",
+   "kontrola": "2026-11-26",
+   "skladem": false,
+   "foto": {
+    "pred": [],
+    "po": []
+   }
   },
   {
    "grp": "GP-0021",
@@ -89,7 +161,15 @@
    "model": "Corolla E21",
    "roky": "2019–",
    "oe": "53811-02D10",
-   "stav": "renovated"
+   "stav": "renovated",
+   "renovace": "2026-11-03",
+   "povrch": "primer",
+   "kontrola": "2026-11-04",
+   "skladem": true,
+   "foto": {
+    "pred": [],
+    "po": []
+   }
   },
   {
    "grp": "GP-0022",
@@ -98,7 +178,15 @@
    "model": "i30 III",
    "roky": "2017–2020",
    "oe": "86591-G4000",
-   "stav": "excellent"
+   "stav": "excellent",
+   "renovace": null,
+   "povrch": "original",
+   "kontrola": "2026-11-06",
+   "skladem": true,
+   "foto": {
+    "pred": [],
+    "po": []
+   }
   },
   {
    "grp": "GP-0023",
@@ -107,7 +195,15 @@
    "model": "i30 III",
    "roky": "2017–2020",
    "oe": "86511-G4000",
-   "stav": "renovated"
+   "stav": "renovated",
+   "renovace": "2026-11-09",
+   "povrch": "primer",
+   "kontrola": "2026-11-10",
+   "skladem": true,
+   "foto": {
+    "pred": [],
+    "po": []
+   }
   },
   {
    "grp": "GP-0024",
@@ -116,7 +212,15 @@
    "model": "Octavia III",
    "roky": "2017–2020",
    "oe": "5E1 941 015",
-   "stav": "renovated"
+   "stav": "renovated",
+   "renovace": "2026-11-12",
+   "povrch": "primer",
+   "kontrola": "2026-11-13",
+   "skladem": true,
+   "foto": {
+    "pred": [],
+    "po": []
+   }
   },
   {
    "grp": "GP-0025",
@@ -125,7 +229,15 @@
    "model": "Golf VII",
    "roky": "2017–2020",
    "oe": "5G1 941 006",
-   "stav": "excellent"
+   "stav": "excellent",
+   "renovace": null,
+   "povrch": "original",
+   "kontrola": "2026-11-15",
+   "skladem": false,
+   "foto": {
+    "pred": [],
+    "po": []
+   }
   }
  ]
 }

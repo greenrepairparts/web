@@ -91,7 +91,7 @@ def render(lang, home, data, page="home"):
             values[k] = v[:-1] + dot
     values["ring"] = ring_svg([t for t, _ in data["steps"]])
     import segno
-    qr = segno.make("GRP-0012", error="m").svg_inline(scale=1, border=0, dark="#243B33", omitsize=True)
+    qr = segno.make("https://www.greenparts.cz/pas/GP-0012", error="m").svg_inline(scale=1, border=0, dark="#243B33", omitsize=True)
     values["qr"] = qr
     values["sav_rows"] = "".join(f"<div><dt>{fix(k)}</dt><dd>{v}</dd></div>" for k, v in data["sav_rows"])
     values["sav_total_k"], values["sav_total_v"] = fix(data["sav_total"][0]), data["sav_total"][1]
@@ -102,7 +102,7 @@ def render(lang, home, data, page="home"):
         for i, (a, s) in enumerate(data["usp"]))
     cat_url = home + "katalog/"
     values["cat_url"] = cat_url
-    values["page_title"] = esc(data["meta_title"] if page == "home" else data["cat_page_title"])
+    values["page_title"] = esc({"home": data["meta_title"], "catalog": data["cat_page_title"], "pass": data["pp_page_title"]}[page])
     tiles = [("bumper", "narazniky"), ("wing", "blatniky"), ("bonnet", "kapoty"), ("door", "dvere"), ("light", "svetla")]
     values["popular"] = "".join(
         f'<a class="tile" href="{cat_url}?kat={k}">'
@@ -111,11 +111,18 @@ def render(lang, home, data, page="home"):
         for k, f in tiles)
     cat = {k: data[k] for k in ("types", "states", "cats", "cat_count", "cat_count1", "cat_count24", "cat_ask", "cat_prefill", "cat_all")}
     cat["lang"] = lang
+    cat["pass_url"] = home + "pas/"
+    cat["cat_open"] = data["cat_open"]
+    pp = {k: v for k, v in data.items() if k.startswith("pp_")}
+    pp.update({k: data[k] for k in ("types", "states", "cats", "cat_prefill")})
+    pp["lang"] = lang
+    pp["home"] = home
+    values["pp_i18n"] = json.dumps(pp, ensure_ascii=False).replace("</", "<\\/")
     values["cat_i18n"] = json.dumps(cat, ensure_ascii=False).replace("</", "<\\/")
     values["lang"] = lang
     values["home"] = home
     values["langs"] = " ".join(
-        f'<a href="{h if page == "home" else h + "katalog/"}" hreflang="{l}"{" aria-current=\"page\"" if l == lang else ""}>{label}</a>'
+        f'<a href="{h + {"home": "", "catalog": "katalog/", "pass": "pas/"}[page]}" hreflang="{l}"{" aria-current=\"page\"" if l == lang else ""}>{label}</a>'
         for l, label, h, _ in LANGS
     )
 
@@ -125,8 +132,10 @@ def render(lang, home, data, page="home"):
             raise KeyError(f"missing text '{key}' for {lang}")
         return values[key]
 
-    keep, drop = ("HOME", "CATALOG") if page == "home" else ("CATALOG", "HOME")
-    tpl = re.sub(r"<!--%s-->.*?<!--/%s-->\n" % (drop, drop), "", tpl, flags=re.S)
+    keep = {"home": "HOME", "catalog": "CATALOG", "pass": "PASS"}[page]
+    for drop in ("HOME", "CATALOG", "PASS"):
+        if drop != keep:
+            tpl = re.sub(r"<!--%s-->.*?<!--/%s-->\n" % (drop, drop), "", tpl, flags=re.S)
     tpl = tpl.replace("<!--%s-->\n" % keep, "").replace("<!--/%s-->\n" % keep, "")
     return re.sub(r"\{\{(\w+)\}\}", sub, tpl)
 
@@ -140,4 +149,17 @@ for lang, _label, home, data in LANGS:
     os.makedirs(cat_dir, exist_ok=True)
     with open(os.path.join(cat_dir, "index.html"), "w", encoding="utf-8") as fh:
         fh.write(render(lang, home, data, "catalog"))
-    print("built", os.path.relpath(out_dir, ROOT) or ".", "+ katalog")
+    pass_dir = os.path.join(out_dir, "pas")
+    os.makedirs(pass_dir, exist_ok=True)
+    with open(os.path.join(pass_dir, "index.html"), "w", encoding="utf-8") as fh:
+        fh.write(render(lang, home, data, "pass"))
+    print("built", os.path.relpath(out_dir, ROOT) or ".", "+ katalog + pas")
+
+# QR kód pro každý díl: vede na jeho digitální pas
+import segno
+qr_dir = os.path.join(ROOT, "pas", "qr")
+os.makedirs(qr_dir, exist_ok=True)
+for _p in json.load(open(os.path.join(ROOT, "data", "dily.json"), encoding="utf-8"))["dily"]:
+    with open(os.path.join(qr_dir, _p["grp"] + ".svg"), "w", encoding="utf-8") as fh:
+        fh.write(segno.make("https://www.greenparts.cz/pas/" + _p["grp"], error="m").svg_inline(scale=1, border=0, dark="#243B33", omitsize=True).replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ', 1))
+print("qr", len(os.listdir(qr_dir)))

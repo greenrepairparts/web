@@ -210,6 +210,37 @@
       <script type="application/json" id="cat-i18n">{{cat_i18n}}</script>
     </section>
 <!--/CATALOG-->
+<!--PASS-->
+    <section class="ppass" id="ppass" aria-labelledby="pp-title">
+      <div class="ppass__head">
+        <a class="ppass__back" href="{{cat_url}}">{{pp_back}}</a>
+        <p class="catalog__sample" id="pp-sample" hidden>{{cat_sample}}</p>
+      </div>
+      <div class="ppass__body" id="pp-body" hidden>
+        <div class="ppass__media">
+          <div class="ppass__photos" id="pp-photos"></div>
+          <p class="ppass__note">{{pp_note}}</p>
+        </div>
+        <div class="ppass__card card">
+          <div class="card__top"><span>{{pp_label}}</span><span class="logo-mini" aria-hidden="true"></span></div>
+          <div class="card__id">
+            <div><span class="card__k">{{pp_no}}</span><h1 class="card__no" id="pp-title"></h1><p class="ppass__name" id="pp-name"></p></div>
+            <div class="card__qr" id="pp-qr"></div>
+          </div>
+          <dl class="card__rows" id="pp-rows"></dl>
+          <div class="ppass__actions">
+            <button class="button" type="button" id="pp-ask">{{pp_ask}}<span class="tri-arrow" aria-hidden="true"></span></button>
+          </div>
+          <p class="ppass__qrnote">{{pp_qr}}</p>
+        </div>
+      </div>
+      <div class="catalog__empty" id="pp-missing" hidden>
+        <p>{{pp_notfound}}</p>
+        <a class="button" href="{{cat_url}}">{{pp_back}}</a>
+      </div>
+      <script type="application/json" id="pp-i18n">{{pp_i18n}}</script>
+    </section>
+<!--/PASS-->
   </main>
   <div class="tri-band tri-band--foot" data-theme="light" aria-hidden="true"><canvas></canvas></div>
 

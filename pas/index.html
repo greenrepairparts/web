@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Digitální pas dílu – Green Parts</title>
+  <meta name="description" content="Výkup, renovace a&nbsp;distribuce originálních automobilových dílů pro servisy, karosárny a&nbsp;pojišťovny.">
+  <link rel="alternate" hreflang="cs" href="/">
+  <link rel="alternate" hreflang="de" href="/de/">
+  <link rel="alternate" hreflang="en" href="/en/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/host-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/host-grotesk-latin-ext-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+  <header class="header">
+    <a class="logo" href="/"><img src="/logo-radek.svg" alt="Green Parts" width="275" height="55"></a>
+
+    <nav class="nav" id="nav" aria-label="Menu">
+      <a href="/katalog/">Katalog dílů</a>
+      <a href="/#jak">Jak to funguje</a>
+      <a href="/#pas">Digitální pas</a>
+      <a href="/#servisy">Pro servisy</a>
+      <a href="/#vykup">Výkup dílů</a>
+      <a href="/#pojistovny">Pro pojišťovny</a>
+      <span class="langs"><a href="/pas/" hreflang="cs" aria-current="page">CZ</a> <a href="/de/pas/" hreflang="de">DE</a> <a href="/en/pas/" hreflang="en">EN</a></span>
+    </nav>
+
+    <div class="header__actions">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+      <button class="button button--small" type="button" data-open-form="offer">Poptávka</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="ppass" id="ppass" aria-labelledby="pp-title">
+      <div class="ppass__head">
+        <a class="ppass__back" href="/katalog/">Zpět do katalogu</a>
+        <p class="catalog__sample" id="pp-sample" hidden>Ukázková data. Katalog právě plníme.</p>
+      </div>
+      <div class="ppass__body" id="pp-body" hidden>
+        <div class="ppass__media">
+          <div class="ppass__photos" id="pp-photos"></div>
+          <p class="ppass__note">Digitální pas je náš vlastní nadstandardní systém evidence dílů, nad rámec zákonných povinností.</p>
+        </div>
+        <div class="ppass__card card">
+          <div class="card__top"><span>Digitální pas dílu</span><span class="logo-mini" aria-hidden="true"></span></div>
+          <div class="card__id">
+            <div><span class="card__k">Identifikační číslo</span><h1 class="card__no" id="pp-title"></h1><p class="ppass__name" id="pp-name"></p></div>
+            <div class="card__qr" id="pp-qr"></div>
+          </div>
+          <dl class="card__rows" id="pp-rows"></dl>
+          <div class="ppass__actions">
+            <button class="button" type="button" id="pp-ask">Poptat tento díl<span class="tri-arrow" aria-hidden="true"></span></button>
+          </div>
+          <p class="ppass__qrnote">QR kód na štítku dílu vede sem.</p>
+        </div>
+      </div>
+      <div class="catalog__empty" id="pp-missing" hidden>
+        <p>Díl s&nbsp;tímto číslem jsme v&nbsp;katalogu nenašli.</p>
+        <a class="button" href="/katalog/">Zpět do katalogu</a>
+      </div>
+      <script type="application/json" id="pp-i18n">{"pp_label": "Digitální pas dílu", "pp_no": "Identifikační číslo", "pp_oe": "OE číslo", "pp_part": "Díl", "pp_car": "Vůz", "pp_years": "Roky výroby", "pp_state": "Stav", "pp_reno": "Renovace", "pp_reno_none": "Bez renovace", "pp_reno_steps": "Přebroušení laku, oprava poškození, jemný tmel, plnič", "pp_surface": "Povrch", "pp_surf_primer": "V základu, připraveno k lakování", "pp_surf_original": "Originální lak", "pp_qc": "Kontrola kvality", "pp_qc_ok": "Prošlo", "pp_stock": "Dostupnost", "pp_in": "Skladem · dodání do 2–3 dnů", "pp_out": "Na dotaz", "pp_before": "Před renovací", "pp_after": "Po renovaci", "pp_in_photo": "Při výkupu", "pp_out_photo": "Po kontrole", "pp_soon": "Fotografie doplníme", "pp_ask": "Poptat tento díl", "pp_back": "Zpět do katalogu", "pp_qr": "QR kód na štítku dílu vede sem.", "pp_note": "Digitální pas je náš vlastní nadstandardní systém evidence dílů, nad rámec zákonných povinností.", "pp_notfound": "Díl s tímto číslem jsme v katalogu nenašli.", "pp_page_title": "Digitální pas dílu – Green Parts", "types": {"bumper_front": "Kryt předního nárazníku", "bumper_rear": "Kryt zadního nárazníku", "wing_fl": "Blatník přední levý", "wing_fr": "Blatník přední pravý", "bonnet": "Kapota", "grille": "Maska chladiče", "door_fr": "Dveře přední pravé", "light_fl": "Světlomet přední levý", "light_fr": "Světlomet přední pravý", "trim": "Lišta"}, "states": {"renovated": "Renovovaný", "excellent": "Použitý, výborný stav"}, "cats": {"bumper": "Nárazníky", "wing": "Blatníky", "bonnet": "Kapoty", "door": "Dveře", "light": "Světla", "grille": "Masky", "trim": "Lišty"}, "cat_prefill": "Mám zájem o díl {grp}: {part}, {car}, OE {oe}.", "lang": "cs", "home": "/"}</script>
+    </section>
+  </main>
+  <div class="tri-band tri-band--foot" data-theme="light" aria-hidden="true"><canvas></canvas></div>
+
+  <footer class="footer">
+    <img class="footer__logo" src="/logo.svg" alt="Green Parts" width="158" height="55">
+    <span>Druhý život originálních dílů.</span>
+    <span class="langs"><a href="/pas/" hreflang="cs" aria-current="page">CZ</a> <a href="/de/pas/" hreflang="de">DE</a> <a href="/en/pas/" hreflang="en">EN</a></span>
+  </footer>
+
+  <div class="drawer" id="drawer" hidden>
+    <div class="drawer__backdrop" data-close-form></div>
+    <aside class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <div class="drawer__head">
+        <h2 id="drawer-title">Poptávka</h2>
+        <button class="drawer__close" type="button" data-close-form aria-label="Zavřít">×</button>
+      </div>
+      <p class="drawer__intro">Napište nám, co nabízíte nebo hledáte. Ozveme se.</p>
+
+      <form class="form" id="form" novalidate
+            data-msg-offer="Jaké díly nabízíte?*" data-msg-seek="Jaký díl hledáte?*" data-msg-partner="S&nbsp;čím se na nás obracíte?*"
+            data-st-notyet="Formulář zatím není zapojený. Zpráva nebyla odeslána." data-st-invalid="Vyplňte prosím pole označená hvězdičkou."
+            data-st-sending="Odesílám…" data-st-ok="Děkujeme, zpráva je odeslaná. Ozveme se co nejdřív." data-st-err="Zprávu se nepodařilo odeslat. Zkuste to prosím za chvíli znovu."
+            data-key="9e3ce1d7-900e-472c-8a96-93eb9761ab58" data-lang="cs">
+        <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <fieldset class="switch">
+          <legend class="sr-only">Typ zprávy</legend>
+          <label><input type="radio" name="typ" value="offer" checked><span>Nabízím díly</span></label>
+          <label><input type="radio" name="typ" value="seek"><span>Hledám díly</span></label>
+          <label><input type="radio" name="typ" value="partner"><span>Spolupráce</span></label>
+        </fieldset>
+
+        <div class="form__grid">
+          <label class="field">
+            <span class="field__label">Jméno*</span>
+            <input type="text" name="jmeno" autocomplete="name" required>
+          </label>
+          <label class="field">
+            <span class="field__label">Firma</span>
+            <input type="text" name="firma" autocomplete="organization">
+          </label>
+          <label class="field">
+            <span class="field__label">E-mail*</span>
+            <input type="email" name="email" autocomplete="email" required>
+          </label>
+          <label class="field">
+            <span class="field__label">Telefon</span>
+            <input type="tel" name="telefon" autocomplete="tel">
+          </label>
+          <label class="field field--wide" id="vin-field">
+            <span class="field__label">VIN vozu nebo OE číslo dílu</span>
+            <input type="text" name="vin_oe" autocomplete="off">
+          </label>
+          <label class="field field--wide">
+            <span class="field__label" id="msg-label">Jaké díly nabízíte?*</span>
+            <textarea name="zprava" rows="5" required></textarea>
+          </label>
+        </div>
+
+        <div class="form__foot">
+          <button class="button" type="submit">Odeslat</button>
+          <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+      <div class="tri-band tri-band--drawer" data-theme="light" aria-hidden="true"><canvas></canvas></div>
+    </aside>
+  </div>
+
+  <script src="/main.js" defer></script>
+</body>
+</html>

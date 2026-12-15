@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Digital part passport – Green Parts</title>
+  <meta name="description" content="Buy-back, refurbishment and distribution of original car parts for garages, body shops and insurers.">
+  <link rel="alternate" hreflang="cs" href="/">
+  <link rel="alternate" hreflang="de" href="/de/">
+  <link rel="alternate" hreflang="en" href="/en/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/host-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/host-grotesk-latin-ext-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+  <header class="header">
+    <a class="logo" href="/en/"><img src="/logo-radek.svg" alt="Green Parts" width="275" height="55"></a>
+
+    <nav class="nav" id="nav" aria-label="Menu">
+      <a href="/en/katalog/">Parts catalogue</a>
+      <a href="/en/#jak">How it works</a>
+      <a href="/en/#pas">Digital passport</a>
+      <a href="/en/#servisy">For garages</a>
+      <a href="/en/#vykup">We buy parts</a>
+      <a href="/en/#pojistovny">For insurers</a>
+      <span class="langs"><a href="/pas/" hreflang="cs">CZ</a> <a href="/de/pas/" hreflang="de">DE</a> <a href="/en/pas/" hreflang="en" aria-current="page">EN</a></span>
+    </nav>
+
+    <div class="header__actions">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+      <button class="button button--small" type="button" data-open-form="offer">Enquiry</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="ppass" id="ppass" aria-labelledby="pp-title">
+      <div class="ppass__head">
+        <a class="ppass__back" href="/en/katalog/">Back to catalogue</a>
+        <p class="catalog__sample" id="pp-sample" hidden>Sample data. The catalogue is being filled.</p>
+      </div>
+      <div class="ppass__body" id="pp-body" hidden>
+        <div class="ppass__media">
+          <div class="ppass__photos" id="pp-photos"></div>
+          <p class="ppass__note">The digital passport is our own additional parts-tracking system, beyond legal requirements.</p>
+        </div>
+        <div class="ppass__card card">
+          <div class="card__top"><span>Digital part passport</span><span class="logo-mini" aria-hidden="true"></span></div>
+          <div class="card__id">
+            <div><span class="card__k">ID number</span><h1 class="card__no" id="pp-title"></h1><p class="ppass__name" id="pp-name"></p></div>
+            <div class="card__qr" id="pp-qr"></div>
+          </div>
+          <dl class="card__rows" id="pp-rows"></dl>
+          <div class="ppass__actions">
+            <button class="button" type="button" id="pp-ask">Enquire about this part<span class="tri-arrow" aria-hidden="true"></span></button>
+          </div>
+          <p class="ppass__qrnote">The QR code on the part label leads here.</p>
+        </div>
+      </div>
+      <div class="catalog__empty" id="pp-missing" hidden>
+        <p>We couldn’t find a part with this number in the catalogue.</p>
+        <a class="button" href="/en/katalog/">Back to catalogue</a>
+      </div>
+      <script type="application/json" id="pp-i18n">{"pp_label": "Digital part passport", "pp_no": "ID number", "pp_oe": "OE number", "pp_part": "Part", "pp_car": "Vehicle", "pp_years": "Years", "pp_state": "Condition", "pp_reno": "Refurbishment", "pp_reno_none": "Not refurbished", "pp_reno_steps": "Paint keyed, damage repaired, fine filler, primer surfacer", "pp_surface": "Surface", "pp_surf_primer": "In primer, ready for painting", "pp_surf_original": "Original paint", "pp_qc": "Quality check", "pp_qc_ok": "Passed", "pp_stock": "Availability", "pp_in": "In stock · delivery in 2–3 days", "pp_out": "On request", "pp_before": "Before refurbishment", "pp_after": "After refurbishment", "pp_in_photo": "At buy-back", "pp_out_photo": "After inspection", "pp_soon": "Photos coming soon", "pp_ask": "Enquire about this part", "pp_back": "Back to catalogue", "pp_qr": "The QR code on the part label leads here.", "pp_note": "The digital passport is our own additional parts-tracking system, beyond legal requirements.", "pp_notfound": "We couldn’t find a part with this number in the catalogue.", "pp_page_title": "Digital part passport – Green Parts", "types": {"bumper_front": "Front bumper cover", "bumper_rear": "Rear bumper cover", "wing_fl": "Front left wing", "wing_fr": "Front right wing", "bonnet": "Bonnet", "grille": "Radiator grille", "door_fr": "Front right door", "light_fl": "Left headlight", "light_fr": "Right headlight", "trim": "Trim strip"}, "states": {"renovated": "Refurbished", "excellent": "Used, excellent condition"}, "cats": {"bumper": "Bumpers", "wing": "Wings", "bonnet": "Bonnets", "door": "Doors", "light": "Headlights", "grille": "Grilles", "trim": "Trim strips"}, "cat_prefill": "I’m interested in part {grp}: {part}, {car}, OE {oe}.", "lang": "en", "home": "/en/"}</script>
+    </section>
+  </main>
+  <div class="tri-band tri-band--foot" data-theme="light" aria-hidden="true"><canvas></canvas></div>
+
+  <footer class="footer">
+    <img class="footer__logo" src="/logo.svg" alt="Green Parts" width="158" height="55">
+    <span>A second life for original parts.</span>
+    <span class="langs"><a href="/pas/" hreflang="cs">CZ</a> <a href="/de/pas/" hreflang="de">DE</a> <a href="/en/pas/" hreflang="en" aria-current="page">EN</a></span>
+  </footer>
+
+  <div class="drawer" id="drawer" hidden>
+    <div class="drawer__backdrop" data-close-form></div>
+    <aside class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <div class="drawer__head">
+        <h2 id="drawer-title">Enquiry</h2>
+        <button class="drawer__close" type="button" data-close-form aria-label="Close">×</button>
+      </div>
+      <p class="drawer__intro">Tell us what you’re offering or looking for. We’ll get back to you.</p>
+
+      <form class="form" id="form" novalidate
+            data-msg-offer="Which parts are you offering?*" data-msg-seek="Which part are you looking for?*" data-msg-partner="What would you like to discuss?*"
+            data-st-notyet="The form isn’t connected yet. Your message was not sent." data-st-invalid="Please fill in the fields marked with an asterisk."
+            data-st-sending="Sending…" data-st-ok="Thank you, your message has been sent. We’ll get back to you as soon as possible." data-st-err="Your message couldn’t be sent. Please try again shortly."
+            data-key="9e3ce1d7-900e-472c-8a96-93eb9761ab58" data-lang="en">
+        <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <fieldset class="switch">
+          <legend class="sr-only">Type of enquiry</legend>
+          <label><input type="radio" name="typ" value="offer" checked><span>I’m offering parts</span></label>
+          <label><input type="radio" name="typ" value="seek"><span>I’m looking for parts</span></label>
+          <label><input type="radio" name="typ" value="partner"><span>Partnership</span></label>
+        </fieldset>
+
+        <div class="form__grid">
+          <label class="field">
+            <span class="field__label">Name*</span>
+            <input type="text" name="jmeno" autocomplete="name" required>
+          </label>
+          <label class="field">
+            <span class="field__label">Company</span>
+            <input type="text" name="firma" autocomplete="organization">
+          </label>
+          <label class="field">
+            <span class="field__label">Email*</span>
+            <input type="email" name="email" autocomplete="email" required>
+          </label>
+          <label class="field">
+            <span class="field__label">Phone</span>
+            <input type="tel" name="telefon" autocomplete="tel">
+          </label>
+          <label class="field field--wide" id="vin-field">
+            <span class="field__label">Vehicle VIN or OE part number</span>
+            <input type="text" name="vin_oe" autocomplete="off">
+          </label>
+          <label class="field field--wide">
+            <span class="field__label" id="msg-label">Which parts are you offering?*</span>
+            <textarea name="zprava" rows="5" required></textarea>
+          </label>
+        </div>
+
+        <div class="form__foot">
+          <button class="button" type="submit">Send</button>
+          <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+      <div class="tri-band tri-band--drawer" data-theme="light" aria-hidden="true"><canvas></canvas></div>
+    </aside>
+  </div>
+
+  <script src="/main.js" defer></script>
+</body>
+</html>

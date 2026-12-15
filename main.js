@@ -256,8 +256,8 @@
       countEl.textContent = plural(list.length);
       emptyEl.hidden = list.length > 0;
       rowsEl.innerHTML = list.map(function (p) {
-        return '<div class="catalog__row">' +
-          '<div class="c-part">' + logo(p.znacka, 'c-logo') + '<div><span class="c-name">' + esc(p.name) + '</span><span class="c-car">' + esc(p.znacka + ' ' + p.model + ' · ' + p.roky) + '</span></div></div>' +
+        return '<div class="catalog__row" data-href="' + esc(I.pass_url + p.grp) + '">' +
+          '<div class="c-part">' + logo(p.znacka, 'c-logo') + '<div><a class="c-name" href="' + esc(I.pass_url + p.grp) + '" title="' + esc(I.cat_open) + '">' + esc(p.name) + '</a><span class="c-car">' + esc(p.znacka + ' ' + p.model + ' · ' + p.roky) + '</span></div></div>' +
           '<div class="c-oe"><span class="c-k">OE</span>' + esc(p.oe) + '</div>' +
           '<div class="c-grp">' + esc(p.grp) + '</div>' +
           '<div class="c-state"><span class="pill pill--' + esc(p.stav) + '">' + esc(p.state) + '</span></div>' +
@@ -294,7 +294,11 @@
 
     rowsEl.addEventListener('click', function (e) {
       var btn = e.target.closest('[data-ask]');
-      if (!btn) return;
+      if (!btn) {
+        var row = e.target.closest('[data-href]');
+        if (row && !e.target.closest('a')) location.href = row.getAttribute('data-href');
+        return;
+      }
       var p = parts.filter(function (x) { return x.grp === btn.getAttribute('data-ask'); })[0];
       openDrawer('seek');
       form.querySelector('textarea[name="zprava"]').value = I.cat_prefill
@@ -310,6 +314,63 @@
       render();
       catEl.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
     });
+  }
+
+  /* ---------- Digitální pas dílu (/pas/<číslo>) ---------- */
+  var ppEl = document.getElementById('ppass');
+  if (ppEl) {
+    var P = JSON.parse(document.getElementById('pp-i18n').textContent);
+    var ART = { bumper: 'narazniky', wing: 'blatniky', bonnet: 'kapoty', door: 'dvere', light: 'svetla' };
+    var pe = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+    var pslug = function (s) { return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); };
+    var fmt = function (iso) { if (!iso) return ''; var d = new Date(iso + 'T12:00:00'); return d.toLocaleDateString(P.lang === 'cs' ? 'cs-CZ' : P.lang, { day: 'numeric', month: 'numeric', year: 'numeric' }); };
+    var seg = location.pathname.replace(/\/+$/, '').split('/').pop();
+    var id = (new URLSearchParams(location.search).get('id') || (/^gp-\d+$/i.test(seg) ? seg : '')).toUpperCase();
+
+    // jazykové odkazy ať vedou na stejný díl
+    if (id) document.querySelectorAll('.langs a[hreflang]').forEach(function (a) { a.setAttribute('href', a.getAttribute('href').replace(/pas\/?$/, 'pas/' + id)); });
+
+    fetch('/data/dily.json').then(function (r) { return r.json(); }).then(function (d) {
+      var p = d.dily.filter(function (x) { return x.grp.toUpperCase() === id; })[0];
+      if (!p) { document.getElementById('pp-missing').hidden = false; return; }
+      document.getElementById('pp-sample').hidden = !d.ukazka;
+      var cat = p.typ.split('_')[0], name = P.types[p.typ] || p.typ, reno = !!p.renovace;
+      document.title = p.grp + ' · ' + name + ' – ' + P.pp_page_title;
+      document.getElementById('pp-title').textContent = p.grp;
+      document.getElementById('pp-name').textContent = name + ' · ' + p.znacka + ' ' + p.model;
+      document.getElementById('pp-qr').innerHTML = '<img src="/pas/qr/' + pe(p.grp) + '.svg" alt="QR ' + pe(p.grp) + '" width="86" height="86">';
+
+      var foto = p.foto || {}, art = '/dily/' + (ART[cat] || 'narazniky') + '.svg';
+      var fig = function (list, label, side) {
+        var inner = list && list.length
+          ? '<img class="ppass__img" src="' + pe(list[0]) + '" alt="' + pe(label) + '" loading="lazy">'
+          : '<div class="ppass__ph ppass__ph--' + side + '"><img src="' + art + '" alt=""><span>' + pe(P.pp_soon) + '</span></div>';
+        return '<figure>' + inner + '<figcaption>' + pe(label) + '</figcaption></figure>';
+      };
+      document.getElementById('pp-photos').innerHTML =
+        fig(foto.pred, reno ? P.pp_before : P.pp_in_photo, 'before') + fig(foto.po, reno ? P.pp_after : P.pp_out_photo, 'after');
+
+      var row = function (k, v) { return '<div><dt>' + pe(k) + '</dt><dd>' + v + '</dd></div>'; };
+      document.getElementById('pp-rows').innerHTML = [
+        row(P.pp_part, pe(name)),
+        row(P.pp_car, '<img class="ppass__brand" src="/znacky/' + pslug(p.znacka) + '.svg" alt="" onerror="this.remove()">' + pe(p.znacka + ' ' + p.model)),
+        row(P.pp_years, pe(p.roky)),
+        row(P.pp_oe, '<span class="ppass__mono">' + pe(p.oe) + '</span>'),
+        row(P.pp_state, '<span class="pill pill--' + pe(p.stav) + '">' + pe(P.states[p.stav] || p.stav) + '</span>'),
+        row(P.pp_reno, reno ? '<span class="ppass__stack">' + pe(fmt(p.renovace)) + '<small>' + pe(P.pp_reno_steps) + '</small></span>' : pe(P.pp_reno_none)),
+        row(P.pp_surface, pe(p.povrch === 'primer' ? P.pp_surf_primer : P.pp_surf_original)),
+        row(P.pp_qc, '<span class="card__ok" aria-hidden="true"></span>' + pe(P.pp_qc_ok) + (p.kontrola ? ' · ' + pe(fmt(p.kontrola)) : '')),
+        row(P.pp_stock, p.skladem ? '<span class="ppass__in">' + pe(P.pp_in) + '</span>' : pe(P.pp_out))
+      ].join('');
+      document.getElementById('pp-body').hidden = false;
+
+      document.getElementById('pp-ask').addEventListener('click', function () {
+        openDrawer('seek');
+        form.querySelector('textarea[name="zprava"]').value = P.cat_prefill
+          .replace('{grp}', p.grp).replace('{part}', name).replace('{car}', p.znacka + ' ' + p.model).replace('{oe}', p.oe);
+        var v = form.elements.vin_oe; if (v && !v.value) v.value = p.oe;
+      });
+    }).catch(function () { document.getElementById('pp-missing').hidden = false; });
   }
 
   if (location.hash === '#poptavka') openDrawer('offer');

@@ -1,0 +1,7 @@
+{
+  "rewrites": [
+    { "source": "/pas/:id", "destination": "/pas/index.html" },
+    { "source": "/de/pas/:id", "destination": "/de/pas/index.html" },
+    { "source": "/en/pas/:id", "destination": "/en/pas/index.html" }
+  ]
+}
