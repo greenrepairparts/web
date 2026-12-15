@@ -668,3 +668,24 @@ DE.update({"pass_note": "Der digitale Pass ist unser eigenes System über die ge
            "law_note": "Volltext:", "q_no_s": "", "pp_note": "", "pp_qr": ""})
 EN.update({"pass_note": "The digital passport is our own system, beyond legal requirements.", "sav_note": "Illustrative example.",
            "law_note": "Full text:", "q_no_s": "", "pp_note": "", "pp_qr": ""})
+
+# Podle dokumentů pro servisy a pojišťovny (15. 12.): jak objednat, radary a senzory, ověření před lakováním
+CS.update({
+    "order_t": "Jak objednat",
+    "order": [["Poptávka", "OE číslo, VIN, varianta a fotografie."], ["Potvrzení", "Cena, dostupnost, kompatibilita a termín dodání."], ["Dodání", "Díl s pasem a fakturou, kontrola při převzetí."]],
+    "q_yes_s": "Nenosné karosářské díly, u kterých výrobce opravu připouští. U nárazníků zvlášť hlídáme místa pro radary a senzory.",
+})
+DE.update({
+    "order_t": "So bestellen Sie",
+    "order": [["Anfrage", "OE-Nummer, FIN, Variante und Fotos."], ["Bestätigung", "Preis, Verfügbarkeit, Kompatibilität und Liefertermin."], ["Lieferung", "Teil mit Pass und Rechnung, Prüfung bei Übernahme."]],
+    "q_yes_s": "Nichttragende Karosserieteile, deren Reparatur der Hersteller zulässt. Bei Stoßfängern achten wir besonders auf Radar- und Sensorbereiche.",
+})
+EN.update({
+    "order_t": "How to order",
+    "order": [["Enquiry", "OE number, VIN, variant and photos."], ["Confirmation", "Price, availability, compatibility and delivery date."], ["Delivery", "Part with passport and invoice, checked on receipt."]],
+    "q_yes_s": "Non-structural body parts that the manufacturer allows to be repaired. On bumpers we pay special attention to radar and sensor areas.",
+})
+for _d, _t in ((CS, "Lícování a kompatibilitu ověří servis před lakováním."),
+               (DE, "Passgenauigkeit und Kompatibilität prüft die Werkstatt vor dem Lackieren."),
+               (EN, "The garage checks fit and compatibility before painting.")):
+    _d["tiers"][1][1] = _d["tiers"][1][1] + " " + _t

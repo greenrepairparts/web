@@ -56,7 +56,7 @@ def render(lang, home, data, page="home"):
 
     values = {}
     for key, val in data.items():
-        if key in ("steps", "usp", "types", "states", "sav_rows", "sav_total", "cats", "tiers"):
+        if key in ("steps", "usp", "types", "states", "sav_rows", "sav_total", "cats", "tiers", "order"):
             continue
         if isinstance(val, list) and val and isinstance(val[0], tuple):
             if key in ("pilot", "law_time"):
@@ -91,6 +91,9 @@ def render(lang, home, data, page="home"):
         </li>'''
         )
     values["tiers"] = "\n".join(tiers)
+    values["order"] = "".join(
+        f'<li><span class="order__no">{i:02d}</span><div><strong>{fix(t)}</strong><span>{fix(b)}</span></div></li>'
+        for i, (t, b) in enumerate(data["order"], 1))
     # trojúhelníček místo tečky na konci velkých nadpisů (jako v logu)
     dot = '<span class="tri-dot" aria-hidden="true"></span>'
     for k in ("hero_title", "how_title", "off_title", "cat_title", "pass_title", "gar_title",
