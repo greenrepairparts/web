@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Green Parts – příjem a štítky</title>
+<meta name="claude:search" content="Prototyp skladové aplikace Green Parts: příjem použitého karosářského dílu do evidence, přidělení identifikačního čísla, náhled a stažení štítku s QR kódem na digitální pas dílu a sklad s historií stavů. Zelená firemní paleta, štítek 62 × 29 mm, export dat pro web.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>@font-face{font-family:"Host Grotesk";src:url(/fonts/host-grotesk-latin-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}@font-face{font-family:"Host Grotesk";src:url(/fonts/host-grotesk-latin-ext-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+0100-02BA}</style>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F5F8F6,#14201b);--card:light-dark(#fff,#1c2a24);--ink:light-dark(#243B33,#e8f2ec);--muted:light-dark(#52665E,#a6b8af);--line:light-dark(#d5e2da,#2e4038);--green:#42795B;--mint:#B7E2C2;--dark:#243B33;--soft:light-dark(#EDF8F0,#1f3229)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Host Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:400;margin:0;letter-spacing:-.02em}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.btn{min-height:44px;padding:0 18px;border-radius:6px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.btn.pri{background:var(--green);border-color:var(--green);color:#fff}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--dark);color:#fff}
+header .wrap{display:flex;align-items:center;gap:20px;min-height:72px;flex-wrap:wrap;padding-block:12px}
+header img{height:30px;display:block}
+header .t{font-size:17px;color:#cfe6d6}
+header .note{margin-left:auto;font-size:13px;color:#a9c7b4}
+</style>
+<header><div class="wrap"><img src="data:image/svg+xml;base64,PHN2ZyByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkdyZWVuIFBhcnRzIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNzUuMiA1NS40Ij48ZGVmcz48c3R5bGU+IC5jbHMtMSB7IGZpbGw6ICM0Mjc5NWI7IH0gLmNscy0yIHsgZmlsbDogI2ZmZjsgfSAuY2xzLTMgeyBmaWxsOiAjMjQzYjMzOyB9IC5jbHMtNCB7IGZpbGw6ICNiN2UyYzI7IH0gPC9zdHlsZT48L2RlZnM+PGNpcmNsZSBjbGFzcz0iY2xzLTMiIGN4PSIyNy43IiBjeT0iMjcuNyIgcj0iMjcuNyIvPiA8Zz4gPHBhdGggY2xhc3M9ImNscy0yIiBkPSJNNDIuMjgsMjUuNjVjLS45MS02LjQ3LTYuMDYtMTEuNjItMTIuNTMtMTIuNTNsLjkxLTYuNDNjOS4zMiwxLjMxLDE2Ljc0LDguNzQsMTguMDUsMTguMDVMNDIuMjgsMjUuNjVaIi8+IDxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTMwLjY2LDQ4LjcxbC0uOTEtNi40M2M2LjQ3LS45MSwxMS42Mi02LjA2LDEyLjUzLTEyLjUzbDYuNDMuOTFDNDcuNCwzOS45OCwzOS45OCw0Ny40LDMwLjY2LDQ4LjcxWiIvPiA8cGF0aCBjbGFzcz0iY2xzLTIiIGQ9Ik0yNC43NCw0OC43MWMtOS4zMS0xLjMxLTE2Ljc0LTguNzMtMTguMDUtMTguMDVsNi40My0uOTFjLjkxLDYuNDcsNi4wNiwxMS42MiwxMi41MywxMi41M0wyNC43NCw0OC43MVoiLz4gPHBhdGggY2xhc3M9ImNscy00IiBkPSJNMTMuMTIsMjUuNjVsLTYuNDMtLjkxYzEuMzEtOS4zMSw4Ljc0LTE2Ljc0LDE4LjA1LTE4LjA1bC45MSw2LjQzQzE5LjE4LDE0LjAzLDE0LjAzLDE5LjE4LDEzLjEyLDI1LjY1WiIvPiA8L2c+PGcgZmlsbD0iI2ZmZiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjEuNCAxMy41KSBzY2FsZSgxLjYpIHRyYW5zbGF0ZSgtNjEuNCAwKSI+PHBhdGggZD0iTTY0LjYyLDE2LjMxcTEuOTEsMS4wOCw0LjU5LDEuMDgsMi4yNCwwLDMuOTQtLjk1dDIuNjgtMi44MS45Ny00LjU3di0xLjFoLTcuNTZ2Mi4wNmg0LjkycS0uMDUsMi4zOC0xLjM3LDMuNy0xLjMyLDEuMzItMy42LDEuMzItMS44LDAtMy4xMS0uNzUtMS4zMS0uNzQtMi0yLjEyLS43LTEuMzgtLjctMy4zLDAtMi4wMi42Ny0zLjQ0LjY3LTEuNDMsMS45NC0yLjIxLDEuMjYtLjc4LDIuOTgtLjc4LDEuNzYsMCwyLjg2Ljc1LDEuMS43NiwxLjQ2LDIuMDhoM3EtLjU1LTIuNDctMi40Ny0zLjg3UTcxLjkuMDEsNjguOTcuMDFxLTIuNTQsMC00LjQsMS4xMi0xLjg2LDEuMTEtMi44NywzLjExLTEuMDEsMS45OS0xLjAxLDQuNiwwLDIuNTIsMS4wMSw0LjQ2UTYyLjcxLDE1LjIzLDY0LjYyLDE2LjMxWiIvPjxwYXRoIGQ9Ik04MS4zNiwxMS42OHEwLTEuNDQuMy0yLjM4dC44Ny0xLjM4LDEuNC0uNDRoMS45MnYtMi4zOGgtMS42NnEtLjk2LDAtMS42OC41Mi0uNzIuNTEtMS4xNSwxLjQydi0xLjg0aC0yLjY0djExLjloMi42NFYxMS42OFoiLz48cGF0aCBkPSJNODkuMDMsMTYuNjFxMS4zNS43OCwzLjEzLjc4LDEuNDQsMCwyLjU1LS41MnQxLjg4LTEuNDEsMS4wNi0yLjAzaC0yLjY2cS0uMzQuODEtMS4wNiwxLjI5LS43Mi40OS0xLjc3LjQ4LS45NCwwLTEuNzItLjQzLS43OC0uNDMtMS4yNi0xLjI4Yy0uMjctLjQ5LS40Mi0xLjA2LS40Ni0xLjcyaDkuMjJxLjA1LS4zMy4wNS0uNjF2LS41MnEwLTEuNi0uNzItMi45LS43Mi0xLjMtMi4wMy0yLjA2LTEuMzEtLjc3LTMuMDYtLjc3LTEuOCwwLTMuMTcuNzktMS4zNi43OS0yLjEzLDIuMjItLjc3LDEuNDMtLjc3LDMuMjgsMCwxLjg0Ljc4LDMuMjRRODcuNjcsMTUuODMsODkuMDMsMTYuNjFaTTg5LjE4LDguNzFxLjQ4LS44LDEuMjctMS4yMi44LS40MiwxLjczLS40MiwxLjMsMCwyLjIuNzkuOS43OS45NywyLjE0aC02LjU5Qzg4LjgzLDkuNSw4OC45Nyw5LjA3LDg5LjE4LDguNzFaIi8+PHBhdGggZD0iTTEwMi4zOSwxNi42MXExLjM2Ljc4LDMuMTMuNzgsMS40NCwwLDIuNTYtLjUydDEuODctMS40MSwxLjA3LTIuMDNoLTIuNjZxLS4zNC44MS0xLjA2LDEuMjktLjcyLjQ5LTEuNzguNDgtLjkzLDAtMS43MS0uNDMtLjc4LS40My0xLjI2LTEuMjhjLS4yNy0uNDktLjQyLTEuMDYtLjQ2LTEuNzJoOS4yMnEuMDUtLjMzLjA1LS42MXYtLjUycTAtMS42LS43Mi0yLjktLjcyLTEuMy0yLjAzLTIuMDYtMS4zMS0uNzctMy4wNi0uNzctMS44LDAtMy4xNy43OS0xLjM3Ljc5LTIuMTMsMi4yMi0uNzcsMS40My0uNzcsMy4yOCwwLDEuODQuNzgsMy4yNFExMDEuMDQsMTUuODMsMTAyLjM5LDE2LjYxWk0xMDIuNTUsOC43MXEuNDgtLjgsMS4yNy0xLjIyLjc5LS40MiwxLjczLS40MiwxLjMsMCwyLjIuNzkuOS43OS45NywyLjE0aC02LjU5QzEwMi4yLDkuNSwxMDIuMzMsOS4wNywxMDIuNTUsOC43MVoiLz48cGF0aCBkPSJNMTI0LjY1LDE3LjF2LTYuODJxMC0yLjY2LTEuMjItNC4wMnQtMy40MS0xLjM1cS0xLjMyLDAtMi4zNS41OS0xLjAzLjU4LTEuNjMsMS41OXYtMS44OWgtMi42NHYxMS45aDIuNjR2LTYuMTRxMC0xLjgzLjkxLTIuODEuOTEtLjk5LDIuMy0uOTksMS4zOSwwLDIuMDguODYuNjguODUuNjgsMi41M3Y2LjU1SDEyNC42NVoiLz48cGF0aCBkPSJNMTI4LjUgNS4yTDEzNi41IDkuMkwxMjguNSAxMy4yWiIgZmlsbD0iI0I3RTJDMiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDgwIC0zOCkiPjxwYXRoIGQ9Ik03MC42MSwzOC45NnEtMS4zLS42Ni0zLjI5LS42NmgtNS45NXYxNi44aDIuNjR2LTYuNzJoMy4zMXEyLjAxLDAsMy4zMS0uNjh0MS45Mi0xLjg0LjYyLTIuNS0uNjMtMi42VDcwLjYxLDM4Ljk2Wk02OS43Miw0NS40NXEtLjc3Ljc3LTIuNTUuNzdoLTMuMTZ2LTUuNzZoMy4xNnExLjc4LDAsMi41NS43Ny43Ni43Ny43NywyLjEzUTcwLjQ5LDQ0LjY4LDY5LjcyLDQ1LjQ1WiIvPjxwYXRoIGQ9Ik04NS4wNCw1Mi43NHEtLjI1LS4xMS0uMzYtLjUydC0uMTEtMS4zMnYtMy4xMnEwLTIuMjgtMS40LTMuNTgtMS40LTEuMjktNC0xLjI5LTEuMjksMC0yLjQuNDMtMS4xLjQzLTEuODMsMS4yOC0uNzQuODYtLjg4LDIuMTVoMi41NXEuMTktLjk2LjkxLTEuMzQuNzItLjM4LDEuNjUtLjM5LDEuMjUsMCwyLjAxLjY4Ljc1LjY3Ljc1LDIuMDZ2LjU1cS0uNS0uMTctMS4yOS0uMzItLjc5LS4xNi0xLjgtLjE2LTIuMjMsMC0zLjYsMS4wMy0xLjM3LDEuMDQtMS4zNywyLjkzLDAsLjk2LjQ5LDEuNzguNDkuODIsMS40NywxLjMxLjk3LjQ5LDIuMzYuNDksMS40MiwwLDIuNC0uNi45OC0uNiwxLjU2LTEuNDkuMzEsMS4wOCwxLjEyLDEuNDQuOC4zNiwyLC4zNmguNTh2LTIuMjZoLS4xMlE4NS4yOSw1Mi44NCw4NS4wNCw1Mi43NFpNODEuMzIsNTEuN3EtLjM5Ljc0LTEuMDQsMS4xOC0uNjUuNDUtMS41Ni40NC0xLjAzLDAtMS42MS0uNDgtLjU4LS40Ny0uNTgtMS4yMiwwLS44Ni42NS0xLjM5LjY1LS41MywxLjkyLS41My43NSwwLDEuNDcuMTQuNzIuMTUsMS4yNC4yOVE4MS43Miw1MC45Nyw4MS4zMiw1MS43WiIvPjxwYXRoIGQ9Ik05MS42MSw0My42MnEtLjcyLjUxLTEuMTYsMS40MnYtMS44NGgtMi42NHYxMS45aDIuNjR2LTUuNDJxMC0xLjQ0LjMtMi4zOHQuODgtMS4zOCwxLjM5LS40NGgxLjkydi0yLjM4aC0xLjY2UTkyLjMyLDQzLjEsOTEuNjEsNDMuNjJaIi8+PHBhdGggZD0iTTEwMC42Myw0MC4xNWgtMi42NHYzLjA1aC0yLjA0djIuMjNoMi4wNHY2LjI0cTAsMS40Mi4zOCwyLjE2dDEuMTUsMS4wMSwxLjg4LjI2aDIuM3YtMi4yNmgtMS40NHEtLjY3LDAtMS4wMi0uMDljLS4yMy0uMDYtLjM5LS4yMS0uNDgtLjQycy0uMTMtLjU2LS4xMy0xLjAydi01Ljg4aDMuMTl2LTIuMjNoLTMuMTlWNDAuMTVaIi8+PHBhdGggZD0iTTExMy43OCw0OXEtLjU1LS4zNi0xLjItLjU2dC0xLjI3LS4yOHEtLjI3LS4wNC0uNjQtLjEtLjM3LS4wNi0uNzItLjEyLS4zNC0uMDYtLjYxLS4xMS0xLjc1LS4zMS0xLjc1LTEuNDIsMC0uNi41OC0xLjAxLjU3LS40LDEuNTYtLjQuOTMsMCwxLjYuNC42Ny40MS43NSwxLjI4aDIuNTlxLS4xOS0xLjg4LTEuNS0yLjgyLTEuMzEtLjk1LTMuNDQtLjk1LTIuMTYsMC0zLjM0LDEuMDctMS4xOCwxLjA2LTEuMTgsMi42MiwwLDEuMDkuNTEsMS43OS41LjcxLDEuMywxLjEyLjgxLjQxLDEuNzIuNTcuNDEuMS45Ni4xOC41NS4wOS45Ni4xNiwxLjA2LjE3LDEuNDUuNDYuNC4yOC40Ljg0LDAsLjY3LS42MSwxLjEyLS42MS40Ni0xLjc0LjQ2LTEuMTUsMC0xLjkyLS41My0uNzctLjUyLS45NC0xLjQxaC0yLjcxcS4yMSwxLjkyLDEuNzIsMi45NywxLjQ5LDEuMDYsMy43NSwxLjA2LDEuNTYsMCwyLjY3LS41MSwxLjEtLjUsMS42OS0xLjM4LjU5LS44Ny41OC0yLjAyLDAtLjkyLS4zMy0xLjUyUTExNC4zMyw0OS4zNywxMTMuNzgsNDlaIi8+PC9nPjwvZz48L3N2Zz4K" alt="Green Parts"><span class="t">Příjem dílů a štítky</span><span class="note">Prototyp · data se ukládají jen v tomto prohlížeči · <a href="/" style="color:inherit">greenparts.cz</a></span></div></header>
+
+<style>
+.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;padding-block:32px 8px}
+.top h1{font-size:clamp(30px,3.4vw,44px);line-height:1.05}
+.lead{color:var(--muted);margin:10px 0 24px;max-width:36em}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+label{display:grid;gap:6px;font-size:14px;color:var(--muted)}
+.w{grid-column:1/-1}
+input,select,textarea{min-height:44px;font-size:16px;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);width:100%}
+textarea{min-height:76px;resize:vertical}
+.lvls{display:flex;gap:8px;flex-wrap:wrap}
+.lvls label{display:flex;align-items:center;gap:8px;padding:0 14px;min-height:44px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);cursor:pointer}
+.lvls input{width:auto;min-height:0}
+.lvls label:has(input:checked){border-color:var(--green);background:var(--soft)}
+.lvls label:has(input:disabled){opacity:.45;cursor:not-allowed}
+.hint{font-size:13px;color:var(--muted);grid-column:1/-1;margin:-4px 0 0}
+.acts{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.prev{background:var(--dark);border-radius:10px;padding:28px;color:#fff;display:flex;flex-direction:column;gap:18px;align-self:start;position:sticky;top:16px}
+.prev h2{font-size:15px;color:#cfe6d6}
+.paper{background:#fff;border-radius:4px;box-shadow:0 12px 40px rgba(0,0,0,.35);aspect-ratio:62/29;width:100%;overflow:hidden}
+.paper svg{display:block;width:100%;height:100%}
+.prev p{margin:0;font-size:14px;color:#b9d3c2}
+.prev .row{display:flex;gap:10px;flex-wrap:wrap}
+.prev .btn{background:transparent;color:#fff;border-color:#4d6a5d}
+.url{font-size:14px;color:var(--mint);word-break:break-all}
+@media(max-width:900px){.top{grid-template-columns:1fr}.prev{position:static;order:-1}}
+@media(max-width:520px){form{grid-template-columns:1fr}}
+</style>
+<section class="wrap top">
+  <div>
+    <h1>Nový díl do evidence</h1>
+    <p class="lead">Technik vyplní díl při příjmu. Systém přidělí číslo, které se už nikdy nezmění, a vytvoří štítek s QR kódem na digitální pas.</p>
+    <form id="f" autocomplete="off">
+      <label class="w">Díl<select id="typ" required></select></label>
+      <label>Značka<input id="znacka" list="brands" required placeholder="např. Škoda"></label>
+      <label>Model<input id="model" required placeholder="např. Octavia III"></label>
+      <label>Roky výroby<input id="roky" placeholder="2017–2020"></label>
+      <label>OE číslo<input id="oe" required placeholder="5E0 807 221"></label>
+      <label class="w">VIN dárcovského vozu (nepovinné)<input id="vin" maxlength="17" placeholder="17 znaků"></label>
+      <div class="w"><span style="font-size:14px;color:var(--muted)">Úroveň</span>
+        <div class="lvls" id="lvls" style="margin-top:6px">
+          <label><input type="radio" name="lvl" value="original" checked>Original</label>
+          <label><input type="radio" name="lvl" value="paint">Ready to Paint</label>
+          <label><input type="radio" name="lvl" value="fit">Ready to Fit</label>
+        </div>
+      </div>
+      <p class="hint" id="lvlHint"></p>
+      <label class="w">Fotka při příjmu<input id="foto" type="file" accept="image/*"></label>
+      <label class="w">Poznámka technika<textarea id="pozn" placeholder="Škrábance na spodní hraně, úchyty celé."></textarea></label>
+      <div class="acts"><button class="btn pri" type="submit">Přijmout díl a vytvořit štítek</button><button class="btn" type="reset">Vymazat</button></div>
+    </form>
+  </div>
+  <aside class="prev" aria-live="polite">
+    <h2 id="pvT">Náhled štítku · 62 × 29 mm</h2>
+    <div class="paper" id="paper"></div>
+    <p>QR kód vede na trvalou adresu pasu. Štítek se nepřetiskuje, ani když se díl renovuje nebo prodá.</p>
+    <div class="url" id="pvUrl"></div>
+    <div class="row"><button class="btn" type="button" id="dlLabel">Stáhnout štítek (SVG)</button><button class="btn" type="button" id="cpUrl">Kopírovat adresu</button></div>
+    <p id="pvMsg"></p>
+  </aside>
+</section>
+
+<style>
+.stock{padding-block:40px 64px}
+.stock .bar{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin-bottom:16px}
+.stock h2{font-size:clamp(26px,2.6vw,34px);margin-right:auto}
+.stock .bar input,.stock .bar select{width:auto;min-width:180px}
+.tbl{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font-weight:400;font-size:13px;color:var(--muted);text-align:left;padding:12px 14px;border-bottom:1px solid var(--line)}
+td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--soft)}
+tbody tr:last-child td{border-bottom:0}
+.id{font-variant-numeric:tabular-nums;white-space:nowrap}
+.st{display:inline-block;font-size:13px;padding:3px 9px;border-radius:3px;background:var(--soft);white-space:nowrap}
+.st.skladem{background:var(--mint);color:var(--dark)}.st.prodano{background:var(--dark);color:#fff}.st.vyrazeno{background:#e8dede;color:#6b3a3a}
+.sample{font-size:13px;color:var(--muted);margin-top:10px}
+.foot{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--muted)}}
+</style>
+<section class="wrap stock">
+  <div class="bar">
+    <h2>Sklad</h2>
+    <input id="q" type="search" placeholder="Hledat číslo, OE, model…" aria-label="Hledat">
+    <select id="fs" aria-label="Stav"><option value="">Všechny stavy</option></select>
+  </div>
+  <div class="tbl"><table class="stack"><thead><tr><th>Číslo</th><th>Díl</th><th>Vůz</th><th>OE číslo</th><th>Úroveň</th><th>Stav</th></tr></thead><tbody id="rows"></tbody></table></div>
+  <p class="sample">Tři díly na začátku jsou ukázkové.</p>
+  <div class="foot"><button class="btn" type="button" id="exp">Exportovat pro web (dily.json)</button><button class="btn" type="button" id="cpJson">Kopírovat JSON</button><span id="expMsg" style="align-self:center;font-size:14px;color:var(--muted)"></span></div>
+</section>
+
+<style>
+dialog{border:0;padding:0;border-radius:12px;width:min(640px,calc(100% - 24px));background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(20,32,27,.55)}
+.dh{padding:24px 24px 0;display:flex;justify-content:space-between;gap:12px;align-items:start}
+.dh h3{font-size:30px}.dh p{margin:4px 0 0;color:var(--muted)}
+.db{padding:20px 24px 24px;display:grid;gap:20px}
+.dimg{width:100%;max-height:240px;object-fit:cover;border-radius:6px}
+.tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--line);display:grid;gap:14px}
+.tl li{position:relative;padding-left:18px}
+.tl li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--green);border:2px solid var(--card)}
+.tl b{font-weight:500}.tl small{display:block;color:var(--muted);font-size:13px}
+.next{display:flex;gap:8px;flex-wrap:wrap}
+.x{background:none;border:0;font-size:26px;line-height:1;cursor:pointer;color:var(--muted);min-width:44px;min-height:44px}
+.paper.sm{max-width:360px;box-shadow:none;border:1px solid var(--line)}
+</style>
+<dialog id="dlg"><div class="dh"><div><h3 id="dId"></h3><p id="dSub"></p></div><button class="x" type="button" id="dX" aria-label="Zavřít">×</button></div>
+<div class="db"><div class="paper sm" id="dLabel"></div><img class="dimg" id="dImg" alt="" hidden><div><h4 style="font-weight:400;margin:0 0 12px">Historie dílu</h4><ol class="tl" id="dTl"></ol></div>
+<div><h4 style="font-weight:400;margin:0 0 10px">Další krok</h4><div class="next" id="dNext"></div><input id="dNote" placeholder="Poznámka ke kroku (nepovinné)" style="margin-top:10px"></div>
+<div class="row" style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" id="dPass" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none;color:inherit">Otevřít pas na webu</a><button class="btn" type="button" id="dDl">Stáhnout štítek</button></div></div></dialog>
+
+<datalist id="brands"></datalist>
+
+<script src="/prijem/qrcode.js"></script>
+<script>
+{
+const TYPES = {"bumper_front": "Kryt předního nárazníku", "bumper_rear": "Kryt zadního nárazníku", "wing_fl": "Blatník přední levý", "wing_fr": "Blatník přední pravý", "bonnet": "Kapota", "grille": "Maska chladiče", "door_fr": "Dveře přední pravé", "light_fl": "Světlomet přední levý", "light_fr": "Světlomet přední pravý", "trim": "Lišta", "tailgate": "Páté dveře", "mirror_l": "Zrcátko levé", "mirror_r": "Zrcátko pravé"};
+TYPES.door_fl = 'Dveře přední levé';
+const NOPAINT = ['light','grille','trim'];
+const BRANDS = ['Alfa Romeo','Audi','BMW','BYD','Cupra','Fiat','Ford','Hyundai','Iveco','Land Rover','Mercedes-Benz','Opel','Peugeot','Porsche','Renault','Škoda','Subaru','Tesla','Toyota','Volkswagen','Volvo','Citroën','Kia','Seat'];
+const LVL = {original:'Original', paint:'Ready to Paint', fit:'Ready to Fit'};
+const ST = {prijato:'Přijato', kontrola:'Kontrola', renovace:'Renovace', skladem:'Skladem', rezervovano:'Rezervováno', prodano:'Prodáno', vyrazeno:'Vyřazeno'};
+const FLOW = {prijato:['kontrola','vyrazeno'], kontrola:['renovace','skladem','vyrazeno'], renovace:['skladem','vyrazeno'], skladem:['rezervovano','prodano'], rezervovano:['prodano','skladem'], prodano:[], vyrazeno:[]};
+const BASE = 'https://www.greenparts.cz/pas/';
+const PASS = '/pas/';
+const KEY = 'gp-sklad-v1';
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); };
+const stamp = () => { const d = new Date(); return today() + ' ' + String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0'); };
+const fmt = s => { const [d, t] = s.split(' '); const [y, m, dd] = d.split('-'); return +dd + '. ' + +m + '. ' + y + (t ? ' ' + t : ''); };
+const id6 = n => 'GP-' + String(n).padStart(6, '0');
+
+let db = { next: 4, parts: [] };
+try { const s = localStorage.getItem(KEY); if (s) db = JSON.parse(s); } catch (e) {}
+if (!db.parts.length) {
+  db = { next: 4, parts: [
+    { id: id6(1), typ:'bumper_front', znacka:'Škoda', model:'Octavia III', roky:'2017–2020', oe:'5E0 807 221', vin:'', lvl:'paint', pozn:'Škrábance na spodní hraně.', foto:'',
+      log: [{s:'prijato', at:'2026-11-28 08:12', n:'Výkup od partnerského servisu'}, {s:'kontrola', at:'2026-11-28 10:40', n:'Úchyty celé, opravitelné'}, {s:'renovace', at:'2026-12-01 14:05', n:'Přebroušeno, tmel, plnič'}, {s:'skladem', at:'2026-12-02 09:30', n:'Regál B3'}] },
+    { id: id6(2), typ:'light_fl', znacka:'Volkswagen', model:'Golf VII', roky:'2017–2020', oe:'5G1 941 005', vin:'', lvl:'original', pozn:'', foto:'',
+      log: [{s:'prijato', at:'2026-12-08 09:02', n:''}, {s:'kontrola', at:'2026-12-08 11:15', n:'Bez prasklin, úchyty v pořádku'}, {s:'skladem', at:'2026-12-08 11:20', n:''}, {s:'prodano', at:'2026-12-12 15:44', n:'Faktura 2026-0142'}] },
+    { id: id6(3), typ:'wing_fl', znacka:'Peugeot', model:'308 II', roky:'2017–2021', oe:'9677906180', vin:'', lvl:'paint', pozn:'Promáčklina ve střední části.', foto:'',
+      log: [{s:'prijato', at:'2026-12-14 13:30', n:''}] }
+  ]};
+}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) { $('pvMsg').textContent = 'Úložiště prohlížeče je plné nebo nedostupné, data se neuloží.'; } };
+const cur = p => p.log[p.log.length - 1].s;
+
+$('typ').innerHTML = Object.entries(TYPES).map(([k, v]) => '<option value="' + k + '">' + esc(v) + '</option>').join('');
+$('brands').innerHTML = BRANDS.map(b => '<option value="' + esc(b) + '">').join('');
+$('fs').innerHTML += Object.entries(ST).map(([k, v]) => '<option value="' + k + '">' + v + '</option>').join('');
+
+/* ---- štítek ---- */
+function qrPath(text) {
+  const q = qrcode(0, 'M'); q.addData(text); q.make();
+  const n = q.getModuleCount(); let d = '';
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) d += 'M' + c + ' ' + r + 'h1v1h-1z';
+  return { n, d };
+}
+function labelSVG(p, mm) {
+  const url = BASE + p.id, q = qrPath(url), s = 25 / q.n;
+  const name = TYPES[p.typ] || p.typ, car = [p.znacka, p.model].filter(Boolean).join(' ');
+  const size = mm ? ' width="62mm" height="29mm"' : '';
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 62 29"' + size + ' font-family="Host Grotesk, Helvetica, Arial, sans-serif">'
+    + '<rect width="62" height="29" fill="#fff"/>'
+    + '<g transform="translate(2 2) scale(' + s.toFixed(5) + ')" fill="#243B33"><path d="' + q.d + '"/></g>'
+    + '<path d="M29.4 3.2l2.2 1.3-2.2 1.3z" fill="#42795B"/>'
+    + '<text x="32.4" y="5.3" font-size="2.4" fill="#52665E">Green Parts · pas dílu</text>'
+    + '<text x="29.4" y="12.8" font-size="5.6" fill="#243B33" letter-spacing="-.1">' + esc(p.id) + '</text>'
+    + '<text x="29.4" y="17.6" font-size="2.7" fill="#243B33">' + esc(name.length > 24 ? name.slice(0, 23) + '…' : name) + '</text>'
+    + '<text x="29.4" y="20.9" font-size="2.7" fill="#52665E">' + esc(car.length > 24 ? car.slice(0, 23) + '…' : car) + '</text>'
+    + '<text x="29.4" y="24.6" font-size="2.7" fill="#243B33">OE ' + esc(p.oe) + '</text>'
+    + '<text x="29.4" y="27.4" font-size="2.2" fill="#52665E">greenparts.cz/pas</text>'
+    + '</svg>';
+}
+function draft() {
+  return { id: id6(db.next), typ: $('typ').value, znacka: $('znacka').value.trim() || 'Značka', model: $('model').value.trim() || 'Model', oe: $('oe').value.trim() || '— — —' };
+}
+let shown = null;
+function preview(p, title) {
+  shown = p;
+  $('paper').innerHTML = labelSVG(p);
+  $('pvUrl').textContent = BASE + p.id;
+  $('pvT').textContent = title || 'Náhled štítku · 62 × 29 mm';
+}
+
+/* ---- úroveň podle dílu ---- */
+function lvlRule() {
+  const np = NOPAINT.includes($('typ').value.split('_')[0]);
+  document.querySelectorAll('#lvls input').forEach(i => { if (i.value !== 'original') { i.disabled = np; if (np && i.checked) document.querySelector('#lvls input[value=original]').checked = true; } });
+  $('lvlHint').textContent = np ? 'Světla, masky a lišty se nelakují, proto jen Original.' : '';
+}
+['typ', 'znacka', 'model', 'oe'].forEach(k => $(k).addEventListener('input', () => { lvlRule(); preview(draft()); }));
+$('typ').addEventListener('change', () => { lvlRule(); preview(draft()); });
+
+/* ---- foto: zmenšit, ať se vejde do úložiště ---- */
+let foto = '';
+$('foto').addEventListener('change', e => {
+  const f = e.target.files[0]; foto = ''; if (!f) return;
+  const img = new Image(), r = new FileReader();
+  r.onload = () => { img.onload = () => { const k = Math.min(1, 640 / img.width), c = document.createElement('canvas'); c.width = img.width * k; c.height = img.height * k; c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); foto = c.toDataURL('image/jpeg', .72); }; img.src = r.result; };
+  r.readAsDataURL(f);
+});
+
+/* ---- příjem ---- */
+$('f').addEventListener('submit', e => {
+  e.preventDefault();
+  const p = { id: id6(db.next++), typ: $('typ').value, znacka: $('znacka').value.trim(), model: $('model').value.trim(), roky: $('roky').value.trim(), oe: $('oe').value.trim(), vin: $('vin').value.trim().toUpperCase(),
+    lvl: document.querySelector('#lvls input:checked').value, pozn: $('pozn').value.trim(), foto, log: [{ s: 'prijato', at: stamp(), n: $('pozn').value.trim() }] };
+  db.parts.unshift(p); save(); render();
+  preview(p, 'Štítek pro ' + p.id + ' · 62 × 29 mm');
+  $('pvMsg').textContent = 'Díl je v evidenci. Štítek nalepte na díl i na krabici.';
+  justSaved = true; $('f').reset(); foto = ''; lvlRule();
+});
+let justSaved = false;
+$('f').addEventListener('reset', () => setTimeout(() => { lvlRule(); if (justSaved) { justSaved = false; return; } preview(draft()); $('pvMsg').textContent = ''; }));
+
+/* ---- sklad ---- */
+function render() {
+  const q = $('q').value.trim().toLowerCase(), fs = $('fs').value;
+  const list = db.parts.filter(p => (!fs || cur(p) === fs) && (!q || [p.id, p.oe, p.znacka, p.model, TYPES[p.typ]].join(' ').toLowerCase().includes(q)));
+  $('rows').innerHTML = list.map(p => '<tr data-id="' + esc(p.id) + '" tabindex="0"><td class="id">' + esc(p.id) + '</td><td>' + esc(TYPES[p.typ] || p.typ) + '</td><td>' + esc(p.znacka + ' ' + p.model) + '</td><td class="id">' + esc(p.oe) + '</td><td>' + LVL[p.lvl] + '</td><td><span class="st ' + cur(p) + '">' + ST[cur(p)] + '</span></td></tr>').join('')
+    || '<tr><td colspan="6" style="color:var(--muted)">Nic nenalezeno.</td></tr>';
+}
+$('q').addEventListener('input', render); $('fs').addEventListener('change', render);
+let open = null;
+function detail(id) {
+  const p = db.parts.find(x => x.id === id); if (!p) return; open = p;
+  $('dId').textContent = p.id;
+  $('dSub').textContent = (TYPES[p.typ] || p.typ) + ' · ' + p.znacka + ' ' + p.model + ' · OE ' + p.oe + ' · ' + LVL[p.lvl];
+  $('dLabel').innerHTML = labelSVG(p);
+  $('dImg').hidden = !p.foto; if (p.foto) $('dImg').src = p.foto;
+  $('dTl').innerHTML = p.log.map(l => '<li><b>' + ST[l.s] + '</b><small>' + fmt(l.at) + (l.n ? ' · ' + esc(l.n) : '') + '</small></li>').join('');
+  const nx = FLOW[cur(p)].filter(s => !(s === 'renovace' && p.lvl === 'original'));
+  $('dNext').innerHTML = nx.length ? nx.map(s => '<button class="btn' + (s === 'vyrazeno' ? '' : ' pri') + '" type="button" data-s="' + s + '">' + ST[s] + '</button>').join('') : '<span style="color:var(--muted)">Konečný stav. Pas i štítek zůstávají platné napořád.</span>';
+  $('dNote').value = '';
+  $('dPass').href = PASS + p.id;
+  if (!$('dlg').open) $('dlg').showModal();
+}
+$('rows').addEventListener('click', e => { const tr = e.target.closest('tr[data-id]'); if (tr) detail(tr.dataset.id); });
+$('rows').addEventListener('keydown', e => { const tr = e.target.closest('tr[data-id]'); if (tr && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); detail(tr.dataset.id); } });
+$('dNext').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (!b || !open) return; open.log.push({ s: b.dataset.s, at: stamp(), n: $('dNote').value.trim() }); save(); render(); detail(open.id); });
+$('dX').addEventListener('click', () => $('dlg').close());
+$('dlg').addEventListener('click', e => { if (e.target === $('dlg')) $('dlg').close(); });
+
+/* ---- export pro web ---- */
+function webJSON() {
+  const at = (p, s) => { const l = p.log.find(x => x.s === s); return l ? l.at.split(' ')[0] : null; };
+  const dily = db.parts.filter(p => !['prijato', 'kontrola', 'vyrazeno'].includes(cur(p))).map(p => ({
+    grp: p.id, typ: p.typ, znacka: p.znacka, model: p.model, roky: p.roky, oe: p.oe,
+    stav: p.lvl === 'original' ? 'excellent' : p.lvl === 'paint' ? 'renovated' : 'fit',
+    renovace: at(p, 'renovace'), povrch: NOPAINT.includes(p.typ.split('_')[0]) ? null : p.lvl === 'paint' ? 'primer' : p.lvl === 'fit' ? 'painted' : 'original',
+    kontrola: at(p, 'kontrola'), skladem: cur(p) === 'skladem', prodano: cur(p) === 'prodano', foto: { pred: [], po: [] } }));
+  return JSON.stringify({ ukazka: true, dily }, null, 1);
+}
+let dl = null;
+if (window.claude && claude.use) claude.use('downloads').then(d => { dl = d; }).catch(() => {});
+async function file(name, data, msgEl) {
+  if (!dl) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type: name.endsWith('.svg') ? 'image/svg+xml' : 'application/json' })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); msgEl.textContent = 'Staženo: ' + name; return; }
+  try { await dl.save({ filename: name, data }); msgEl.textContent = 'Uloženo: ' + name; } catch (e) { msgEl.textContent = 'Stažení se nepovedlo nebo bylo zrušeno.'; }
+}
+async function copy(text, msgEl, ok) { try { await navigator.clipboard.writeText(text); msgEl.textContent = ok; } catch (e) { msgEl.textContent = 'Kopírování prohlížeč nepovolil.'; } }
+$('exp').addEventListener('click', () => file('dily.json', webJSON(), $('expMsg')));
+$('cpJson').addEventListener('click', () => copy(webJSON(), $('expMsg'), 'JSON je ve schránce.'));
+$('dlLabel').addEventListener('click', () => shown && file('stitek-' + shown.id + '.svg', labelSVG(shown, true), $('pvMsg')));
+$('cpUrl').addEventListener('click', () => shown && copy(BASE + shown.id, $('pvMsg'), 'Adresa je ve schránce.'));
+$('dDl').addEventListener('click', () => open && file('stitek-' + open.id + '.svg', labelSVG(open, true), $('pvMsg')));
+
+lvlRule(); render(); preview(db.parts[0], 'Štítek pro ' + db.parts[0].id + ' · 62 × 29 mm');
+}
+</script>
+</body>
+</html>
