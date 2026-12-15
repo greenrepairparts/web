@@ -95,7 +95,7 @@
    "oe": "3G0 853 651",
    "stav": "excellent",
    "renovace": null,
-   "povrch": "original",
+   "povrch": null,
    "kontrola": "2026-11-17",
    "skladem": true,
    "foto": {
@@ -180,7 +180,7 @@
    "oe": "86591-G4000",
    "stav": "excellent",
    "renovace": null,
-   "povrch": "original",
+   "povrch": null,
    "kontrola": "2026-11-06",
    "skladem": true,
    "foto": {
@@ -212,9 +212,9 @@
    "model": "Octavia III",
    "roky": "2017–2020",
    "oe": "5E1 941 015",
-   "stav": "renovated",
-   "renovace": "2026-11-12",
-   "povrch": "primer",
+   "stav": "excellent",
+   "renovace": null,
+   "povrch": null,
    "kontrola": "2026-11-13",
    "skladem": true,
    "foto": {
@@ -231,7 +231,7 @@
    "oe": "5G1 941 006",
    "stav": "excellent",
    "renovace": null,
-   "povrch": "original",
+   "povrch": null,
    "kontrola": "2026-11-15",
    "skladem": false,
    "foto": {

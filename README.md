@@ -31,3 +31,5 @@ QR kódy se generují při buildu do `pas/qr/<číslo>.svg` a vedou na `https://
 Pole dílu: `grp` (naše číslo), `typ`, `znacka`, `model`, `roky`, `oe`, `stav` (`renovated` | `excellent`),
 `renovace` (datum ISO nebo `null`), `povrch` (`primer` | `original`), `kontrola` (datum ISO), `skladem` (true/false),
 `foto` (`{"pred": [url], "po": [url]}`, prázdné = zástupná ilustrace „Fotografie doplníme“).
+
+Světla, masky a lišty (`light_*`, `grille_*`, `trim_*`) se nelakují: vždy `stav: "excellent"` (Original), `renovace: null`, `povrch: null` (řádek Povrch se v pasu nezobrazí).

@@ -358,7 +358,7 @@
         row(P.pp_oe, '<span class="ppass__mono">' + pe(p.oe) + '</span>'),
         row(P.pp_state, '<span class="pill pill--' + pe(p.stav) + '">' + pe(P.states[p.stav] || p.stav) + '</span>'),
         row(P.pp_reno, reno ? '<span class="ppass__stack">' + pe(fmt(p.renovace)) + '<small>' + pe(P.pp_reno_steps) + '</small></span>' : pe(P.pp_reno_none)),
-        row(P.pp_surface, pe(p.povrch === 'primer' ? P.pp_surf_primer : P.pp_surf_original)),
+        p.povrch ? row(P.pp_surface, pe(p.povrch === 'primer' ? P.pp_surf_primer : P.pp_surf_original)) : '',
         row(P.pp_qc, '<span class="card__ok" aria-hidden="true"></span>' + pe(P.pp_qc_ok) + (p.kontrola ? ' · ' + pe(fmt(p.kontrola)) : '')),
         row(P.pp_stock, p.skladem ? '<span class="ppass__in">' + pe(P.pp_in) + '</span>' : pe(P.pp_out))
       ].join('');
