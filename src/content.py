@@ -689,3 +689,7 @@ for _d, _t in ((CS, "Lícování a kompatibilitu ověří servis před lakován�
                (DE, "Passgenauigkeit und Kompatibilität prüft die Werkstatt vor dem Lackieren."),
                (EN, "The garage checks fit and compatibility before painting.")):
     _d["tiers"][1][1] = _d["tiers"][1][1] + " " + _t
+
+CS.update({"lookup_label": "Máte číslo dílu ze štítku?", "lookup_btn": "Zobrazit pas dílu"})
+DE.update({"lookup_label": "Teilenummer vom Etikett?", "lookup_btn": "Teilepass anzeigen"})
+EN.update({"lookup_label": "Have a part number from the label?", "lookup_btn": "View part passport"})

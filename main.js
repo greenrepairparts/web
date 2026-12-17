@@ -375,3 +375,17 @@
 
   if (location.hash === '#poptavka') openDrawer('offer');
 })();
+
+// Vyhledání dílu podle čísla ze štítku
+(function () {
+  var f = document.querySelector('.lookup');
+  if (!f) return;
+  var inp = f.querySelector('input');
+  inp.addEventListener('input', function () { f.classList.remove('is-bad'); });
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var d = inp.value.replace(/^\s*gp[-\s]*/i, '').replace(/\D/g, '');
+    if (!d || d.length > 6) { f.classList.add('is-bad'); inp.focus(); return; }
+    location.href = f.getAttribute('data-pass') + 'GP-' + ('000000' + d).slice(-6);
+  });
+})();
