@@ -14,14 +14,21 @@ export async function saveBlob(pathname, buf, contentType) {
   }
   const { put } = await import('@vercel/blob');
   const opts = { contentType, addRandomSuffix: true, cacheControlMaxAge: 31536000 };
+  if (process.env.GP_BLOB_PRIVATE !== '0') {
+    try {
+      const r = await put(pathname, buf, { ...opts, access: 'private' });
+      return { url: PRIVATE_PREFIX + encodeURIComponent(r.pathname), pathname: r.pathname };
+    } catch (e) { /* veřejné úložiště */ }
+  }
   try {
     const r = await put(pathname, buf, { ...opts, access: 'public' });
     return { url: r.url, pathname: r.pathname };
   } catch (e) {
     // úložiště založené jako soukromé: fotky pak posílá /api/foto
-    if (!/access|private|public/i.test(String(e && e.message))) throw e;
-    const r = await put(pathname, buf, { ...opts, access: 'private' });
-    return { url: PRIVATE_PREFIX + encodeURIComponent(r.pathname), pathname: r.pathname };
+    try {
+      const r = await put(pathname, buf, { ...opts, access: 'private' });
+      return { url: PRIVATE_PREFIX + encodeURIComponent(r.pathname), pathname: r.pathname };
+    } catch (e2) { throw e; }
   }
 }
 
