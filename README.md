@@ -33,3 +33,16 @@ Pole dílu: `grp` (naše číslo), `typ`, `znacka`, `model`, `roky`, `oe`, `stav
 `foto` (`{"pred": [url], "po": [url]}`, prázdné = zástupná ilustrace „Fotografie doplníme“).
 
 Světla, masky a lišty (`light_*`, `grille_*`, `trim_*`) se nelakují: vždy `stav: "excellent"` (Original), `renovace: null`, `povrch: null` (řádek Povrch se v pasu nezobrazí).
+
+## Sklad a databáze (/prijem)
+
+- `/prijem/` je mobilní aplikace skladu: přihlášení jedním heslem, sken QR štítku, nový díl, fotky před/po, stavy s historií, štítek 62 × 29 mm.
+- API běží jako Vercel Functions ve složce `api/` (soubory s `_` na začátku nejsou adresy).
+- Data: Neon Postgres (proměnná `DATABASE_URL`, nastaví ji Vercel při připojení databáze). Tabulky se založí samy při prvním dotazu.
+- Fotky: Vercel Blob (`BLOB_READ_WRITE_TOKEN`). Telefon je před nahráním zmenší na 1600 px.
+- Heslo: proměnná `GP_HESLO` ve Vercelu. Po změně hesla je potřeba nové nasazení.
+- Katalog a pas čtou `/api/dily`. Dokud databáze není připojená (odpověď 503), ukazují ukázková data z `data/dily.json`.
+- Veřejně: v katalogu díly ve stavu renovace / skladem / rezervováno, pas navíc i kontrola a prodáno. Přijaté a vyřazené díly nejsou vidět.
+- Čísla: předtištěné štítky mají vlastní řady, aplikace přiděluje čísla od GP-010000.
+- Typy dílů jsou ve dvou místech: `src/content.py` (web, 3 jazyky) a `prijem/index.html` (sklad). Při přidání typu upravit obě.
+- Lokálně: `npm i` a `node tools/devserver.mjs` (heslo `test`, databáze PGlite přes `GP_DEV_PGLITE=<cesta k @electric-sql/pglite/dist/index.js>`).

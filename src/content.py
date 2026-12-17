@@ -693,3 +693,13 @@ for _d, _t in ((CS, "Lícování a kompatibilitu ověří servis před lakován�
 CS.update({"lookup_label": "Máte číslo dílu ze štítku?", "lookup_btn": "Zobrazit pas dílu"})
 DE.update({"lookup_label": "Teilenummer vom Etikett?", "lookup_btn": "Teilepass anzeigen"})
 EN.update({"lookup_label": "Have a part number from the label?", "lookup_btn": "View part passport"})
+
+CS.update({"pp_reserved": "Rezervováno", "pp_sold": "Prodáno", "pp_reno_now": "Probíhá renovace"})
+DE.update({"pp_reserved": "Reserviert", "pp_sold": "Verkauft", "pp_reno_now": "Aufbereitung läuft"})
+EN.update({"pp_reserved": "Reserved", "pp_sold": "Sold", "pp_reno_now": "Refurbishment in progress"})
+
+# další typy dílů pro příjem
+for _d, _t in ((CS, {"door_fl": "Dveře přední levé", "door_rl": "Dveře zadní levé", "door_rr": "Dveře zadní pravé", "light_rl": "Zadní světlo levé", "light_rr": "Zadní světlo pravé"}),
+               (DE, {"door_fl": "Tür vorn links", "door_rl": "Tür hinten links", "door_rr": "Tür hinten rechts", "light_rl": "Rückleuchte links", "light_rr": "Rückleuchte rechts"}),
+               (EN, {"door_fl": "Front left door", "door_rl": "Rear left door", "door_rr": "Rear right door", "light_rl": "Rear light, left", "light_rr": "Rear light, right"})):
+    _d["types"].update(_t)

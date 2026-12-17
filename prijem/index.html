@@ -2,306 +2,404 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Green Parts – příjem a štítky</title>
-<meta name="claude:search" content="Prototyp skladové aplikace Green Parts: příjem použitého karosářského dílu do evidence, přidělení identifikačního čísla, náhled a stažení štítku s QR kódem na digitální pas dílu a sklad s historií stavů. Zelená firemní paleta, štítek 62 × 29 mm, export dat pro web.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Green Parts – sklad</title>
 <meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#243B33">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>@font-face{font-family:"Host Grotesk";src:url(/fonts/host-grotesk-latin-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}@font-face{font-family:"Host Grotesk";src:url(/fonts/host-grotesk-latin-ext-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+0100-02BA}</style>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#F5F8F6,#14201b);--card:light-dark(#fff,#1c2a24);--ink:light-dark(#243B33,#e8f2ec);--muted:light-dark(#52665E,#a6b8af);--line:light-dark(#d5e2da,#2e4038);--green:#42795B;--mint:#B7E2C2;--dark:#243B33;--soft:light-dark(#EDF8F0,#1f3229)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#F3F7F4;--card:#fff;--ink:#243B33;--muted:#5A6E66;--line:#D5E2DA;--green:#42795B;--mint:#B7E2C2;--soft:#EDF8F0;--red:#A3472F;--r:10px}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Host Grotesk",system-ui,sans-serif;overflow-x:clip}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Host Grotesk",system-ui,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
 h1,h2,h3{font-weight:400;margin:0;letter-spacing:-.02em}
 button,input,select,textarea{font:inherit;color:inherit}
-.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
-.btn{min-height:44px;padding:0 18px;border-radius:6px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+a{color:var(--green)}
+[hidden]{display:none!important}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:8px;border:1px solid var(--line);background:var(--card);cursor:pointer;text-decoration:none;color:var(--ink);font-size:16px;-webkit-tap-highlight-color:transparent}
+.btn:active{transform:translateY(1px)}
 .btn.pri{background:var(--green);border-color:var(--green);color:#fff}
-.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--green);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.btn.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.big{min-height:64px;font-size:18px;width:100%}
+.btn.sm{min-height:40px;padding:0 14px;font-size:15px}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--muted)}
+.btn.danger{color:var(--red)}
+.btn[disabled]{opacity:.5;pointer-events:none}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+input,select,textarea{min-height:48px;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);width:100%}
+textarea{min-height:84px;resize:vertical}
+label.f{display:grid;gap:6px;font-size:14px;color:var(--muted)}
+label.f input,label.f select,label.f textarea{color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.sec{margin-top:16px}
+.sec>h2{font-size:15px;color:var(--muted);margin:0 0 8px;display:flex;gap:8px;align-items:baseline}
+.pill{display:inline-block;font-size:13px;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--ink);white-space:nowrap}
+.pill.prijato{background:#EAEFEC}.pill.kontrola{background:#FFF1CF}.pill.renovace{background:#E1ECF8}.pill.skladem{background:var(--mint)}.pill.rezervovano{background:#EFE3F5}.pill.prodano{background:var(--ink);color:#fff}.pill.vyrazeno{background:#F3E1DC;color:#7A3524}
+.mono{font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.muted{color:var(--muted)}
+.msg{font-size:14px;color:var(--muted);min-height:1.4em;margin:8px 0 0}
+.msg.err{color:var(--red)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+header{background:var(--ink);color:#fff;position:sticky;top:0;z-index:20;padding-top:env(safe-area-inset-top)}
+header .wrap{display:flex;align-items:center;gap:12px;min-height:56px}
+header img{height:24px;display:block}
+header .t{font-size:15px;color:#cfe6d6;padding-left:12px;border-left:1px solid #4d6a5d}
+header .sp{margin-left:auto}
+header button{background:none;border:0;color:#cfe6d6;font-size:14px;cursor:pointer;min-height:44px;padding:0 4px}
+
+.login{max-width:380px;margin:12vh auto 0;padding:0 16px}
+.login h1{font-size:30px;margin-bottom:6px}
+.login form{display:grid;gap:12px;margin-top:20px}
+
+.home{padding-block:16px 40px}
+.go{display:grid;gap:10px}
+.idbox{display:flex;align-items:stretch;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.idbox:focus-within{border-color:var(--green)}
+.idbox span{display:flex;align-items:center;padding-left:14px;color:var(--muted);font-size:18px}
+.idbox input{border:0;border-radius:0;padding-left:4px;font-size:18px;min-height:56px}
+.idbox input:focus-visible{outline:0}
+.idbox button{border:0;border-radius:0;min-height:56px}
+.tools{display:flex;gap:8px 12px;margin:24px 0 10px;flex-wrap:wrap;align-items:center}
+.tools h2{font-size:24px;margin-right:auto}
+.tools input{max-width:340px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 16px 10px;margin:0 -16px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:14px;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip b{font-weight:400;opacity:.6;margin-left:5px}
+.list{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+.item{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);text-decoration:none;color:inherit}
+.item:hover{border-color:var(--green)}
+.th{width:56px;height:56px;border-radius:6px;background:var(--soft) center/cover no-repeat;display:grid;place-items:center;color:var(--muted);font-size:11px;text-align:center;line-height:1.1}
+.item .i{display:block;font-size:13px;color:var(--muted)}
+.item .n{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .c{display:block;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.empty{padding:28px 16px;text-align:center;color:var(--muted)}
+
+.part{padding-block:8px 120px}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--muted);text-decoration:none;font-size:15px}
+.ph{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.ph h1{font-size:32px;line-height:1.1}
+.ph p{margin:4px 0 0;color:var(--muted)}
+.new{background:var(--soft);border:1px dashed var(--green);border-radius:var(--r);padding:12px 14px;font-size:15px;margin:16px 0 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.full{grid-column:1/-1}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.seg label{position:relative;display:grid;place-items:center;min-height:48px;border:1px solid var(--line);border-radius:8px;background:var(--card);cursor:pointer;font-size:14px;text-align:center;padding:4px;line-height:1.15}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label:has(input:checked){border-color:var(--green);background:var(--soft);box-shadow:inset 0 0 0 1px var(--green)}
+.seg label:has(input:focus-visible){outline:2px solid var(--green);outline-offset:2px}
+.seg label:has(input:disabled){opacity:.4;cursor:not-allowed}
+.hint{font-size:13px;color:var(--muted);margin:6px 0 0}
+.savebar{position:fixed;left:0;right:0;bottom:0;z-index:15;background:rgba(243,247,244,.96);backdrop-filter:blur(6px);border-top:1px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
+.savebar .wrap{display:flex;gap:12px;align-items:center}
+.savebar .btn{flex:0 0 auto;min-width:150px}
+.next{display:flex;gap:8px;flex-wrap:wrap}
+.next .btn{flex:1 1 140px}
+.tl{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px}
+.tl li{position:relative;padding-left:22px;font-size:15px}
+.tl li::before{content:"";position:absolute;left:0;top:6px;width:10px;height:10px;border-radius:50%;background:var(--green)}
+.tl li:not(:last-child)::after{content:"";position:absolute;left:4px;top:18px;bottom:-14px;width:2px;background:var(--line)}
+.tl li:not(:first-child)::before{background:var(--line)}
+.tl small{display:block;color:var(--muted);font-size:13px}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.ph-i{position:relative;aspect-ratio:1;border-radius:8px;overflow:hidden;background:var(--soft)}
+.ph-i img{width:100%;height:100%;object-fit:cover;display:block}
+.ph-i button{position:absolute;top:4px;right:4px;width:32px;height:32px;border-radius:50%;border:0;background:rgba(36,59,51,.78);color:#fff;font-size:18px;line-height:1;cursor:pointer}
+.ph-add{position:relative;aspect-ratio:1;border:1.5px dashed var(--green);border-radius:8px;display:grid;place-items:center;align-content:center;gap:2px;color:var(--green);cursor:pointer;background:var(--card);text-align:center;font-size:14px;padding:6px}
+.ph-add b{font-size:28px;font-weight:400;line-height:1}
+.ph-add input{position:absolute;opacity:0;width:1px;height:1px}
+.ph-add:has(input:focus-visible){outline:2px solid var(--green);outline-offset:2px}
+.pgroup+.pgroup{margin-top:16px}
+.pgroup h3{font-size:14px;color:var(--muted);margin:0 0 8px}
+.paper{background:#fff;border:1px solid var(--line);border-radius:4px;aspect-ratio:62/29;max-width:420px;overflow:hidden}
+.paper svg{display:block;width:100%;height:100%}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+
+.scan{position:fixed;inset:0;z-index:50;background:#000;display:flex;flex-direction:column}
+.scan video{flex:1;width:100%;object-fit:cover;min-height:0}
+.scan .frame{position:absolute;left:50%;top:42%;width:min(68vw,300px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:16px;box-shadow:0 0 0 100vmax rgba(0,0,0,.45);outline:3px solid var(--mint)}
+.scan .bar{position:absolute;left:0;right:0;bottom:0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));display:grid;gap:10px;text-align:center;color:#fff}
+.scan .bar p{margin:0;font-size:15px}
+@media(max-width:520px){.grid2{grid-template-columns:1fr}.ph h1{font-size:28px}.tools input{max-width:none}}
+@media(min-width:760px){.go{grid-template-columns:1.2fr 1fr}.go .wide{grid-column:1/-1}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
+<header><div class="wrap"><a href="#/" aria-label="Sklad"><img src="/prijem/logo-bila.svg" alt="Green Parts"></a><span class="t">Sklad</span><span class="sp"></span><button type="button" id="out" hidden>Odhlásit</button></div></header>
 
-<style>
-header{background:var(--dark);color:#fff}
-header .wrap{display:flex;align-items:center;gap:20px;min-height:72px;flex-wrap:wrap;padding-block:12px}
-header img{height:30px;display:block}
-header .t{font-size:17px;color:#cfe6d6}
-header .note{margin-left:auto;font-size:13px;color:#a9c7b4}
-</style>
-<header><div class="wrap"><img src="data:image/svg+xml;base64,PHN2ZyByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkdyZWVuIFBhcnRzIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNzUuMiA1NS40Ij48ZGVmcz48c3R5bGU+IC5jbHMtMSB7IGZpbGw6ICM0Mjc5NWI7IH0gLmNscy0yIHsgZmlsbDogI2ZmZjsgfSAuY2xzLTMgeyBmaWxsOiAjMjQzYjMzOyB9IC5jbHMtNCB7IGZpbGw6ICNiN2UyYzI7IH0gPC9zdHlsZT48L2RlZnM+PGNpcmNsZSBjbGFzcz0iY2xzLTMiIGN4PSIyNy43IiBjeT0iMjcuNyIgcj0iMjcuNyIvPiA8Zz4gPHBhdGggY2xhc3M9ImNscy0yIiBkPSJNNDIuMjgsMjUuNjVjLS45MS02LjQ3LTYuMDYtMTEuNjItMTIuNTMtMTIuNTNsLjkxLTYuNDNjOS4zMiwxLjMxLDE2Ljc0LDguNzQsMTguMDUsMTguMDVMNDIuMjgsMjUuNjVaIi8+IDxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTMwLjY2LDQ4LjcxbC0uOTEtNi40M2M2LjQ3LS45MSwxMS42Mi02LjA2LDEyLjUzLTEyLjUzbDYuNDMuOTFDNDcuNCwzOS45OCwzOS45OCw0Ny40LDMwLjY2LDQ4LjcxWiIvPiA8cGF0aCBjbGFzcz0iY2xzLTIiIGQ9Ik0yNC43NCw0OC43MWMtOS4zMS0xLjMxLTE2Ljc0LTguNzMtMTguMDUtMTguMDVsNi40My0uOTFjLjkxLDYuNDcsNi4wNiwxMS42MiwxMi41MywxMi41M0wyNC43NCw0OC43MVoiLz4gPHBhdGggY2xhc3M9ImNscy00IiBkPSJNMTMuMTIsMjUuNjVsLTYuNDMtLjkxYzEuMzEtOS4zMSw4Ljc0LTE2Ljc0LDE4LjA1LTE4LjA1bC45MSw2LjQzQzE5LjE4LDE0LjAzLDE0LjAzLDE5LjE4LDEzLjEyLDI1LjY1WiIvPiA8L2c+PGcgZmlsbD0iI2ZmZiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjEuNCAxMy41KSBzY2FsZSgxLjYpIHRyYW5zbGF0ZSgtNjEuNCAwKSI+PHBhdGggZD0iTTY0LjYyLDE2LjMxcTEuOTEsMS4wOCw0LjU5LDEuMDgsMi4yNCwwLDMuOTQtLjk1dDIuNjgtMi44MS45Ny00LjU3di0xLjFoLTcuNTZ2Mi4wNmg0LjkycS0uMDUsMi4zOC0xLjM3LDMuNy0xLjMyLDEuMzItMy42LDEuMzItMS44LDAtMy4xMS0uNzUtMS4zMS0uNzQtMi0yLjEyLS43LTEuMzgtLjctMy4zLDAtMi4wMi42Ny0zLjQ0LjY3LTEuNDMsMS45NC0yLjIxLDEuMjYtLjc4LDIuOTgtLjc4LDEuNzYsMCwyLjg2Ljc1LDEuMS43NiwxLjQ2LDIuMDhoM3EtLjU1LTIuNDctMi40Ny0zLjg3UTcxLjkuMDEsNjguOTcuMDFxLTIuNTQsMC00LjQsMS4xMi0xLjg2LDEuMTEtMi44NywzLjExLTEuMDEsMS45OS0xLjAxLDQuNiwwLDIuNTIsMS4wMSw0LjQ2UTYyLjcxLDE1LjIzLDY0LjYyLDE2LjMxWiIvPjxwYXRoIGQ9Ik04MS4zNiwxMS42OHEwLTEuNDQuMy0yLjM4dC44Ny0xLjM4LDEuNC0uNDRoMS45MnYtMi4zOGgtMS42NnEtLjk2LDAtMS42OC41Mi0uNzIuNTEtMS4xNSwxLjQydi0xLjg0aC0yLjY0djExLjloMi42NFYxMS42OFoiLz48cGF0aCBkPSJNODkuMDMsMTYuNjFxMS4zNS43OCwzLjEzLjc4LDEuNDQsMCwyLjU1LS41MnQxLjg4LTEuNDEsMS4wNi0yLjAzaC0yLjY2cS0uMzQuODEtMS4wNiwxLjI5LS43Mi40OS0xLjc3LjQ4LS45NCwwLTEuNzItLjQzLS43OC0uNDMtMS4yNi0xLjI4Yy0uMjctLjQ5LS40Mi0xLjA2LS40Ni0xLjcyaDkuMjJxLjA1LS4zMy4wNS0uNjF2LS41MnEwLTEuNi0uNzItMi45LS43Mi0xLjMtMi4wMy0yLjA2LTEuMzEtLjc3LTMuMDYtLjc3LTEuOCwwLTMuMTcuNzktMS4zNi43OS0yLjEzLDIuMjItLjc3LDEuNDMtLjc3LDMuMjgsMCwxLjg0Ljc4LDMuMjRRODcuNjcsMTUuODMsODkuMDMsMTYuNjFaTTg5LjE4LDguNzFxLjQ4LS44LDEuMjctMS4yMi44LS40MiwxLjczLS40MiwxLjMsMCwyLjIuNzkuOS43OS45NywyLjE0aC02LjU5Qzg4LjgzLDkuNSw4OC45Nyw5LjA3LDg5LjE4LDguNzFaIi8+PHBhdGggZD0iTTEwMi4zOSwxNi42MXExLjM2Ljc4LDMuMTMuNzgsMS40NCwwLDIuNTYtLjUydDEuODctMS40MSwxLjA3LTIuMDNoLTIuNjZxLS4zNC44MS0xLjA2LDEuMjktLjcyLjQ5LTEuNzguNDgtLjkzLDAtMS43MS0uNDMtLjc4LS40My0xLjI2LTEuMjhjLS4yNy0uNDktLjQyLTEuMDYtLjQ2LTEuNzJoOS4yMnEuMDUtLjMzLjA1LS42MXYtLjUycTAtMS42LS43Mi0yLjktLjcyLTEuMy0yLjAzLTIuMDYtMS4zMS0uNzctMy4wNi0uNzctMS44LDAtMy4xNy43OS0xLjM3Ljc5LTIuMTMsMi4yMi0uNzcsMS40My0uNzcsMy4yOCwwLDEuODQuNzgsMy4yNFExMDEuMDQsMTUuODMsMTAyLjM5LDE2LjYxWk0xMDIuNTUsOC43MXEuNDgtLjgsMS4yNy0xLjIyLjc5LS40MiwxLjczLS40MiwxLjMsMCwyLjIuNzkuOS43OS45NywyLjE0aC02LjU5QzEwMi4yLDkuNSwxMDIuMzMsOS4wNywxMDIuNTUsOC43MVoiLz48cGF0aCBkPSJNMTI0LjY1LDE3LjF2LTYuODJxMC0yLjY2LTEuMjItNC4wMnQtMy40MS0xLjM1cS0xLjMyLDAtMi4zNS41OS0xLjAzLjU4LTEuNjMsMS41OXYtMS44OWgtMi42NHYxMS45aDIuNjR2LTYuMTRxMC0xLjgzLjkxLTIuODEuOTEtLjk5LDIuMy0uOTksMS4zOSwwLDIuMDguODYuNjguODUuNjgsMi41M3Y2LjU1SDEyNC42NVoiLz48cGF0aCBkPSJNMTI4LjUgNS4yTDEzNi41IDkuMkwxMjguNSAxMy4yWiIgZmlsbD0iI0I3RTJDMiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDgwIC0zOCkiPjxwYXRoIGQ9Ik03MC42MSwzOC45NnEtMS4zLS42Ni0zLjI5LS42NmgtNS45NXYxNi44aDIuNjR2LTYuNzJoMy4zMXEyLjAxLDAsMy4zMS0uNjh0MS45Mi0xLjg0LjYyLTIuNS0uNjMtMi42VDcwLjYxLDM4Ljk2Wk02OS43Miw0NS40NXEtLjc3Ljc3LTIuNTUuNzdoLTMuMTZ2LTUuNzZoMy4xNnExLjc4LDAsMi41NS43Ny43Ni43Ny43NywyLjEzUTcwLjQ5LDQ0LjY4LDY5LjcyLDQ1LjQ1WiIvPjxwYXRoIGQ9Ik04NS4wNCw1Mi43NHEtLjI1LS4xMS0uMzYtLjUydC0uMTEtMS4zMnYtMy4xMnEwLTIuMjgtMS40LTMuNTgtMS40LTEuMjktNC0xLjI5LTEuMjksMC0yLjQuNDMtMS4xLjQzLTEuODMsMS4yOC0uNzQuODYtLjg4LDIuMTVoMi41NXEuMTktLjk2LjkxLTEuMzQuNzItLjM4LDEuNjUtLjM5LDEuMjUsMCwyLjAxLjY4Ljc1LjY3Ljc1LDIuMDZ2LjU1cS0uNS0uMTctMS4yOS0uMzItLjc5LS4xNi0xLjgtLjE2LTIuMjMsMC0zLjYsMS4wMy0xLjM3LDEuMDQtMS4zNywyLjkzLDAsLjk2LjQ5LDEuNzguNDkuODIsMS40NywxLjMxLjk3LjQ5LDIuMzYuNDksMS40MiwwLDIuNC0uNi45OC0uNiwxLjU2LTEuNDkuMzEsMS4wOCwxLjEyLDEuNDQuOC4zNiwyLC4zNmguNTh2LTIuMjZoLS4xMlE4NS4yOSw1Mi44NCw4NS4wNCw1Mi43NFpNODEuMzIsNTEuN3EtLjM5Ljc0LTEuMDQsMS4xOC0uNjUuNDUtMS41Ni40NC0xLjAzLDAtMS42MS0uNDgtLjU4LS40Ny0uNTgtMS4yMiwwLS44Ni42NS0xLjM5LjY1LS41MywxLjkyLS41My43NSwwLDEuNDcuMTQuNzIuMTUsMS4yNC4yOVE4MS43Miw1MC45Nyw4MS4zMiw1MS43WiIvPjxwYXRoIGQ9Ik05MS42MSw0My42MnEtLjcyLjUxLTEuMTYsMS40MnYtMS44NGgtMi42NHYxMS45aDIuNjR2LTUuNDJxMC0xLjQ0LjMtMi4zOHQuODgtMS4zOCwxLjM5LS40NGgxLjkydi0yLjM4aC0xLjY2UTkyLjMyLDQzLjEsOTEuNjEsNDMuNjJaIi8+PHBhdGggZD0iTTEwMC42Myw0MC4xNWgtMi42NHYzLjA1aC0yLjA0djIuMjNoMi4wNHY2LjI0cTAsMS40Mi4zOCwyLjE2dDEuMTUsMS4wMSwxLjg4LjI2aDIuM3YtMi4yNmgtMS40NHEtLjY3LDAtMS4wMi0uMDljLS4yMy0uMDYtLjM5LS4yMS0uNDgtLjQycy0uMTMtLjU2LS4xMy0xLjAydi01Ljg4aDMuMTl2LTIuMjNoLTMuMTlWNDAuMTVaIi8+PHBhdGggZD0iTTExMy43OCw0OXEtLjU1LS4zNi0xLjItLjU2dC0xLjI3LS4yOHEtLjI3LS4wNC0uNjQtLjEtLjM3LS4wNi0uNzItLjEyLS4zNC0uMDYtLjYxLS4xMS0xLjc1LS4zMS0xLjc1LTEuNDIsMC0uNi41OC0xLjAxLjU3LS40LDEuNTYtLjQuOTMsMCwxLjYuNC42Ny40MS43NSwxLjI4aDIuNTlxLS4xOS0xLjg4LTEuNS0yLjgyLTEuMzEtLjk1LTMuNDQtLjk1LTIuMTYsMC0zLjM0LDEuMDctMS4xOCwxLjA2LTEuMTgsMi42MiwwLDEuMDkuNTEsMS43OS41LjcxLDEuMywxLjEyLjgxLjQxLDEuNzIuNTcuNDEuMS45Ni4xOC41NS4wOS45Ni4xNiwxLjA2LjE3LDEuNDUuNDYuNC4yOC40Ljg0LDAsLjY3LS42MSwxLjEyLS42MS40Ni0xLjc0LjQ2LTEuMTUsMC0xLjkyLS41My0uNzctLjUyLS45NC0xLjQxaC0yLjcxcS4yMSwxLjkyLDEuNzIsMi45NywxLjQ5LDEuMDYsMy43NSwxLjA2LDEuNTYsMCwyLjY3LS41MSwxLjEtLjUsMS42OS0xLjM4LjU5LS44Ny41OC0yLjAyLDAtLjkyLS4zMy0xLjUyUTExNC4zMyw0OS4zNywxMTMuNzgsNDlaIi8+PC9nPjwvZz48L3N2Zz4K" alt="Green Parts"><span class="t">Příjem dílů a štítky</span><span class="note">Prototyp · data se ukládají jen v tomto prohlížeči · <a href="/" style="color:inherit">greenparts.cz</a></span></div></header>
+<main id="app"></main>
 
-<style>
-.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;padding-block:32px 8px}
-.top h1{font-size:clamp(30px,3.4vw,44px);line-height:1.05}
-.lead{color:var(--muted);margin:10px 0 24px;max-width:36em}
-form{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
-label{display:grid;gap:6px;font-size:14px;color:var(--muted)}
-.w{grid-column:1/-1}
-input,select,textarea{min-height:44px;font-size:16px;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);width:100%}
-textarea{min-height:76px;resize:vertical}
-.lvls{display:flex;gap:8px;flex-wrap:wrap}
-.lvls label{display:flex;align-items:center;gap:8px;padding:0 14px;min-height:44px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);cursor:pointer}
-.lvls input{width:auto;min-height:0}
-.lvls label:has(input:checked){border-color:var(--green);background:var(--soft)}
-.lvls label:has(input:disabled){opacity:.45;cursor:not-allowed}
-.hint{font-size:13px;color:var(--muted);grid-column:1/-1;margin:-4px 0 0}
-.acts{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
-.prev{background:var(--dark);border-radius:10px;padding:28px;color:#fff;display:flex;flex-direction:column;gap:18px;align-self:start;position:sticky;top:16px}
-.prev h2{font-size:15px;color:#cfe6d6}
-.paper{background:#fff;border-radius:4px;box-shadow:0 12px 40px rgba(0,0,0,.35);aspect-ratio:62/29;width:100%;overflow:hidden}
-.paper svg{display:block;width:100%;height:100%}
-.prev p{margin:0;font-size:14px;color:#b9d3c2}
-.prev .row{display:flex;gap:10px;flex-wrap:wrap}
-.prev .btn{background:transparent;color:#fff;border-color:#4d6a5d}
-.url{font-size:14px;color:var(--mint);word-break:break-all}
-@media(max-width:900px){.top{grid-template-columns:1fr}.prev{position:static;order:-1}}
-@media(max-width:520px){form{grid-template-columns:1fr}}
-</style>
-<section class="wrap top">
-  <div>
-    <h1>Nový díl do evidence</h1>
-    <p class="lead">Technik vyplní díl při příjmu. Systém přidělí číslo, které se už nikdy nezmění, a vytvoří štítek s QR kódem na digitální pas.</p>
-    <form id="f" autocomplete="off">
-      <label class="w">Díl<select id="typ" required></select></label>
-      <label>Značka<input id="znacka" list="brands" required placeholder="např. Škoda"></label>
-      <label>Model<input id="model" required placeholder="např. Octavia III"></label>
-      <label>Roky výroby<input id="roky" placeholder="2017–2020"></label>
-      <label>OE číslo<input id="oe" required placeholder="5E0 807 221"></label>
-      <label class="w">VIN dárcovského vozu (nepovinné)<input id="vin" maxlength="17" placeholder="17 znaků"></label>
-      <div class="w"><span style="font-size:14px;color:var(--muted)">Úroveň</span>
-        <div class="lvls" id="lvls" style="margin-top:6px">
-          <label><input type="radio" name="lvl" value="original" checked>Original</label>
-          <label><input type="radio" name="lvl" value="paint">Ready to Paint</label>
-          <label><input type="radio" name="lvl" value="fit">Ready to Fit</label>
-        </div>
-      </div>
-      <p class="hint" id="lvlHint"></p>
-      <label class="w">Fotka při příjmu<input id="foto" type="file" accept="image/*"></label>
-      <label class="w">Poznámka technika<textarea id="pozn" placeholder="Škrábance na spodní hraně, úchyty celé."></textarea></label>
-      <div class="acts"><button class="btn pri" type="submit">Přijmout díl a vytvořit štítek</button><button class="btn" type="reset">Vymazat</button></div>
-    </form>
-  </div>
-  <aside class="prev" aria-live="polite">
-    <h2 id="pvT">Náhled štítku · 62 × 29 mm</h2>
-    <div class="paper" id="paper"></div>
-    <p>QR kód vede na trvalou adresu pasu. Štítek se nepřetiskuje, ani když se díl renovuje nebo prodá.</p>
-    <div class="url" id="pvUrl"></div>
-    <div class="row"><button class="btn" type="button" id="dlLabel">Stáhnout štítek (SVG)</button><button class="btn" type="button" id="cpUrl">Kopírovat adresu</button></div>
-    <p id="pvMsg"></p>
-  </aside>
-</section>
-
-<style>
-.stock{padding-block:40px 64px}
-.stock .bar{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin-bottom:16px}
-.stock h2{font-size:clamp(26px,2.6vw,34px);margin-right:auto}
-.stock .bar input,.stock .bar select{width:auto;min-width:180px}
-.tbl{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
-table{width:100%;border-collapse:collapse;font-size:15px}
-th{font-weight:400;font-size:13px;color:var(--muted);text-align:left;padding:12px 14px;border-bottom:1px solid var(--line)}
-td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
-tbody tr{cursor:pointer}tbody tr:hover{background:var(--soft)}
-tbody tr:last-child td{border-bottom:0}
-.id{font-variant-numeric:tabular-nums;white-space:nowrap}
-.st{display:inline-block;font-size:13px;padding:3px 9px;border-radius:3px;background:var(--soft);white-space:nowrap}
-.st.skladem{background:var(--mint);color:var(--dark)}.st.prodano{background:var(--dark);color:#fff}.st.vyrazeno{background:#e8dede;color:#6b3a3a}
-.sample{font-size:13px;color:var(--muted);margin-top:10px}
-.foot{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--muted)}}
-</style>
-<section class="wrap stock">
-  <div class="bar">
-    <h2>Sklad</h2>
-    <input id="q" type="search" placeholder="Hledat číslo, OE, model…" aria-label="Hledat">
-    <select id="fs" aria-label="Stav"><option value="">Všechny stavy</option></select>
-  </div>
-  <div class="tbl"><table class="stack"><thead><tr><th>Číslo</th><th>Díl</th><th>Vůz</th><th>OE číslo</th><th>Úroveň</th><th>Stav</th></tr></thead><tbody id="rows"></tbody></table></div>
-  <p class="sample">Tři díly na začátku jsou ukázkové.</p>
-  <div class="foot"><button class="btn" type="button" id="exp">Exportovat pro web (dily.json)</button><button class="btn" type="button" id="cpJson">Kopírovat JSON</button><span id="expMsg" style="align-self:center;font-size:14px;color:var(--muted)"></span></div>
-</section>
-
-<style>
-dialog{border:0;padding:0;border-radius:12px;width:min(640px,calc(100% - 24px));background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.3)}
-dialog::backdrop{background:rgba(20,32,27,.55)}
-.dh{padding:24px 24px 0;display:flex;justify-content:space-between;gap:12px;align-items:start}
-.dh h3{font-size:30px}.dh p{margin:4px 0 0;color:var(--muted)}
-.db{padding:20px 24px 24px;display:grid;gap:20px}
-.dimg{width:100%;max-height:240px;object-fit:cover;border-radius:6px}
-.tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--line);display:grid;gap:14px}
-.tl li{position:relative;padding-left:18px}
-.tl li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--green);border:2px solid var(--card)}
-.tl b{font-weight:500}.tl small{display:block;color:var(--muted);font-size:13px}
-.next{display:flex;gap:8px;flex-wrap:wrap}
-.x{background:none;border:0;font-size:26px;line-height:1;cursor:pointer;color:var(--muted);min-width:44px;min-height:44px}
-.paper.sm{max-width:360px;box-shadow:none;border:1px solid var(--line)}
-</style>
-<dialog id="dlg"><div class="dh"><div><h3 id="dId"></h3><p id="dSub"></p></div><button class="x" type="button" id="dX" aria-label="Zavřít">×</button></div>
-<div class="db"><div class="paper sm" id="dLabel"></div><img class="dimg" id="dImg" alt="" hidden><div><h4 style="font-weight:400;margin:0 0 12px">Historie dílu</h4><ol class="tl" id="dTl"></ol></div>
-<div><h4 style="font-weight:400;margin:0 0 10px">Další krok</h4><div class="next" id="dNext"></div><input id="dNote" placeholder="Poznámka ke kroku (nepovinné)" style="margin-top:10px"></div>
-<div class="row" style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" id="dPass" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none;color:inherit">Otevřít pas na webu</a><button class="btn" type="button" id="dDl">Stáhnout štítek</button></div></div></dialog>
+<div class="scan" id="scan" hidden><video id="vid" playsinline muted></video><div class="frame" aria-hidden="true"></div>
+<div class="bar"><p id="scanMsg">Namiřte na QR kód na štítku</p><button class="btn" type="button" id="scanX">Zrušit</button></div></div>
 
 <datalist id="brands"></datalist>
-
-<script src="/prijem/qrcode.js"></script>
+<script src="/qrcode.js"></script>
 <script>
 {
-const TYPES = {"bumper_front": "Kryt předního nárazníku", "bumper_rear": "Kryt zadního nárazníku", "wing_fl": "Blatník přední levý", "wing_fr": "Blatník přední pravý", "bonnet": "Kapota", "grille": "Maska chladiče", "door_fr": "Dveře přední pravé", "light_fl": "Světlomet přední levý", "light_fr": "Světlomet přední pravý", "trim": "Lišta", "tailgate": "Páté dveře", "mirror_l": "Zrcátko levé", "mirror_r": "Zrcátko pravé"};
-TYPES.door_fl = 'Dveře přední levé';
-const NOPAINT = ['light','grille','trim'];
-const BRANDS = ['Alfa Romeo','Audi','BMW','BYD','Cupra','Fiat','Ford','Hyundai','Iveco','Land Rover','Mercedes-Benz','Opel','Peugeot','Porsche','Renault','Škoda','Subaru','Tesla','Toyota','Volkswagen','Volvo','Citroën','Kia','Seat'];
+const TYPES = {
+  'Nárazníky': {bumper_front:'Kryt předního nárazníku', bumper_rear:'Kryt zadního nárazníku'},
+  'Blatníky': {wing_fl:'Blatník přední levý', wing_fr:'Blatník přední pravý'},
+  'Kapoty a páté dveře': {bonnet:'Kapota', tailgate:'Páté dveře'},
+  'Dveře': {door_fl:'Dveře přední levé', door_fr:'Dveře přední pravé', door_rl:'Dveře zadní levé', door_rr:'Dveře zadní pravé'},
+  'Světla': {light_fl:'Světlomet přední levý', light_fr:'Světlomet přední pravý', light_rl:'Zadní světlo levé', light_rr:'Zadní světlo pravé'},
+  'Ostatní': {grille:'Maska chladiče', trim:'Lišta', mirror_l:'Zrcátko levé', mirror_r:'Zrcátko pravé'}
+};
+const TYPE = Object.assign({}, ...Object.values(TYPES));
+const NOPAINT = ['light', 'grille', 'trim'];
+const BRANDS = ['Škoda','Volkswagen','Audi','Seat','Cupra','BMW','Mercedes-Benz','Toyota','Hyundai','Kia','Ford','Opel','Peugeot','Citroën','Renault','Dacia','Volvo','Mazda','Nissan','Fiat','Alfa Romeo','Land Rover','Porsche','Tesla','BYD','Subaru','Iveco'];
 const LVL = {original:'Original', paint:'Ready to Paint', fit:'Ready to Fit'};
 const ST = {prijato:'Přijato', kontrola:'Kontrola', renovace:'Renovace', skladem:'Skladem', rezervovano:'Rezervováno', prodano:'Prodáno', vyrazeno:'Vyřazeno'};
-const FLOW = {prijato:['kontrola','vyrazeno'], kontrola:['renovace','skladem','vyrazeno'], renovace:['skladem','vyrazeno'], skladem:['rezervovano','prodano'], rezervovano:['prodano','skladem'], prodano:[], vyrazeno:[]};
+const FLOW = {prijato:['kontrola','vyrazeno'], kontrola:['renovace','skladem','vyrazeno'], renovace:['skladem','vyrazeno'], skladem:['rezervovano','prodano','renovace'], rezervovano:['prodano','skladem'], prodano:['skladem'], vyrazeno:['prijato']};
 const BASE = 'https://www.greenparts.cz/pas/';
-const PASS = '/pas/';
-const KEY = 'gp-sklad-v2';
+const app = document.getElementById('app');
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); };
-const stamp = () => { const d = new Date(); return today() + ' ' + String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0'); };
-const fmt = s => { const [d, t] = s.split(' '); const [y, m, dd] = d.split('-'); return +dd + '. ' + +m + '. ' + y + (t ? ' ' + t : ''); };
-const id6 = n => 'GP-' + String(n).padStart(6, '0');
+const normId = v => { const d = String(v || '').trim().replace(/^gp[-\s]*/i, '').replace(/\D/g, ''); return d && d.length <= 6 ? 'GP-' + d.padStart(6, '0') : null; };
+const when = s => { const d = new Date(s); return d.toLocaleDateString('cs-CZ', {day:'numeric', month:'numeric', year:'numeric'}) + ' ' + d.toLocaleTimeString('cs-CZ', {hour:'2-digit', minute:'2-digit'}); };
+const car = p => [p.znacka, p.model].filter(Boolean).join(' ');
 
-let db = { next: 4, parts: [] };
-try { const s = localStorage.getItem(KEY); if (s) db = JSON.parse(s); } catch (e) {}
-if (!db.parts.length) {
-  db = { next: 26, parts: [
-    { id: id6(12), typ:'bumper_front', znacka:'Škoda', model:'Octavia III', roky:'2017–2020', oe:'5E0 807 221', vin:'', lvl:'paint', pozn:'Škrábance na spodní hraně.', foto:'',
-      log: [{s:'prijato', at:'2026-10-30 08:12', n:'Výkup od partnerského servisu'}, {s:'kontrola', at:'2026-10-30 10:40', n:'Úchyty celé, opravitelné'}, {s:'renovace', at:'2026-11-02 14:05', n:'Přebroušeno, tmel, plnič'}, {s:'skladem', at:'2026-11-03 09:30', n:'Regál B3'}] },
-    { id: id6(24), typ:'light_fl', znacka:'Škoda', model:'Octavia III', roky:'2017–2020', oe:'5E1 941 015', vin:'', lvl:'original', pozn:'', foto:'',
-      log: [{s:'prijato', at:'2026-11-13 09:02', n:''}, {s:'kontrola', at:'2026-11-13 11:15', n:'Bez prasklin, úchyty v pořádku'}, {s:'skladem', at:'2026-11-13 11:20', n:'Regál D1'}] },
-    { id: id6(15), typ:'bonnet', znacka:'Škoda', model:'Kodiaq', roky:'2017–2023', oe:'565 823 031', vin:'', lvl:'paint', pozn:'Promáčklina u přední hrany.', foto:'',
-      log: [{s:'prijato', at:'2026-11-09 13:30', n:''}, {s:'kontrola', at:'2026-11-09 15:10', n:'Opravitelné'}, {s:'renovace', at:'2026-11-11 10:00', n:'Probíhá'}] }
-  ]};
+async function api(path, opt = {}) {
+  const r = await fetch('/api/' + path, Object.assign({ credentials: 'same-origin' }, opt));
+  let d = {}; try { d = await r.json(); } catch (e) {}
+  if (r.status === 401 && path !== 'login') { showLogin('Přihlaste se znovu.'); throw new Error('Přihlaste se znovu.'); }
+  if (!r.ok) throw new Error(d.error || 'Chyba spojení (' + r.status + ').');
+  return d;
 }
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) { $('pvMsg').textContent = 'Úložiště prohlížeče je plné nebo nedostupné, data se neuloží.'; } };
-const cur = p => p.log[p.log.length - 1].s;
+const post = (path, body) => api(path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
 
-$('typ').innerHTML = Object.entries(TYPES).map(([k, v]) => '<option value="' + k + '">' + esc(v) + '</option>').join('');
-$('brands').innerHTML = BRANDS.map(b => '<option value="' + esc(b) + '">').join('');
-$('fs').innerHTML += Object.entries(ST).map(([k, v]) => '<option value="' + k + '">' + v + '</option>').join('');
+/* ---------- přihlášení ---------- */
+let ready = null;
+function showLogin(msg) {
+  $('out').hidden = true;
+  const miss = ready ? [!ready.db && 'databáze (Neon)', !ready.fotky && 'úložiště fotek (Blob)', !ready.heslo && 'heslo (proměnná GP_HESLO)'].filter(Boolean) : [];
+  app.innerHTML = '<div class="login"><h1>Sklad Green Parts</h1><p class="muted">Příjem dílů, fotky a stavy. Celý tým má jedno společné heslo.</p>'
+    + (miss.length ? '<p class="new">Ve Vercelu ještě chybí: ' + esc(miss.join(', ')) + '.</p>' : '')
+    + '<form id="lf"><label class="f">Heslo<input id="pw" type="password" autocomplete="current-password" required></label><button class="btn pri big" type="submit">Přihlásit</button><p class="msg err" id="lm">' + esc(msg || '') + '</p></form></div>';
+  $('lf').addEventListener('submit', async e => {
+    e.preventDefault();
+    const b = e.target.querySelector('button'); b.disabled = true; $('lm').textContent = '';
+    try { await post('login', { heslo: $('pw').value }); route(); }
+    catch (err) { $('lm').textContent = err.message; b.disabled = false; }
+  });
+  setTimeout(() => $('pw') && $('pw').focus(), 50);
+}
+$('out').addEventListener('click', async () => { await api('login', { method: 'DELETE' }).catch(() => {}); location.hash = '#/'; showLogin(); });
 
-/* ---- štítek ---- */
-function qrPath(text) {
-  const q = qrcode(0, 'M'); q.addData(text); q.make();
+/* ---------- domů: sken, číslo, sklad ---------- */
+let all = [], filter = '', query = '';
+async function home() {
+  app.innerHTML = '<section class="wrap home"><div class="go">'
+    + '<button class="btn pri big" type="button" id="scanB">Naskenovat štítek</button>'
+    + '<form class="idbox" id="idf"><span class="mono">GP-</span><input class="mono" id="idIn" inputmode="numeric" autocomplete="off" placeholder="číslo ze štítku" aria-label="Číslo dílu"><button class="btn dark" type="submit">Otevřít</button></form>'
+    + '<button class="btn wide" type="button" id="newB">Díl bez štítku: přidělit nové číslo</button></div>'
+    + '<p class="msg err" id="hm"></p>'
+    + '<div class="tools"><h2>Sklad</h2><input id="q" type="search" placeholder="Hledat číslo, OE, model…" aria-label="Hledat"></div>'
+    + '<div class="chips" id="chips"></div><div class="list" id="list"><p class="empty">Načítám…</p></div></section>';
+  $('scanB').addEventListener('click', scan);
+  $('idf').addEventListener('submit', e => { e.preventDefault(); const id = normId($('idIn').value); if (id) location.hash = '#/' + id; else $('hm').textContent = 'Zadejte číslo ze štítku, třeba 123.'; });
+  $('newB').addEventListener('click', async e => {
+    e.currentTarget.disabled = true;
+    try { const d = await post('dil', { akce: 'nove-cislo' }); location.hash = '#/' + d.id; }
+    catch (err) { $('hm').textContent = err.message; $('newB').disabled = false; }
+  });
+  $('q').value = query;
+  $('q').addEventListener('input', () => { query = $('q').value; renderList(); });
+  try { all = (await api('dily?admin=1')).dily; renderList(); }
+  catch (err) { $('list').innerHTML = ''; $('hm').textContent = err.message; }
+}
+function renderList() {
+  const cnt = s => all.filter(p => !s || p.status === s).length;
+  $('chips').innerHTML = [['', 'Vše'], ...Object.entries(ST)].filter(([k]) => !k || cnt(k) || filter === k).map(([k, v]) => '<button class="chip" type="button" data-f="' + k + '" aria-pressed="' + (filter === k) + '">' + v + '<b>' + cnt(k) + '</b></button>').join('');
+  document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => { filter = c.dataset.f; renderList(); }));
+  const q = query.trim().toLowerCase();
+  const list = all.filter(p => (!filter || p.status === filter) && (!q || [p.id, p.oe, p.znacka, p.model, TYPE[p.typ]].join(' ').toLowerCase().includes(q)));
+  $('list').innerHTML = list.map(p => '<a class="item" href="#/' + esc(p.id) + '">'
+    + '<span class="th"' + (p.foto ? ' style="background-image:url(\'' + esc(p.foto) + '\')"' : '') + '>' + (p.foto ? '' : 'bez<br>fotky') + '</span>'
+    + '<span><span class="i mono">' + esc(p.id) + '</span><span class="n">' + esc(TYPE[p.typ] || 'Nevyplněný díl') + '</span><span class="c">' + esc(car(p) || '—') + '</span></span>'
+    + '<span class="pill ' + p.status + '">' + ST[p.status] + '</span></a>').join('')
+    || '<p class="empty">' + (all.length ? 'Nic nenalezeno.' : 'Sklad je zatím prázdný. Naskenujte štítek prvního dílu.') + '</p>';
+}
+
+/* ---------- skener QR ---------- */
+let stream = null, scanning = false;
+async function scan() {
+  const box = $('scan'), vid = $('vid'), msg = $('scanMsg');
+  msg.textContent = 'Namiřte na QR kód na štítku';
+  box.hidden = false;
+  try { stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: { ideal: 1280 } }, audio: false }); }
+  catch (e) { msg.textContent = 'Kameru se nepodařilo spustit. Povolte ji v prohlížeči, nebo zadejte číslo ručně.'; return; }
+  vid.srcObject = stream; await vid.play().catch(() => {});
+  scanning = true;
+  let detect;
+  if ('BarcodeDetector' in window && (await BarcodeDetector.getSupportedFormats().catch(() => [])).includes('qr_code')) {
+    const bd = new BarcodeDetector({ formats: ['qr_code'] });
+    detect = async () => { const r = await bd.detect(vid); return r[0] && r[0].rawValue; };
+  } else {
+    if (!window.jsQR) await new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/prijem/jsqr.js'; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+    const c = document.createElement('canvas'), x = c.getContext('2d', { willReadFrequently: true });
+    detect = async () => {
+      const w = vid.videoWidth, h = vid.videoHeight; if (!w) return null;
+      const k = Math.min(1, 720 / Math.max(w, h)); c.width = Math.round(w * k); c.height = Math.round(h * k);
+      x.drawImage(vid, 0, 0, c.width, c.height);
+      const r = jsQR(x.getImageData(0, 0, c.width, c.height).data, c.width, c.height, { inversionAttempts: 'dontInvert' });
+      return r && r.data;
+    };
+  }
+  while (scanning) {
+    let text = null; try { text = await detect(); } catch (e) {}
+    if (text) {
+      const m = String(text).match(/GP-?\s*(\d{1,6})/i);
+      const id = m && normId(m[1]);
+      if (id) { if (navigator.vibrate) navigator.vibrate(60); stopScan(); location.hash = '#/' + id; return; }
+      msg.textContent = 'Tohle není štítek Green Parts.';
+    }
+    await new Promise(r => setTimeout(r, 140));
+  }
+}
+function stopScan() { scanning = false; if (stream) stream.getTracks().forEach(t => t.stop()); stream = null; $('scan').hidden = true; }
+$('scanX').addEventListener('click', stopScan);
+
+/* ---------- štítek 62 × 29 mm ---------- */
+function labelSVG(p, mm) {
+  const q = qrcode(0, 'M'); q.addData(BASE + p.id); q.make();
   const n = q.getModuleCount(); let d = '';
   for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) d += 'M' + c + ' ' + r + 'h1v1h-1z';
-  return { n, d };
-}
-function labelSVG(p, mm) {
-  const url = BASE + p.id, q = qrPath(url), s = 25 / q.n;
-  const name = TYPES[p.typ] || p.typ, car = [p.znacka, p.model].filter(Boolean).join(' ');
-  const size = mm ? ' width="62mm" height="29mm"' : '';
-  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 62 29"' + size + ' font-family="Host Grotesk, Helvetica, Arial, sans-serif">'
-    + '<rect width="62" height="29" fill="#fff"/>'
-    + '<g transform="translate(2 2) scale(' + s.toFixed(5) + ')" fill="#243B33"><path d="' + q.d + '"/></g>'
-    + '<path d="M29.4 3.2l2.2 1.3-2.2 1.3z" fill="#42795B"/>'
-    + '<text x="32.4" y="5.3" font-size="2.4" fill="#52665E">Green Parts · pas dílu</text>'
+  const cut = s => (s.length > 24 ? s.slice(0, 23) + '…' : s);
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 62 29"' + (mm ? ' width="62mm" height="29mm"' : '') + ' font-family="Host Grotesk, Helvetica, Arial, sans-serif">'
+    + '<rect width="62" height="29" fill="#fff"/><g transform="translate(2 2) scale(' + (25 / n).toFixed(5) + ')" fill="#243B33"><path d="' + d + '"/></g>'
+    + '<path d="M29.4 3.2l2.2 1.3-2.2 1.3z" fill="#42795B"/><text x="32.4" y="5.3" font-size="2.4" fill="#52665E">Green Parts · pas dílu</text>'
     + '<text x="29.4" y="12.8" font-size="5.6" fill="#243B33" letter-spacing="-.1">' + esc(p.id) + '</text>'
-    + '<text x="29.4" y="17.6" font-size="2.7" fill="#243B33">' + esc(name.length > 24 ? name.slice(0, 23) + '…' : name) + '</text>'
-    + '<text x="29.4" y="20.9" font-size="2.7" fill="#52665E">' + esc(car.length > 24 ? car.slice(0, 23) + '…' : car) + '</text>'
-    + '<text x="29.4" y="24.6" font-size="2.7" fill="#243B33">OE ' + esc(p.oe) + '</text>'
-    + '<text x="29.4" y="27.4" font-size="2.2" fill="#52665E">greenparts.cz/pas</text>'
-    + '</svg>';
-}
-function draft() {
-  return { id: id6(db.next), typ: $('typ').value, znacka: $('znacka').value.trim() || 'Značka', model: $('model').value.trim() || 'Model', oe: $('oe').value.trim() || '— — —' };
-}
-let shown = null;
-function preview(p, title) {
-  shown = p;
-  $('paper').innerHTML = labelSVG(p);
-  $('pvUrl').textContent = BASE + p.id;
-  $('pvT').textContent = title || 'Náhled štítku · 62 × 29 mm';
+    + '<text x="29.4" y="17.6" font-size="2.7" fill="#243B33">' + esc(cut(TYPE[p.typ] || '')) + '</text>'
+    + '<text x="29.4" y="20.9" font-size="2.7" fill="#52665E">' + esc(cut(car(p))) + '</text>'
+    + (p.oe ? '<text x="29.4" y="24.6" font-size="2.7" fill="#243B33">OE ' + esc(p.oe) + '</text>' : '')
+    + '<text x="29.4" y="27.4" font-size="2.2" fill="#52665E">greenparts.cz/pas</text></svg>';
 }
 
-/* ---- úroveň podle dílu ---- */
-function lvlRule() {
-  const np = NOPAINT.includes($('typ').value.split('_')[0]);
-  document.querySelectorAll('#lvls input').forEach(i => { if (i.value !== 'original') { i.disabled = np; if (np && i.checked) document.querySelector('#lvls input[value=original]').checked = true; } });
-  $('lvlHint').textContent = np ? 'Světla, masky a lišty se nelakují, proto jen Original.' : '';
+/* ---------- fotky: zmenšit v telefonu, pak nahrát ---------- */
+function shrink(file) {
+  return new Promise((ok, no) => {
+    const img = new Image(), u = URL.createObjectURL(file);
+    img.onload = () => {
+      const k = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
+      c.toBlob(b => (b ? ok(b) : no(new Error('Fotku se nepodařilo zpracovat.'))), 'image/jpeg', 0.82);
+    };
+    img.onerror = () => { URL.revokeObjectURL(u); no(new Error('Tenhle formát fotky prohlížeč neumí otevřít.')); };
+    img.src = u;
+  });
 }
-['typ', 'znacka', 'model', 'oe'].forEach(k => $(k).addEventListener('input', () => { lvlRule(); preview(draft()); }));
-$('typ').addEventListener('change', () => { lvlRule(); preview(draft()); });
 
-/* ---- foto: zmenšit, ať se vejde do úložiště ---- */
-let foto = '';
-$('foto').addEventListener('change', e => {
-  const f = e.target.files[0]; foto = ''; if (!f) return;
-  const img = new Image(), r = new FileReader();
-  r.onload = () => { img.onload = () => { const k = Math.min(1, 640 / img.width), c = document.createElement('canvas'); c.width = img.width * k; c.height = img.height * k; c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); foto = c.toDataURL('image/jpeg', .72); }; img.src = r.result; };
-  r.readAsDataURL(f);
-});
-
-/* ---- příjem ---- */
-$('f').addEventListener('submit', e => {
-  e.preventDefault();
-  const p = { id: id6(db.next++), typ: $('typ').value, znacka: $('znacka').value.trim(), model: $('model').value.trim(), roky: $('roky').value.trim(), oe: $('oe').value.trim(), vin: $('vin').value.trim().toUpperCase(),
-    lvl: document.querySelector('#lvls input:checked').value, pozn: $('pozn').value.trim(), foto, log: [{ s: 'prijato', at: stamp(), n: $('pozn').value.trim() }] };
-  db.parts.unshift(p); save(); render();
-  preview(p, 'Štítek pro ' + p.id + ' · 62 × 29 mm');
-  $('pvMsg').textContent = 'Díl je v evidenci. Štítek nalepte na díl i na krabici.';
-  justSaved = true; $('f').reset(); foto = ''; lvlRule();
-});
-let justSaved = false;
-$('f').addEventListener('reset', () => setTimeout(() => { lvlRule(); if (justSaved) { justSaved = false; return; } preview(draft()); $('pvMsg').textContent = ''; }));
-
-/* ---- sklad ---- */
-function render() {
-  const q = $('q').value.trim().toLowerCase(), fs = $('fs').value;
-  const list = db.parts.filter(p => (!fs || cur(p) === fs) && (!q || [p.id, p.oe, p.znacka, p.model, TYPES[p.typ]].join(' ').toLowerCase().includes(q)));
-  $('rows').innerHTML = list.map(p => '<tr data-id="' + esc(p.id) + '" tabindex="0"><td class="id">' + esc(p.id) + '</td><td>' + esc(TYPES[p.typ] || p.typ) + '</td><td>' + esc(p.znacka + ' ' + p.model) + '</td><td class="id">' + esc(p.oe) + '</td><td>' + LVL[p.lvl] + '</td><td><span class="st ' + cur(p) + '">' + ST[cur(p)] + '</span></td></tr>').join('')
-    || '<tr><td colspan="6" style="color:var(--muted)">Nic nenalezeno.</td></tr>';
+/* ---------- detail dílu ---------- */
+let cur = null;
+async function part(id, note) {
+  if (!cur || cur.id !== id) app.innerHTML = '<section class="wrap part"><a class="back" href="#/">‹ Sklad</a><p class="empty">Načítám ' + esc(id) + '…</p></section>';
+  let d; try { d = await api('dily?admin=1&id=' + id); } catch (err) { const e = app.querySelector('.empty') || app; e.textContent = err.message; return; }
+  cur = { id, dil: d.dil, fotky: d.fotky || [], historie: d.historie || [] };
+  drawPart(note);
 }
-$('q').addEventListener('input', render); $('fs').addEventListener('change', render);
-let open = null;
-function detail(id) {
-  const p = db.parts.find(x => x.id === id); if (!p) return; open = p;
-  $('dId').textContent = p.id;
-  $('dSub').textContent = (TYPES[p.typ] || p.typ) + ' · ' + p.znacka + ' ' + p.model + ' · OE ' + p.oe + ' · ' + LVL[p.lvl];
-  $('dLabel').innerHTML = labelSVG(p);
-  $('dImg').hidden = !p.foto; if (p.foto) $('dImg').src = p.foto;
-  $('dTl').innerHTML = p.log.map(l => '<li><b>' + ST[l.s] + '</b><small>' + fmt(l.at) + (l.n ? ' · ' + esc(l.n) : '') + '</small></li>').join('');
-  const nx = FLOW[cur(p)].filter(s => !(s === 'renovace' && p.lvl === 'original'));
-  $('dNext').innerHTML = nx.length ? nx.map(s => '<button class="btn' + (s === 'vyrazeno' ? '' : ' pri') + '" type="button" data-s="' + s + '">' + ST[s] + '</button>').join('') : '<span style="color:var(--muted)">Konečný stav. Pas i štítek zůstávají platné napořád.</span>';
-  $('dNote').value = '';
-  $('dPass').href = PASS + p.id;
-  if (!$('dlg').open) $('dlg').showModal();
-}
-$('rows').addEventListener('click', e => { const tr = e.target.closest('tr[data-id]'); if (tr) detail(tr.dataset.id); });
-$('rows').addEventListener('keydown', e => { const tr = e.target.closest('tr[data-id]'); if (tr && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); detail(tr.dataset.id); } });
-$('dNext').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (!b || !open) return; open.log.push({ s: b.dataset.s, at: stamp(), n: $('dNote').value.trim() }); save(); render(); detail(open.id); });
-$('dX').addEventListener('click', () => $('dlg').close());
-$('dlg').addEventListener('click', e => { if (e.target === $('dlg')) $('dlg').close(); });
+function drawPart(note) {
+  const { id, dil, fotky, historie } = cur, p = dil || { id, uroven: 'original' }, isNew = !dil, st = dil && dil.status;
+  const opts = Object.entries(TYPES).map(([g, t]) => '<optgroup label="' + esc(g) + '">' + Object.entries(t).map(([k, v]) => '<option value="' + k + '"' + (p.typ === k ? ' selected' : '') + '>' + esc(v) + '</option>').join('') + '</optgroup>').join('');
+  const reno = p.uroven !== 'original';
+  const photoGroup = (druh, title) => '<div class="pgroup"><h3>' + title + '</h3><div class="photos">'
+    + fotky.filter(f => f.druh === druh).map(f => '<div class="ph-i"><a href="' + esc(f.url) + '" target="_blank" rel="noopener"><img src="' + esc(f.url) + '" alt="" loading="lazy"></a><button type="button" data-del="' + f.id + '" aria-label="Smazat fotku">×</button></div>').join('')
+    + '<label class="ph-add"><b>+</b>Vyfotit<input type="file" accept="image/*" multiple data-druh="' + druh + '"></label></div></div>';
+  const nx = st ? FLOW[st].filter(s => !(s === 'renovace' && p.uroven === 'original')) : [];
 
-/* ---- export pro web ---- */
-function webJSON() {
-  const at = (p, s) => { const l = p.log.find(x => x.s === s); return l ? l.at.split(' ')[0] : null; };
-  const dily = db.parts.filter(p => !['prijato', 'kontrola', 'vyrazeno'].includes(cur(p))).map(p => ({
-    grp: p.id, typ: p.typ, znacka: p.znacka, model: p.model, roky: p.roky, oe: p.oe,
-    stav: p.lvl === 'original' ? 'excellent' : p.lvl === 'paint' ? 'renovated' : 'fit',
-    renovace: at(p, 'renovace'), povrch: NOPAINT.includes(p.typ.split('_')[0]) ? null : p.lvl === 'paint' ? 'primer' : p.lvl === 'fit' ? 'painted' : 'original',
-    kontrola: at(p, 'kontrola'), skladem: cur(p) === 'skladem', prodano: cur(p) === 'prodano', foto: { pred: [], po: [] } }));
-  return JSON.stringify({ ukazka: true, dily }, null, 1);
-}
-let dl = null;
-if (window.claude && claude.use) claude.use('downloads').then(d => { dl = d; }).catch(() => {});
-async function file(name, data, msgEl) {
-  if (!dl) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type: name.endsWith('.svg') ? 'image/svg+xml' : 'application/json' })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); msgEl.textContent = 'Staženo: ' + name; return; }
-  try { await dl.save({ filename: name, data }); msgEl.textContent = 'Uloženo: ' + name; } catch (e) { msgEl.textContent = 'Stažení se nepovedlo nebo bylo zrušeno.'; }
-}
-async function copy(text, msgEl, ok) { try { await navigator.clipboard.writeText(text); msgEl.textContent = ok; } catch (e) { msgEl.textContent = 'Kopírování prohlížeč nepovolil.'; } }
-$('exp').addEventListener('click', () => file('dily.json', webJSON(), $('expMsg')));
-$('cpJson').addEventListener('click', () => copy(webJSON(), $('expMsg'), 'JSON je ve schránce.'));
-$('dlLabel').addEventListener('click', () => shown && file('stitek-' + shown.id + '.svg', labelSVG(shown, true), $('pvMsg')));
-$('cpUrl').addEventListener('click', () => shown && copy(BASE + shown.id, $('pvMsg'), 'Adresa je ve schránce.'));
-$('dDl').addEventListener('click', () => open && file('stitek-' + open.id + '.svg', labelSVG(open, true), $('pvMsg')));
+  app.innerHTML = '<section class="wrap part"><a class="back" href="#/">‹ Sklad</a>'
+    + '<div class="ph"><div><h1 class="mono">' + esc(id) + '</h1><p>' + esc(isNew ? 'Nový díl' : [TYPE[p.typ] || 'Nevyplněný díl', car(p)].filter(Boolean).join(' · ')) + '</p></div>' + (st ? '<span class="pill ' + st + '" style="margin-top:10px">' + ST[st] + '</span>' : '') + '</div>'
+    + (isNew ? '<p class="new">Tohle číslo ještě není v evidenci. Vyplňte díl a uložte, pak půjdou přidat fotky.</p>' : '')
+    + (!isNew ? '<div class="sec"><h2>Stav</h2><div class="card"><div class="next">' + nx.map((s, i) => '<button class="btn' + (s === 'vyrazeno' ? ' danger' : i === 0 ? ' pri' : '') + '" type="button" data-s="' + s + '">' + (s === 'vyrazeno' ? 'Vyřadit' : ST[s]) + '</button>').join('') + '</div>'
+      + '<input id="sNote" placeholder="Poznámka ke kroku, třeba regál B3" style="margin-top:10px" aria-label="Poznámka ke kroku"><p class="msg" id="stm">' + esc(note || '') + '</p>'
+      + '<ol class="tl">' + historie.slice().reverse().map(h => '<li><b style="font-weight:500">' + ST[h.status] + '</b><small>' + when(h.at) + (h.pozn ? ' · ' + esc(h.pozn) : '') + '</small></li>').join('') + '</ol></div></div>'
+      + '<div class="sec"><h2>Fotky <span>' + fotky.length + '</span></h2><div class="card">' + photoGroup('pred', reno ? 'Před renovací' : 'Při výkupu') + photoGroup('po', reno ? 'Po renovaci' : 'Po kontrole') + '<p class="msg" id="pm"></p></div></div>' : '')
+    + '<form class="sec" id="pf" autocomplete="off"><h2>Údaje dílu</h2><div class="card grid2">'
+      + '<label class="f full">Díl<select name="typ" required><option value="">Vyberte díl</option>' + opts + '</select></label>'
+      + '<label class="f">Značka<input name="znacka" list="brands" required value="' + esc(p.znacka) + '" placeholder="Škoda"></label>'
+      + '<label class="f">Model<input name="model" required value="' + esc(p.model) + '" placeholder="Octavia III"></label>'
+      + '<label class="f">Roky výroby<input name="roky" value="' + esc(p.roky) + '" placeholder="2017–2020"></label>'
+      + '<label class="f">OE číslo<input name="oe" value="' + esc(p.oe) + '" placeholder="5E0 807 221" autocapitalize="characters"></label>'
+      + '<div class="full"><span style="font-size:14px;color:var(--muted)">Úroveň</span><div class="seg" style="margin-top:6px">' + Object.entries(LVL).map(([k, v]) => '<label><input type="radio" name="uroven" value="' + k + '"' + (p.uroven === k ? ' checked' : '') + '>' + v + '</label>').join('') + '</div><p class="hint" id="lh"></p></div>'
+      + '<label class="f full">VIN dárcovského vozu (nepovinné)<input name="vin" maxlength="17" value="' + esc(p.vin) + '" autocapitalize="characters"></label>'
+      + '<label class="f full">Poznámka, jen pro nás<textarea name="pozn" placeholder="Škrábance na spodní hraně, úchyty celé.">' + esc(p.pozn) + '</textarea></label>'
+    + '</div></form>'
+    + (!isNew ? '<div class="sec"><h2>Štítek a pas</h2><div class="card"><div class="paper">' + labelSVG(p) + '</div><div class="row"><button class="btn sm" type="button" id="dl">Stáhnout štítek (SVG)</button><a class="btn sm" href="/pas/' + esc(id) + '" target="_blank" rel="noopener">Otevřít pas na webu</a></div>'
+      + '<div class="row"><button class="btn sm ghost danger" type="button" id="rm">Smazat díl z evidence</button></div></div></div>' : '')
+    + '</section><div class="savebar" id="sb"' + (isNew ? '' : ' hidden') + '><div class="wrap"><span class="msg" id="sm" style="margin:0;flex:1"></span><button class="btn pri" type="submit" form="pf" id="sv">' + (isNew ? 'Uložit díl' : 'Uložit změny') + '</button></div></div>';
 
-lvlRule(); render(); preview(db.parts[0], 'Štítek pro ' + db.parts[0].id + ' · 62 × 29 mm');
+  const f = $('pf'), sb = $('sb');
+  const rule = () => {
+    const np = NOPAINT.includes((f.typ.value || '').split('_')[0]);
+    f.querySelectorAll('input[name=uroven]').forEach(i => { if (i.value !== 'original') { i.disabled = np; if (np && i.checked) f.querySelector('input[value=original]').checked = true; } });
+    $('lh').textContent = np ? 'Světla, masky a lišty se nelakují, proto jen Original.' : '';
+  };
+  rule();
+  const dirty = () => { rule(); sb.hidden = false; };
+  f.addEventListener('input', dirty); f.addEventListener('change', dirty);
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    const sv = $('sv'), sm = $('sm'); sv.disabled = true; sm.className = 'msg'; sm.textContent = 'Ukládám…';
+    const body = Object.fromEntries(new FormData(f)); body.id = id;
+    try { await post('dil', body); await part(id, isNew ? 'Díl je v evidenci. Teď přidejte fotky.' : 'Údaje uložené.'); }
+    catch (err) { sm.className = 'msg err'; sm.textContent = err.message; sv.disabled = false; }
+  });
+
+  app.querySelectorAll('[data-s]').forEach(b => b.addEventListener('click', async () => {
+    if (b.dataset.s === 'vyrazeno' && !confirm('Vyřadit ' + id + '? Díl zmizí z katalogu.')) return;
+    b.disabled = true;
+    try { await post('dil', { id, akce: 'stav', status: b.dataset.s, pozn: $('sNote').value }); await part(id, 'Nový stav: ' + ST[b.dataset.s] + '.'); }
+    catch (err) { $('stm').className = 'msg err'; $('stm').textContent = err.message; b.disabled = false; }
+  }));
+
+  app.querySelectorAll('input[type=file]').forEach(inp => inp.addEventListener('change', async () => {
+    const files = [...inp.files], druh = inp.dataset.druh, pm = $('pm');
+    let done = 0, bad = '';
+    for (const file of files) {
+      pm.className = 'msg'; pm.textContent = 'Nahrávám fotku ' + (done + 1) + ' z ' + files.length + '…';
+      try {
+        const blob = await shrink(file);
+        await api('foto?id=' + id + '&druh=' + druh, { method: 'POST', headers: { 'content-type': 'image/jpeg' }, body: blob });
+        done++;
+      } catch (err) { bad = err.message; }
+    }
+    if (done) await part(id);
+    const m = $('pm'); m.className = bad ? 'msg err' : 'msg'; m.textContent = bad || (done === 1 ? 'Fotka nahraná.' : 'Nahráno fotek: ' + done + '.');
+  }));
+  app.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', async () => {
+    if (!confirm('Smazat tuhle fotku?')) return;
+    try { await api('foto?fid=' + b.dataset.del, { method: 'DELETE' }); await part(id); } catch (err) { $('pm').className = 'msg err'; $('pm').textContent = err.message; }
+  }));
+  if ($('dl')) $('dl').addEventListener('click', () => {
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([labelSVG(p, true)], { type: 'image/svg+xml' })); a.download = 'stitek-' + id + '.svg';
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+  if ($('rm')) $('rm').addEventListener('click', async () => {
+    if (!confirm('Opravdu smazat ' + id + ' i s fotkami a historií? Nedá se to vrátit.')) return;
+    try { await api('dil?id=' + id, { method: 'DELETE' }); location.hash = '#/'; } catch (err) { alert(err.message); }
+  });
+}
+
+/* ---------- směrování ---------- */
+$('brands').innerHTML = BRANDS.map(b => '<option value="' + esc(b) + '">').join('');
+async function route() {
+  stopScan();
+  const s = await api('login').catch(() => null);
+  ready = s && s.ready;
+  if (!s || !s.admin) { showLogin(s ? '' : 'Server neodpovídá.'); return; }
+  $('out').hidden = false;
+  const id = normId((location.hash.match(/^#\/(.+)$/) || [])[1]);
+  window.scrollTo(0, 0);
+  cur = null;
+  if (id) part(id); else home();
+}
+addEventListener('hashchange', route);
+route();
 }
 </script>
 </body>

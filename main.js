@@ -1,4 +1,15 @@
 (function () {
+  // Díly: nejdřív z databáze (/api/dily), když ještě není připojená, tak ukázková data.
+  function loadParts(id) {
+    var demo = function () { return fetch('/data/dily.json').then(function (r) { return r.json(); }); };
+    return fetch('/api/dily' + (id ? '?id=' + encodeURIComponent(id) : '')).then(function (r) {
+      if (r.status === 503 || !(r.headers.get('content-type') || '').includes('json')) return demo();
+      if (r.status === 404) return { ukazka: false, dily: [] };
+      if (!r.ok) throw new Error('api');
+      return r.json();
+    }, demo);
+  }
+
   /* ---------- Pásy z trojúhelníčků: „renovace“ zleva doprava ---------- */
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var THEMES = {
@@ -266,7 +277,7 @@
       }).join('');
     }
 
-    fetch('/data/dily.json').then(function (r) { return r.json(); }).then(function (d) {
+    loadParts('').then(function (d) {
       parts = d.dily.map(function (p) {
         p.name = I.types[p.typ] || p.typ;
         p.state = I.states[p.stav] || p.stav;
@@ -330,7 +341,7 @@
     // jazykové odkazy ať vedou na stejný díl
     if (id) document.querySelectorAll('.langs a[hreflang]').forEach(function (a) { a.setAttribute('href', a.getAttribute('href').replace(/pas\/?$/, 'pas/' + id)); });
 
-    fetch('/data/dily.json').then(function (r) { return r.json(); }).then(function (d) {
+    loadParts(id).then(function (d) {
       var p = d.dily.filter(function (x) { return x.grp.toUpperCase() === id; })[0];
       if (!p) { document.getElementById('pp-missing').hidden = false; return; }
       document.getElementById('pp-sample').hidden = !d.ukazka;
@@ -338,7 +349,12 @@
       document.title = p.grp + ' · ' + name + ' – ' + P.pp_page_title;
       document.getElementById('pp-title').textContent = p.grp;
       document.getElementById('pp-name').textContent = name + ' · ' + p.znacka + ' ' + p.model;
-      document.getElementById('pp-qr').innerHTML = '<img src="/pas/qr/' + pe(p.grp) + '.svg" alt="QR ' + pe(p.grp) + '" width="86" height="86">';
+      document.getElementById('pp-qr').innerHTML = window.qrcode ? (function () {
+        var q = qrcode(0, 'M'); q.addData('https://www.greenparts.cz/pas/' + p.grp); q.make();
+        var n = q.getModuleCount(), d = '';
+        for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (q.isDark(r, c)) d += 'M' + c + ' ' + r + 'h1v1h-1z';
+        return '<svg viewBox="-2 -2 ' + (n + 4) + ' ' + (n + 4) + '" width="86" height="86" role="img" aria-label="QR ' + pe(p.grp) + '"><rect x="-2" y="-2" width="' + (n + 4) + '" height="' + (n + 4) + '" fill="#fff"/><path d="' + d + '" fill="#243B33"/></svg>';
+      })() : '<img src="/pas/qr/' + pe(p.grp) + '.svg" alt="QR ' + pe(p.grp) + '" width="86" height="86">';
 
       var foto = p.foto || {}, art = '/dily/' + (ART[cat] || 'narazniky') + '.svg';
       var fig = function (list, label, side) {
@@ -359,8 +375,8 @@
         row(P.pp_state, '<span class="pill pill--' + pe(p.stav) + '">' + pe(P.states[p.stav] || p.stav) + '</span>'),
         row(P.pp_reno, reno ? '<span class="ppass__stack">' + pe(fmt(p.renovace)) + '<small>' + pe(P.pp_reno_steps) + '</small></span>' : pe(P.pp_reno_none)),
         p.povrch ? row(P.pp_surface, pe(p.povrch === 'primer' ? P.pp_surf_primer : P.pp_surf_original)) : '',
-        row(P.pp_qc, '<span class="card__ok" aria-hidden="true"></span>' + pe(P.pp_qc_ok) + (p.kontrola ? ' · ' + pe(fmt(p.kontrola)) : '')),
-        row(P.pp_stock, p.skladem ? '<span class="ppass__in">' + pe(P.pp_in) + '</span>' : pe(P.pp_out))
+        (p.kontrola || d.ukazka) ? row(P.pp_qc, '<span class="card__ok" aria-hidden="true"></span>' + pe(P.pp_qc_ok) + (p.kontrola ? ' · ' + pe(fmt(p.kontrola)) : '')) : '',
+        row(P.pp_stock, p.skladem ? '<span class="ppass__in">' + pe(P.pp_in) + '</span>' : pe({ rezervovano: P.pp_reserved, prodano: P.pp_sold, renovace: P.pp_reno_now }[p.dostupnost] || P.pp_out))
       ].join('');
       document.getElementById('pp-body').hidden = false;
 
