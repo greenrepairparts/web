@@ -9,6 +9,14 @@ const ID_RE = /^GP-\d{6}$/;
 export const APP_ID_START = 10000;
 
 /* ---------- databáze ---------- */
+// Vercel může proměnné pojmenovat s předponou (např. GREENPARTS_DATABASE_URL).
+export function dbUrl() {
+  const e = process.env;
+  const pick = (suffix) => e[suffix] || Object.keys(e).filter(k => k.endsWith('_' + suffix)).sort().map(k => e[k])[0];
+  return pick('DATABASE_URL') || pick('POSTGRES_URL') || null;
+}
+export const blobReady = () => !!(process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID || process.env.GP_DEV_BLOB_DIR);
+
 let _sql = null;
 let _ready = null;
 
@@ -18,7 +26,7 @@ async function connect() {
     const db = new PGlite(process.env.GP_DEV_DB || undefined);
     return async (text, params = []) => (await db.query(text, params)).rows;
   }
-  const url = process.env.DATABASE_URL_POOLED || process.env.DATABASE_URL || process.env.POSTGRES_URL;
+  const url = dbUrl();
   if (!url) return null;
   const { neon } = await import('@neondatabase/serverless');
   const sql = neon(url);

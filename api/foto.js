@@ -1,4 +1,4 @@
-import { db, json, fail, notReady, isAdmin, normId } from './_lib.js';
+import { blobReady, db, json, fail, notReady, isAdmin, normId } from './_lib.js';
 import { saveBlob, removeBlobs, readPrivate } from './_blob.js';
 
 const MAX = 4 * 1024 * 1024;
@@ -9,7 +9,7 @@ export async function POST(req) {
   if (!isAdmin(req)) return fail('Nepřihlášeno.', 401);
   const sql = await db();
   if (!sql) return notReady();
-  if (!process.env.BLOB_READ_WRITE_TOKEN && !process.env.GP_DEV_BLOB_DIR) return fail('Úložiště fotek zatím není připojené.', 503);
+  if (!blobReady()) return fail('Úložiště fotek zatím není připojené.', 503);
   const q = new URL(req.url).searchParams;
   const id = normId(q.get('id'));
   const druh = q.get('druh') === 'po' ? 'po' : 'pred';
