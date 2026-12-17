@@ -46,6 +46,10 @@ export async function POST(req) {
     return json({ ok: true });
   }
 
+  if (b.novy) {
+    const [ex] = await sql('SELECT typ, znacka, model FROM dily WHERE id = $1', [id]);
+    if (ex && ex.typ) return fail(`Číslo ${id} už je v evidenci (${[ex.znacka, ex.model].filter(Boolean).join(' ')}). Zkontrolujte štítek.`, 409);
+  }
   const typ = clean(b.typ, 40);
   let uroven = LEVELS.includes(b.uroven) ? b.uroven : 'original';
   if (typ && NOPAINT.includes(typ.split('_')[0])) uroven = 'original';
