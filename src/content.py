@@ -690,9 +690,9 @@ for _d, _t in ((CS, "Lícování a kompatibilitu ověří servis před lakován�
                (EN, "The garage checks fit and compatibility before painting.")):
     _d["tiers"][1][1] = _d["tiers"][1][1] + " " + _t
 
-CS.update({"lookup_label": "Máte číslo dílu ze štítku?", "lookup_btn": "Zobrazit pas dílu"})
-DE.update({"lookup_label": "Teilenummer vom Etikett?", "lookup_btn": "Teilepass anzeigen"})
-EN.update({"lookup_label": "Have a part number from the label?", "lookup_btn": "View part passport"})
+CS.update({"lookup_label": "Znáte OE číslo?", "lookup_btn": "Hledat podle OE čísla", "lookup_ph": "OE číslo dílu"})
+DE.update({"lookup_label": "OE-Nummer bekannt?", "lookup_btn": "Nach OE-Nummer suchen", "lookup_ph": "OE-Nummer"})
+EN.update({"lookup_label": "Know the OE number?", "lookup_btn": "Search by OE number", "lookup_ph": "OE number"})
 
 CS.update({"pp_reserved": "Rezervováno", "pp_sold": "Prodáno", "pp_reno_now": "Probíhá renovace"})
 DE.update({"pp_reserved": "Reserviert", "pp_sold": "Verkauft", "pp_reno_now": "Aufbereitung läuft"})

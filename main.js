@@ -392,7 +392,7 @@
   if (location.hash === '#poptavka') openDrawer('offer');
 })();
 
-// Vyhledání dílu podle čísla ze štítku
+// Vyhledání podle OE čísla (číslo GP-… ze štítku otevře rovnou pas)
 (function () {
   var f = document.querySelector('.lookup');
   if (!f) return;
@@ -400,8 +400,10 @@
   inp.addEventListener('input', function () { f.classList.remove('is-bad'); });
   f.addEventListener('submit', function (e) {
     e.preventDefault();
-    var d = inp.value.replace(/^\s*gp[-\s]*/i, '').replace(/\D/g, '');
-    if (!d || d.length > 6) { f.classList.add('is-bad'); inp.focus(); return; }
-    location.href = f.getAttribute('data-pass') + 'GP-' + ('000000' + d).slice(-6);
+    var v = inp.value.trim();
+    if (!v) { f.classList.add('is-bad'); inp.focus(); return; }
+    var gp = v.match(/^gp[-\s]*(\d{1,6})$/i);
+    if (gp) { location.href = f.getAttribute('data-pass') + 'GP-' + ('000000' + gp[1]).slice(-6); return; }
+    location.href = f.getAttribute('data-cat') + '?q=' + encodeURIComponent(v);
   });
 })();
