@@ -232,7 +232,7 @@ async function home() {
   app.innerHTML = '<section class="wrap home"><div class="go">'
     + '<a class="btn pri big wide" href="#/novy">+ Nový díl</a>'
     + '<form class="idbox" id="idf"><span class="mono">GP-</span><input class="mono" id="idIn" inputmode="numeric" autocomplete="off" placeholder="najít díl podle čísla" aria-label="Číslo dílu"><button class="btn dark" type="submit">Otevřít</button></form>'
-    + '<button class="btn" type="button" id="scanB">Naskenovat štítek</button></div>'
+    + '<button class="btn" type="button" id="scanB">Najít naskenováním štítku</button></div>'
     + '<p class="msg err" id="hm"></p>'
     + '<div class="tools"><h2>Sklad</h2><input id="q" type="search" placeholder="Hledat číslo, OE, model…" aria-label="Hledat"></div>'
     + '<div class="chips" id="chips"></div><div class="list" id="list"><p class="empty">Načítám…</p></div></section>';
@@ -240,8 +240,8 @@ async function home() {
   $('idf').addEventListener('submit', e => { e.preventDefault(); const id = normId($('idIn').value); if (id) location.hash = '#/' + id; else $('hm').textContent = 'Zadejte číslo ze štítku, třeba 123.'; });
   $('q').value = query;
   $('q').addEventListener('input', () => { query = $('q').value; renderList(); });
-  try { all = (await api('dily?admin=1')).dily; renderList(); }
-  catch (err) { $('list').innerHTML = ''; $('hm').textContent = err.message; }
+  try { all = (await api('dily?admin=1')).dily; if ($('list')) renderList(); }
+  catch (err) { if ($('list')) { $('list').innerHTML = ''; $('hm').textContent = err.message; } }
 }
 function renderList() {
   const cnt = s => all.filter(p => !s || p.status === s).length;
@@ -362,7 +362,7 @@ function drawPart(note) {
       + '<label class="f full">VIN dárcovského vozu (nepovinné)<input name="vin" maxlength="17" value="' + esc(p.vin) + '" autocapitalize="characters"></label>'
       + '<label class="f full">Poznámka, jen pro nás<textarea name="pozn" placeholder="Škrábance na spodní hraně, úchyty celé.">' + esc(p.pozn) + '</textarea></label>'
     + '</div></form>'
-    + (!isNew ? '<div class="sec"><h2>Štítek a pas</h2><div class="card"><div class="paper">' + labelSVG(p) + '</div><div class="row"><button class="btn sm" type="button" id="dl">Stáhnout štítek (SVG)</button><a class="btn sm" href="/pas/' + esc(id) + '" target="_blank" rel="noopener">Otevřít pas na webu</a></div>'
+    + (!isNew ? '<div class="sec"><h2>Štítek a pas</h2><div class="card"><div class="paper">' + labelSVG(p) + '</div><div class="row"><button class="btn sm pri" type="button" id="pr">Vytisknout štítek</button><button class="btn sm" type="button" id="dl">Stáhnout SVG</button><a class="btn sm" href="/pas/' + esc(id) + '" target="_blank" rel="noopener">Otevřít pas na webu</a></div>'
       + '<div class="row"><button class="btn sm ghost danger" type="button" id="rm">Smazat díl z evidence</button></div></div></div>' : '')
     + '</section><div class="savebar" id="sb"' + (isNew ? '' : ' hidden') + '><div class="wrap"><span class="msg" id="sm" style="margin:0;flex:1"></span><button class="btn pri" type="submit" form="pf" id="sv">' + (isNew ? 'Uložit díl' : 'Uložit změny') + '</button></div></div>';
 
@@ -408,10 +408,8 @@ function drawPart(note) {
     if (!confirm('Smazat tuhle fotku?')) return;
     try { await api('foto?fid=' + b.dataset.del, { method: 'DELETE' }); await part(id); } catch (err) { $('pm').className = 'msg err'; $('pm').textContent = err.message; }
   }));
-  if ($('dl')) $('dl').addEventListener('click', () => {
-    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([labelSVG(p, true)], { type: 'image/svg+xml' })); a.download = 'stitek-' + id + '.svg';
-    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-  });
+  if ($('dl')) $('dl').addEventListener('click', () => downloadLabel(p));
+  if ($('pr')) $('pr').addEventListener('click', () => printLabel(p));
   if ($('rm')) $('rm').addEventListener('click', async () => {
     if (!confirm('Opravdu smazat ' + id + ' i s fotkami a historií? Nedá se to vrátit.')) return;
     try { await api('dil?id=' + id, { method: 'DELETE' }); location.hash = '#/'; } catch (err) { alert(err.message); }
@@ -433,29 +431,25 @@ const TOP_BRANDS = ['Škoda', 'Volkswagen', 'Audi', 'Seat', 'Cupra', 'Toyota', '
 let lastCar = null;
 
 function newPart(prefill) {
-  const np = Object.assign({ id: '', typ: '', znacka: '', model: '', roky: '', oe: '', uroven: 'original', vin: '', pozn: '', files: [] }, prefill || {});
+  const np = Object.assign({ typ: '', znacka: '', model: '', roky: '', oe: '', uroven: 'original', vin: '', pozn: '', files: [] }, prefill || {});
   const other = np.znacka && !TOP_BRANDS.includes(np.znacka);
   app.innerHTML = '<section class="wrap np"><a class="back" href="#/">‹ Sklad</a><h1>Nový díl</h1>'
     + (prefill && prefill.znacka ? '<p class="muted" style="margin:0">Další díl z vozu ' + esc(car(np)) + '</p>' : '')
 
-    + '<div class="step" id="s1"><h2><i>1</i>Číslo ze štítku</h2><p class="sub">Nalepte štítek na díl a opište nebo naskenujte jeho číslo.</p>'
-    + '<div class="numrow"><div class="idbox"><span class="mono">GP-</span><input class="mono" id="nId" inputmode="numeric" autocomplete="off" placeholder="000123" aria-label="Číslo ze štítku"></div><button class="btn" type="button" id="nScan">Skenovat</button></div>'
-    + '<button class="link" type="button" id="nAuto">Díl nemá štítek: přidělit číslo</button></div>'
-
-    + '<div class="step" id="s2"><h2><i>2</i>Jaký je to díl?</h2><div class="tiles" id="nTyp">'
+    + '<div class="step" id="s2"><h2><i>1</i>Jaký je to díl?</h2><div class="tiles" id="nTyp">'
     + PICK.map(([label, v], i) => '<button class="tile" type="button" data-i="' + i + '">' + esc(label) + '</button>').join('') + '</div><p class="sidelab" id="nSideL" hidden></p><div class="tiles c4 sides" id="nSide" hidden></div></div>'
 
-    + '<div class="step" id="s3"><h2><i>3</i>Z jakého auta?</h2><div class="tiles c3" id="nBrand">'
+    + '<div class="step" id="s3"><h2><i>2</i>Z jakého auta?</h2><div class="tiles c3" id="nBrand">'
     + TOP_BRANDS.map(b => '<button class="tile sm" type="button" data-b="' + esc(b) + '">' + esc(b === 'Mercedes-Benz' ? 'Mercedes' : b) + '</button>').join('')
     + '<button class="tile sm" type="button" data-b="">Jiná…</button></div>'
     + '<input id="nBrandX" list="brands" placeholder="Napište značku" style="margin-top:8px"' + (other ? '' : ' hidden') + ' value="' + esc(other ? np.znacka : '') + '" aria-label="Značka">'
     + '<div class="grid2" style="margin-top:10px"><label class="f">Model<input id="nModel" value="' + esc(np.model) + '" placeholder="Octavia III" autocomplete="off"></label>'
     + '<label class="f">Roky výroby, když je znáte<input id="nRoky" value="' + esc(np.roky) + '" placeholder="2017–2020" autocomplete="off"></label></div></div>'
 
-    + '<div class="step" id="s4"><h2><i>4</i>OE číslo</h2><p class="sub">Je na štítku výrobce přímo na dílu. Když tam není, nechte prázdné.</p>'
+    + '<div class="step" id="s4"><h2><i>3</i>OE číslo</h2><p class="sub">Je na štítku výrobce přímo na dílu. Když tam není, nechte prázdné.</p>'
     + '<input id="nOe" placeholder="5E0 807 221" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="OE číslo"></div>'
 
-    + '<div class="step" id="s5"><h2><i>5</i>Fotky</h2><p class="sub">Celý díl zepředu a zezadu a každé poškození zblízka.</p>'
+    + '<div class="step" id="s5"><h2><i>4</i>Fotky</h2><p class="sub">Celý díl zepředu a zezadu a každé poškození zblízka.</p>'
     + '<div class="shots" id="nShots"></div><label class="camera" style="margin-top:8px">+ Vyfotit díl<input type="file" accept="image/*" multiple id="nFiles"></label></div>'
 
     + '<details class="more"><summary>Další údaje (nepovinné)</summary><div class="grid2" style="margin-top:10px">'
@@ -471,16 +465,6 @@ function newPart(prefill) {
     const np2 = NOPAINT.includes((np.typ || '').split('_')[0]);
     document.querySelectorAll('input[name=nLvl]').forEach(i => { if (i.value !== 'original') { i.disabled = np2; if (np2 && i.checked) document.querySelector('input[name=nLvl][value=original]').checked = true; } });
   };
-
-  // 1 číslo
-  const setId = id => { $('nId').value = id ? id.slice(3) : ''; np.id = id || ''; done(1, np.id); $('nMsg').textContent = ''; };
-  $('nId').addEventListener('input', () => { np.id = normId($('nId').value) || ''; done(1, np.id); });
-  $('nScan').addEventListener('click', () => scan(id => { setId(id); }));
-  $('nAuto').addEventListener('click', async e => {
-    e.target.disabled = true;
-    try { const d = await post('dil', { akce: 'nove-cislo' }); setId(d.id); np.auto = true; e.target.textContent = 'Přidělené číslo ' + d.id + '. Štítek vytisknete po uložení.'; }
-    catch (err) { $('nMsg').className = 'msg err'; $('nMsg').textContent = err.message; e.target.disabled = false; }
-  });
 
   // 2 díl
   $('nTyp').addEventListener('click', e => {
@@ -527,39 +511,58 @@ function newPart(prefill) {
   // uložit
   $('nSave').addEventListener('click', async () => {
     const msg = $('nMsg'), btn = $('nSave');
-    const miss = [!np.id && ['s1', 'číslo ze štítku'], !np.typ && ['s2', 'jaký je to díl'], !np.znacka && ['s3', 'značku'], !$('nModel').value.trim() && ['s3', 'model']].filter(Boolean);
+    const miss = [!np.typ && ['s2', 'jaký je to díl'], !np.znacka && ['s3', 'značku'], !$('nModel').value.trim() && ['s3', 'model']].filter(Boolean);
     if (miss.length) { msg.className = 'msg err'; msg.textContent = 'Doplňte ' + miss.map(m => m[1]).join(', ') + '.'; $(miss[0][0]).scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
     btn.disabled = true; msg.className = 'msg'; msg.textContent = 'Ukládám…';
-    const body = { id: np.id, novy: true, typ: np.typ, znacka: np.znacka, model: $('nModel').value.trim(), roky: $('nRoky').value.trim(), oe: $('nOe').value.trim(),
+    const body = { akce: 'novy', typ: np.typ, znacka: np.znacka, model: $('nModel').value.trim(), roky: $('nRoky').value.trim(), oe: $('nOe').value.trim(),
       uroven: (document.querySelector('input[name=nLvl]:checked') || {}).value || 'original', vin: $('nVin').value.trim(), pozn: $('nPozn').value.trim() };
-    try { await post('dil', body); }
+    try { body.id = (await post('dil', body)).id; }
     catch (err) { msg.className = 'msg err'; msg.textContent = err.message; btn.disabled = false; return; }
     let up = 0, bad = '';
     for (const f of np.files) {
       msg.textContent = 'Nahrávám fotku ' + (up + 1) + ' z ' + np.files.length + '…';
-      try { const blob = await shrink(f.file); await api('foto?id=' + np.id + '&druh=pred', { method: 'POST', headers: { 'content-type': 'image/jpeg' }, body: blob }); up++; }
+      try { const blob = await shrink(f.file); await api('foto?id=' + body.id + '&druh=pred', { method: 'POST', headers: { 'content-type': 'image/jpeg' }, body: blob }); up++; }
       catch (err) { bad = err.message; }
     }
     lastCar = { znacka: body.znacka, model: body.model, roky: body.roky, vin: body.vin };
-    savedScreen(Object.assign({}, body), up, np.files.length, bad, np.auto);
+    savedScreen(Object.assign({}, body), up, np.files.length, bad);
   });
   window.scrollTo(0, 0);
 }
 
-function savedScreen(p, up, total, bad, auto) {
-  app.innerHTML = '<section class="wrap done"><p class="muted" style="margin:0">Uloženo</p><div class="bigid mono">' + esc(p.id) + '</div>'
+function savedScreen(p, up, total, bad) {
+  app.innerHTML = '<section class="wrap done"><p class="muted" style="margin:0">Uloženo, číslo dílu</p><div class="bigid mono">' + esc(p.id) + '</div>'
     + '<p>' + esc([TYPE[p.typ], car(p)].filter(Boolean).join(' · ')) + (total ? ' · fotek ' + up + ' z ' + total : '') + '</p>'
     + (bad ? '<p class="msg err" style="margin:-12px 0 18px">Některé fotky se nenahrály: ' + esc(bad) + ' Přidejte je v detailu dílu.</p>' : '')
-    + (auto ? '<div class="paper" style="margin:0 auto 12px">' + labelSVG(p) + '</div><div class="go2" style="margin-bottom:18px"><button class="btn" type="button" id="dDl">Stáhnout štítek k tisku</button></div>' : '')
-    + '<div class="go2"><button class="btn pri big" type="button" id="dSame">Další díl ze stejného auta</button>'
+    + '<div class="paper" style="margin:0 auto 12px">' + labelSVG(p) + '</div>'
+    + '<div class="go2"><button class="btn pri big" type="button" id="dPrint">Vytisknout štítek</button><p class="muted" style="margin:-2px 0 14px;font-size:15px">Štítek nalepte na díl tak, aby byl vidět i v regálu.</p>'
+    + '<button class="btn big" type="button" id="dSame">Další díl ze stejného auta</button>'
     + '<a class="btn big" href="#/novy">Další díl z jiného auta</a>'
-    + '<a class="btn" href="#/' + esc(p.id) + '">Otevřít díl</a><a class="btn ghost" href="#/">Zpět na sklad</a></div></section>';
+    + '<a class="btn" href="#/' + esc(p.id) + '">Otevřít díl</a><button class="btn ghost" type="button" id="dDl">Stáhnout štítek jako SVG</button><a class="btn ghost" href="#/">Zpět na sklad</a></div></section>';
   $('dSame').addEventListener('click', () => { history.replaceState(null, '', '#/novy'); newPart(lastCar); });
-  if ($('dDl')) $('dDl').addEventListener('click', () => {
-    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([labelSVG(p, true)], { type: 'image/svg+xml' })); a.download = 'stitek-' + p.id + '.svg';
-    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-  });
+  $('dPrint').addEventListener('click', () => printLabel(p));
+  $('dDl').addEventListener('click', () => downloadLabel(p));
   window.scrollTo(0, 0);
+}
+
+/* ---------- tisk štítku 62 × 29 mm ---------- */
+function printLabel(p) {
+  const f = document.createElement('iframe');
+  f.style.cssText = 'position:fixed;width:0;height:0;border:0;right:0;bottom:0';
+  f.srcdoc = '<!DOCTYPE html><html><head><meta charset="utf-8"><title>' + esc(p.id) + '</title><style>'
+    + '@font-face{font-family:"Host Grotesk";src:url(/fonts/host-grotesk-latin-400-normal.woff2) format("woff2")}'
+    + '@font-face{font-family:"Host Grotesk";src:url(/fonts/host-grotesk-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA}'
+    + '@page{size:62mm 29mm;margin:0}html,body{margin:0;padding:0}svg{display:block;width:62mm;height:29mm}</style></head><body>' + labelSVG(p, true) + '</body></html>';
+  f.onload = async () => {
+    try { await f.contentDocument.fonts.ready; } catch (e) {}
+    f.contentWindow.focus(); f.contentWindow.print();
+    setTimeout(() => f.remove(), 60000);
+  };
+  document.body.appendChild(f);
+}
+function downloadLabel(p) {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([labelSVG(p, true)], { type: 'image/svg+xml' })); a.download = 'stitek-' + p.id + '.svg';
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 
 /* ---------- směrování ---------- */

@@ -5,8 +5,8 @@ export const STATUSES = ['prijato', 'kontrola', 'renovace', 'skladem', 'rezervov
 export const LEVELS = ['original', 'paint', 'fit'];
 const NOPAINT = ['light', 'grille', 'trim'];
 const ID_RE = /^GP-\d{6}$/;
-// Čísla, která přiděluje aplikace (díl bez předtištěného štítku), začínají od 10000.
-export const APP_ID_START = 10000;
+// Čísla přiděluje aplikace postupně od GP-000001 a nikdy je znovu nepoužije.
+export const APP_ID_START = 1;
 
 /* ---------- databáze ---------- */
 // Vercel může proměnné pojmenovat s předponou (např. GREENPARTS_DATABASE_URL).

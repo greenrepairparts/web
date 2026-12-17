@@ -43,6 +43,6 @@ Světla, masky a lišty (`light_*`, `grille_*`, `trim_*`) se nelakují: vždy `s
 - Heslo: proměnná `GP_HESLO` ve Vercelu. Po změně hesla je potřeba nové nasazení.
 - Katalog a pas čtou `/api/dily`. Dokud databáze není připojená (odpověď 503), ukazují ukázková data z `data/dily.json`.
 - Veřejně: v katalogu díly ve stavu renovace / skladem / rezervováno, pas navíc i kontrola a prodáno. Přijaté a vyřazené díly nejsou vidět.
-- Čísla: předtištěné štítky mají vlastní řady, aplikace přiděluje čísla od GP-010000.
+- Čísla přiděluje aplikace při uložení nového dílu, postupně od GP-000001. Štítek se tiskne hned po uložení (62 × 29 mm).
 - Typy dílů jsou ve dvou místech: `src/content.py` (web, 3 jazyky) a `prijem/index.html` (sklad). Při přidání typu upravit obě.
 - Lokálně: `npm i` a `node tools/devserver.mjs` (heslo `test`, databáze PGlite přes `GP_DEV_PGLITE=<cesta k @electric-sql/pglite/dist/index.js>`).

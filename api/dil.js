@@ -16,17 +16,18 @@ export async function POST(req) {
   if (err) return err;
   const b = await readBody(req);
 
-  if (b.akce === 'nove-cislo') {
-    for (let i = 0; i < 5; i++) {
-      const [{ n }] = await sql(`SELECT coalesce(max(substring(id from 4)::int), $1 - 1) + 1 AS n FROM dily WHERE substring(id from 4)::int >= $1`, [APP_ID_START]);
-      const id = 'GP-' + String(n).padStart(6, '0');
-      const ins = await sql(`INSERT INTO dily (id) VALUES ($1) ON CONFLICT DO NOTHING RETURNING id`, [id]);
-      if (ins.length) {
-        await sql(`INSERT INTO historie (dil_id, status, pozn) VALUES ($1, 'prijato', $2)`, [id, 'Číslo přidělené aplikací']);
-        return json({ id });
-      }
+  // Nový díl: aplikace přidělí další volné číslo a rovnou uloží údaje.
+  if (b.akce === 'novy') {
+    let got = null;
+    for (let i = 0; i < 5 && !got; i++) {
+      const [{ n }] = await sql(`SELECT coalesce(max(substring(id from 4)::int), $1 - 1) + 1 AS n FROM dily WHERE id ~ '^GP-[0-9]{6}$'`, [APP_ID_START]);
+      const cand = 'GP-' + String(Math.max(n, APP_ID_START)).padStart(6, '0');
+      const ins = await sql(`INSERT INTO dily (id) VALUES ($1) ON CONFLICT DO NOTHING RETURNING id`, [cand]);
+      if (ins.length) got = cand;
     }
-    return fail('Nepodařilo se přidělit číslo, zkuste to znovu.', 409);
+    if (!got) return fail('Nepodařilo se přidělit číslo, zkuste to znovu.', 409);
+    await sql(`INSERT INTO historie (dil_id, status, pozn) VALUES ($1, 'prijato', NULL)`, [got]);
+    b.id = got;
   }
 
   const id = normId(b.id);
@@ -58,7 +59,7 @@ export async function POST(req) {
     ON CONFLICT (id) DO UPDATE SET typ = $2, znacka = $3, model = $4, roky = $5, oe = $6, vin = $7, uroven = $8, pozn = $9, updated_at = now()
     RETURNING (xmax = 0) AS novy`, vals);
   if (res[0]?.novy) await sql(`INSERT INTO historie (dil_id, status, pozn) VALUES ($1, 'prijato', NULL)`, [id]);
-  return json({ ok: true, novy: !!res[0]?.novy });
+  return json({ ok: true, id, novy: !!res[0]?.novy || b.akce === 'novy' });
 }
 
 // DELETE: smazat díl zapsaný omylem (i s fotkami).
